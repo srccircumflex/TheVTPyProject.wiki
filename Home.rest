@@ -324,5 +324,5 @@ And now, let's enter the alternative buffer and start the gibberish.
 .. _module cursor: ./vtf-iodata-cursor
 .. _module os: ./vtf-iodata-os
 
-.. _examples: ../_demo/examples.py
-.. _demo sgr_lookup_tui: ../_demo/sgr_lookup_tui.py
+.. _examples: https://github.com/srccircumflex/TheVTPyProject/blob/main/_demo/examples.py
+.. _demo sgr_lookup_tui: https://github.com/srccircumflex/TheVTPyProject/blob/main/_demo/sgr_lookup_tui.py
