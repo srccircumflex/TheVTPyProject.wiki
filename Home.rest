@@ -1,5 +1,5 @@
 
-.. image:: https://github.com/srccircumflex/TheVTPyProject/_doc/pics/building_side.png
+.. image:: ./img/building_side.png
     :width: 120
     :alt: building_side.png
 
