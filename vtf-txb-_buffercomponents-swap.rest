@@ -1,0 +1,481 @@
+
+.. role:: html(raw)
+   :format: html
+
+swap
+####
+
+
+
+Objects
+=======
+
+
+*class* swap.\ :html:`<a id=#_swap><strong>_Swap</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap">¶</a>`
+
+    Optionally Buffer Component for swapping data chunks into an SQL database.
+
+    The chunks are cut out by `_Trimmer`_ when reaching a defined number of `_Row`_'s in the
+    TextBuffer_, depending on the current cursor position, and passed to Swap as ``DumpData``.
+    DumpData_ contains the cut rows, the corresponding data points and the parameter for the chunk position
+    addressing. For runtime reduction, only the content of the rows is written to the database, the metadata and
+    position addressing remain in memory.
+
+    Swap stores the data chunks in the database under unique slot numbers that never repeat for the existence of a
+    database. Position addressing is done using an associative dictionary ``__slot_index__`` and the list
+    ``current_chunk_ids`` that indicates the above (index ``0``) and below (index ``1``) adjacent chunks to those
+    loaded in the ``TextBuffer``. A ``0`` on a position indicates that there are no chunks on that side.
+    If chunks are `"shifted to the side"`, the position number is extended by 1, starting from ``-1`` for chunks above
+    and ``1`` for chunks below the currently loaded buffer, the data chunks directly adjacent to the ``TextBuffer``
+    thus always have the highest absolute position number, the uppermost always ``-1`` and the lowest always ``1``.
+
+    The storage, processing and adjustment of metadata (data points) is done under the slot numbers with
+    ChunkMetaItem_'s in `_MetaIndex`_ (modified dictionary).
+
+    The handling of the swap is performed in the main methods of TextBuffer_ and via
+    `_Trimmer`_. The item ChunkLoad_ is created by ``TextBuffer`` and gives information about the
+    actions done in the swap during an edit of the current buffer.
+
+    Information about parameterization and interaction for a smooth program flow:
+        - Even if in ``_Trimmer`` the size of the chunks is specified, it can NOT be guaranteed, because in runtime it
+          is possible to store all rows of the current buffer as one chunk and chunks can be edited inplace
+          (See ChunkIter_, ChunkBuffer_).
+        - Note that cursor movement via the ``cursor_move`` method in the ``TextBuffer`` is limited by the loaded rows
+          in the ``TextBuffer``.
+        - To ensure a display that is always filled, the number of displayable rows should be considered when
+          parameterizing `rows_maximal` in ``_Swap`` and ``_Trimmer``, and `load_distance` in ``_Swap``.
+        - In addition, an appropriate average value should be found when selecting the `chunk_size`; larger to reduce
+          accesses to the database and cache memory, smaller for faster processing of the chunks.
+
+    **WARNING**: the connection of the SQL Database is NOT threadsave, but the cursor (`_sql.SQLTSCursor`_).
+
+    :html:`<a id=#_swap-attributes href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-attributes">_¶</a>`
+
+    **__meta_index__**: `_MetaIndex`_
+
+    **__slot_index__**: dict[int, int]
+
+    **current_chunk_ids**: list[int, int]
+
+    **db_attached**: bool
+
+    **db_in_mem**: bool
+
+    **db_path**: str | Literal[":memory:", ":history:", "file:...<uri>"]
+
+    **sql_connection**: SQLConnection
+
+    **sql_cursor**: _sql.SQLTSCursor
+
+
+    :html:`<a id=#_swap-__call__><strong>__call__</strong></a>`\ () -> tuple[list[list[_Row]] | None, list[list[_Row]] | None, int | None, int | None] :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-__call__">¶</a>`
+
+        Automation. Load the next chunk when the cursor is in the load distance.
+
+        [+] __trimmer__.trim
+
+        Returns: (
+            - `<`\ `_Row`_\ `chunk's cut from top>` | ``None``,
+            - `<`\ `_Row`_\ `chunk's cut from bottom>` | ``None``,
+            - `<n loaded chunks from top>` | ``None``,
+            - `<n loaded chunks from bottom>` | ``None``
+        )
+            
+
+    :html:`<a id=#_swap-__init__><strong>__init__</strong></a>`\ (\**\ *kwargs*) :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-__init__">¶</a>`
+
+        Create a new Swap object.
+
+        Keyword parameter:
+            - `__buffer__`
+                The TextBuffer_ object for which Swap is created.
+            - `db_path`
+                The location of the database can be specified as a filepath using an ordinal or
+                `"Uniform Resource Identifier"`_ (URI) string;
+                to create the database temporarily in RAM, the expression ``":memory:"`` can be used;
+                another special expression is ``":history:"`` to create the database in the same location of the
+                database in `_LocalHistory`_.
+            - `from_db`
+                To build the database and the object from an existing database, the origin can be passed as an ordinal
+                path, a URI, or an existing SQL connection. The connection will be closed automatically afterwards,
+                unless an SQL connection was passed.
+            - `unlink_atexit`
+                Registers the deletion of the database when exiting the Python interpreter.
+
+                The process is performed depending on the location of the database:
+                    - If the database was created as simple files, the connection is closed and the files
+                      are deleted from disk (including journals);
+                    - If an existing connection was passed (internal usage) or the database was created in RAM,
+                      the connection will be closed;
+                    - If the expression ``":history:"`` was used during creation, all Swap entries in the
+                      database are deleted (unless the database was closed before).
+            - `rows_maximal`
+                Used as the limit for fillings.
+            - `keep_top_row_size`
+                After loading chunks, adjusts the top row in the buffer to the allocated size of the `"top row"`.
+            - `load_distance`
+                Distance between the cursor and the edge of the currently loaded chunks in the buffer at which
+                loading is triggered.
+
+        :raises:
+            - ConfigurationError: if ":history:" is used and there is no connection to a database in
+              `__local_history__`.
+            - DatabaseFilesError: `db_path` already exists.
+            - DatabaseTableError: if the database tables already exist in the destination.
+            
+
+    :html:`<a id=#_swap-__new_db__><strong>__new_db__</strong></a>`\ (\**\ *kwargs*) -> _Swap :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-__new_db__">¶</a>`
+
+        Create a new ``_Swap`` with the same parameters, except `from_db` is set to ``None`` by default.
+        Parameters can be overwritten via `kwargs`.
+
+        :raises:
+            - ConfigurationError: if ":history:" is used and there is no connection to a database in
+              `__local_history__`.
+            - DatabaseFilesError: `db_path` already exists.
+            - DatabaseTableError: if the database tables already exist in the destination.
+            
+
+    :html:`<a id=#_swap-auto_fill><strong>auto_fill</strong></a>`\ () -> tuple[list[list[_Row]] | None, list[list[_Row]] | None, int | None, int | None] :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-auto_fill">¶</a>`
+
+        Fill the buffer with chunks up to the upper limit. Then remove the overhang.
+
+        [+] __trimmer__.trim
+
+        Returns: (
+            - `<`\ `_Row`_\ `chunk's cut from top>` | ``None``,
+            - `<`\ `_Row`_\ `chunk's cut from bottom>` | ``None``,
+            - `<n loaded chunks from top>` | ``None``,
+            - `<n loaded chunks from bottom>` | ``None``
+        )
+
+
+    :html:`<a id=#_swap-backup><strong>backup</strong></a>`\ (*dst*) -> None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-backup">¶</a>`
+
+        Clones all chunks in the swap, the metadata of the `_Swap`_, the `_MetaIndex`_ and the currently
+        loaded buffer in `dst`. Close the connection to the backup-db if `dst` is defined as path or URI.
+
+        :raises:
+            - ConfigurationError: if ":history:" or ":memory:" is used as `dst`.
+            - DatabaseFilesError: `dst` already exists.
+            - DatabaseTableError: if the database tables already exist in the destination.
+            
+
+    :html:`<a id=#_swap-chunk_buffer><strong>chunk_buffer</strong></a>`\ (*position_id*, \*, *sandbox=False*, *delete_empty=False*) -> ChunkBuffer :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-chunk_buffer">¶</a>`
+    
+        Fabricate an ChunkBuffer_.
+        Use the sandbox mode and do not overwrite the actual data if `sandbox` is ``True``.
+        Delete the entry of the chunk in the swap if the chunk became empty due to an edit of the ChunkBuffer
+        and `delete_empty` is set to ``True`` (is ignored in `sandbox` mode).
+            
+
+    :html:`<a id=#_swap-clone><strong>clone</strong></a>`\ (*to_db*, *with_current_buffer=False*, *unlink_origin=False*, \**\ *kwargs*) -> _Swap :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-clone">¶</a>`
+    
+        Clone the database and metadata into a new ``_Swap`` object, and include the currently loaded chunks in
+        ``TextBuffer`` if `with_current_buffer` is set to ``True``.
+        The standard parameterization is the same as the original and can be overridden via keyword arguments.
+        If `unlink_origin` is set to ``True``, the existing database is deleted depending on its location:
+
+        ==============  ===================================
+        db origin       unlink
+        ==============  ===================================
+        Filepath         \- > Connection.close ; os.unlink
+        \:memory:        \- > Connection.close
+        \:history:       \- > dropall
+        SQL-Connection   \- > Connection.close
+        ==============  ===================================
+
+        :raises:
+            - ConfigurationError: if ":history:" is used and there is no connection to a database in
+              `__local_history__`.
+            - DatabaseFilesError: `db_path` already exists.
+            - DatabaseTableError: if the database tables already exist in the destination.
+            
+
+    :html:`<a id=#_swap-dropall><strong>dropall</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-dropall">¶</a>`
+    
+        Delete all entries in the tables of the database and discard the indexes.
+    
+
+    :html:`<a id=#_swap-dump_metas><strong>dump_metas</strong></a>`\ (*index_too=True*) -> None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-dump_metas">¶</a>`
+    
+        Dump the metadata of the `_Swap`_ into the database and do commit.
+        Include the `_MetaIndex`_ if `index_too` is ``True``.
+            
+
+    :html:`<a id=#_swap-get_by_slot><strong>get_by_slot</strong></a>`\ (*slot*) -> ChunkData :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-get_by_slot">¶</a>`
+    
+        Return the chunk of `slot` from the swap as ChunkData_.
+            
+
+    :html:`<a id=#_swap-get_chunk><strong>get_chunk</strong></a>`\ (*position_id*) -> ChunkData :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-get_chunk">¶</a>`
+    
+        Read and return the chunk of the `position_id` from the swap as ChunkData_.
+    
+        :raises:
+            - KeyError: if the position is not present.
+            
+
+    :html:`<a id=#_swap-load><strong>load</strong></a>`\ (*side*, *goto*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-load">¶</a>`
+    
+        Load the next chunk of side `side` to the ``TextBuffer``. Then set the cursor to the data point `goto`.
+        Return ``False`` if no chunk of the side is present, otherwise ``True``.
+            
+
+    | *@property*
+    | :html:`<a id=#_swap-positions_bottom_ids><strong>positions_bottom_ids</strong></a>`\ () -> tuple[int, ...] | tuple :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-positions_bottom_ids">¶</a>`
+
+        All position numbers of the chunks below the current buffer ordered from top to bottom.
+
+        Scheme: ``7, 6, 5, 4, 3, 2, 1``
+            
+
+    | *@property*
+    | :html:`<a id=#_swap-positions_ids><strong>positions_ids</strong></a>`\ () -> tuple[int, ...] | tuple :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-positions_ids">¶</a>`
+
+        All position numbers of the chunks ordered from top to bottom.
+
+        Scheme: ``-1, -2, -3, -4,  2,  1``
+
+
+    | *@property*
+    | :html:`<a id=#_swap-positions_top_ids><strong>positions_top_ids</strong></a>`\ () -> tuple[int, ...] | tuple :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-positions_top_ids">¶</a>`
+
+        All position numbers of the chunks above the current buffer ordered from top to bottom.
+
+        Scheme: ``-1, -2, -3``
+            
+
+    :html:`<a id=#_swap-remove_chunk_positions><strong>remove_chunk_positions</strong></a>`\ (\*\ *position_ids*) -> None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-remove_chunk_positions">¶</a>`
+    
+        Irretrievably remove chunks from swap based on position numbers and adjust positioning addressing.
+
+        **WARNING:** May disturb the stability of ``_Swap`` and ``TextBuffer`` if non-empty chunks are
+        removed and the metadata index is not recalculated or adjusted.
+            
+
+    :html:`<a id=#_swap-slot><strong>slot</strong></a>`\ (*position_id*) -> int :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-slot">¶</a>`
+    
+        Return the slot number for `position_id`.
+
+        :raises:
+            - KeyError: if the position is not present.
+            
+
+    :html:`<a id=#_swap-suit><strong>suit</strong></a>`\ (*mode="commit"*, *leave_active=False*) -> _Suit[_Swap] | _Suit[`_Trimmer`_] :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-suit">¶</a>`
+    
+        Return a `_Suit`_ depending on mode.
+
+        When entering ``__swap__`` is returned:
+
+        >>> with __swap__.suit(<mode>)[ as swap]:
+        >>>     ...
+
+        Modes:
+            - ``"commit"`` :
+                Commit when exiting the suit instead of after each dump.
+            - ``"fill"`` :
+                Disable automatic filling with chunks over ``__call__`` and ``auto_fill`` within the suit.
+            - ``"_metas"`` :
+                Bypasses the adjustment of metadata for actions on the swap and writes the differences separately.
+                The final adjustment of the metadata is then done only after leaving the suit. **SPECIAL Usage**
+
+        If a suit is active and `leave_active` is ``True``,
+        ``__exit__`` of the active suit is executed and a new one is created, otherwise a dummy is returned.
+
+
+    :html:`<a id=#_swap-unlink><strong>unlink</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-unlink">¶</a>`
+
+        Execute the unlink function, depending on where the database is located, and remove the execution entry when
+        exiting the Python interpreter. It can be assumed that the database will no longer exist and will be deleted
+        (even if the database is on the disk as files).
+
+        ==============  ===================================
+        db origin       unlink
+        ==============  ===================================
+        Filepath         \- > Connection.close ; os.unlink
+        \:memory:        \- > Connection.close
+        \:history:       \- > dropall
+        SQL-Connection   \- > Connection.close
+        ==============  ===================================
+            
+    
+Components
+----------
+
+
+*class* swap.\ :html:`<a id=#_metaindex><strong>_MetaIndex</strong></a>`\ (dict[int, ChunkMetaItem], ContextManager) :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex">¶</a>`
+
+    An index for storing, processing, and adjusting metadata associated with chunks.
+    The metadata is stored as ChunkMetaItem_ at the slot number.
+
+    Handling is ensured by the methods in the TextBuffer_ and its components when swap is active.
+
+    The shadow-mode:
+        For a **SPECIAL usage**, the object can be used as a contextmanager/suit to register inplace edits of chunks
+        separately without direct adjustment of the index. This allows a sequential processing of several chunks
+        without changing the original data points (see also ChunkIter_), only when leaving the differences
+        resulting from the editing are processed and the index is adjusted.
+
+    :html:`<a id=#_metaindex-attributes href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-attributes">_¶</a>`
+
+    **__shadow_diffs__**: dict[int | None, tuple[int, int, int, int]]
+
+    **__shadow_ln_count__**: dict[int, tuple[int, int]]
+
+
+    :html:`<a id=#_metaindex-__enter__><strong>__enter__</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-__enter__">¶</a>`
+
+        Start the shadow adjustment of the MetaIndex.
+
+        The following adjustments to the index are saved separately and are only finally performed when
+        ``shadow_commit`` is executed.
+
+        Overwrites the core methods for the adjustments, the ``remake`` method and the execution of ``pop_*``.
+
+
+    :html:`<a id=#_metaindex-__exit__><strong>__exit__</strong></a>`\ (*exc_type*, *exc_val*, *exc_tb*) -> None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-__exit__">¶</a>`
+
+        Finish the shadow adjustment of the MetaIndex and perform the adjustments.
+
+        Resets the core methods for the adjustment, the ``remake`` method and the execution of ``pop_*`` to the
+        original functions.
+
+
+    :html:`<a id=#_metaindex-adjust_bottom_auto><strong>adjust_bottom_auto</strong></a>`\ () -> tuple[int, int, int, int] | None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-adjust_bottom_auto">¶</a>`
+
+        Automatically adjust the items below the TextBuffer_.
+
+
+    :html:`<a id=#_metaindex-adjust_by_adjacent><strong>adjust_by_adjacent</strong></a>`\ (*adjacent_pos_ids*, *next_abs_dat*, *next_abs_cnt*, *next_row_num*, *next_lin_num*) -> tuple[int, int, int, int] :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-adjust_by_adjacent">¶</a>`
+
+        Calculate the differences with the data start points of the meta item for the first entry in
+        `adjacent_pos_ids` and the data end points from the chunk before it.
+
+        Then call the interface to adjust the sequence of ChunkMetaItem_'s by the differences.
+
+        Return the differences: ``( <dif_dat>, <dif_cnt>, <dif_row>, <dif_lin> )``
+
+
+    :html:`<a id=#_metaindex-adjust_by_position><strong>adjust_by_position</strong></a>`\ (*origin_position*, *next_abs_dat*, *next_abs_cnt*, *next_row_num*, *next_lin_num*) -> tuple[int, int, int, int] :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-adjust_by_position">¶</a>`
+
+        Calculate the differences with the data start points of item adjacent to `origin_position`
+        and the data end points from the `origin_position`.
+
+        Then call the interface to adjust the `origin_position` following ChunkMetaItem_'s
+        [ and TextBuffer_ ] by the differences.
+
+        Return the differences: ``( <dif_dat>, <dif_cnt>, <dif_row>, <dif_lin> )``
+
+
+    :html:`<a id=#_metaindex-copy><strong>copy</strong></a>`\ () -> _MetaIndex :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-copy">¶</a>`
+
+        Create a deepcopy and return a new ``_MetaIndex``
+
+
+    :html:`<a id=#_metaindex-diff_by_adjacent><strong>diff_by_adjacent</strong></a>`\ (*adjacent_pos_ids*, *next_abs_dat*, *next_abs_cnt*, *next_row_num*, *next_lin_num*) -> tuple[int, int, int, int] :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-diff_by_adjacent">¶</a>`
+
+        Calculate the differences with the data start points of the meta item for the first entry in
+        `adjacent_pos_ids` and the data end points from the chunk before it.
+
+        Return the differences: ``( <dif_dat>, <dif_cnt>, <dif_row>, <dif_lin> )``
+
+
+    :html:`<a id=#_metaindex-diff_by_position><strong>diff_by_position</strong></a>`\ (*origin_position*, *next_abs_dat*, *next_abs_cnt*, *next_row_num*, *next_lin_num*) -> tuple[int, int, int, int] :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-diff_by_position">¶</a>`
+
+        Calculate the differences with the data start points of item adjacent to `origin_position`
+        and the data end points from the `origin_position`.
+
+        Return the differences: ``( <dif_dat>, <dif_cnt>, <dif_row>, <dif_lin> )``
+
+
+    :html:`<a id=#_metaindex-get_by_slot><strong>get_by_slot</strong></a>`\ (*slot*) -> ChunkMetaItem :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-get_by_slot">¶</a>`
+
+        Return the ChunkMetaItem_ on `slot`
+
+
+    :html:`<a id=#_metaindex-get_meta_indices><strong>get_meta_indices</strong></a>`\ () -> tuple[tuple[int | None], dict[int | None, tuple[int, int, int, int, int, int]]] :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-get_meta_indices">¶</a>`
+
+        Create an index of the meta start points for each chunk.
+
+        Return a top-down sorted sequence of position numbers at index ``0``:
+            ``(-1, -2, -3, -4, None, 2, 1)``
+
+        and an unordered dictionary at index ``1``:
+            ``{ -3: (`` `<data start>, <content start>, <row start>, <line start>, <n rows>, <n newlines>` ``), ... }``
+
+        The currently loaded chunks in the buffer are indicated by key ``None``.
+
+
+    :html:`<a id=#_metaindex-get_metaitem><strong>get_metaitem</strong></a>`\ (*position_id*) -> ChunkMetaItem :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-get_metaitem">¶</a>`
+
+        Return the ChunkMetaItem_ for `position_id`
+
+
+    :html:`<a id=#_metaindex-pop><strong>pop</strong></a>`\ (*slot*) -> ChunkMetaItem :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-pop">¶</a>`
+
+        The original pop method.
+
+        Remove ChunkMetaItem_ on `slot` from the index and return it.
+
+        Overwritten when shadow mode is active.
+
+
+    :html:`<a id=#_metaindex-pop_by_slot><strong>pop_by_slot</strong></a>`\ (*slot*) -> ChunkMetaItem :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-pop_by_slot">¶</a>`
+
+        The interface method to pop ChunkMetaItem_'s by the `slot`-number.
+
+
+    :html:`<a id=#_metaindex-pop_metaitem><strong>pop_metaitem</strong></a>`\ (*position_id*) -> ChunkMetaItem :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-pop_metaitem">¶</a>`
+
+        The interface method to pop ChunkMetaItem_'s by the `position_id`.
+
+
+    :html:`<a id=#_metaindex-remake><strong>remake</strong></a>`\ (\*, *bottom_too=True*, *bottom_only=False*) -> None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-remake">¶</a>`
+
+        Recalculate the metaindex by reading all chunks.
+
+
+    :html:`<a id=#_metaindex-shadow_commit><strong>shadow_commit</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-shadow_commit">¶</a>`
+
+        Finish the shadow adjustment of the MetaIndex and perform the adjustments.
+
+        Resets the core methods for the adjustment, the ``remake`` method and the execution of ``pop_*`` to the
+        original functions.
+
+
+    :html:`<a id=#_metaindex-shadow_start><strong>shadow_start</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-shadow_start">¶</a>`
+
+        Start the shadow adjustment of the MetaIndex.
+
+        The following adjustments to the index are saved separately and are only finally performed when
+        ``shadow_commit`` is executed.
+
+        Overwrites the core methods for the adjustments, the ``remake`` method and the execution of ``pop_*``.
+
+
+****
+
+:Date:              20 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _"Uniform Resource Identifier": https://docs.python.org/3.10/library/sqlite3.html#sqlite3-uri-tricks
+
+.. _TextBuffer: ./vtf-textbuffer-TextBuffer
+.. _\_Row: ./vtf-txb-_buffercomponents-row#user-content-#_row
+.. _\_Swap: ./vtf-txb-_buffercomponents-swap#user-content-#_swap
+.. _\_Trimmer: ./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer
+.. _\_LocalHistory: ./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory
+.. _\_Suit: ./vtf-txb-_buffercomponents-_suit#user-content-#_suit
+.. _\_sql.SQLTSCursor: ./vtf-txb-_buffercomponents-_sql#user-content-#sqltscursor
+.. _ChunkBuffer: ./vtf-textbuffer-ChunkBuffer
+.. _ChunkIter: ./vtf-textbuffer-chunkiter#user-content-#chunkiter
+.. _ChunkData: ./vtf-txb-_buffercomponents-items#user-content-#chunkdata
+.. _ChunkLoad: ./vtf-txb-_buffercomponents-items#user-content-#chunkload
+.. _DumpData: ./vtf-txb-_buffercomponents-items#user-content-#dumpdata
+.. _ChunkMetaItem: ./vtf-txb-_buffercomponents-items#user-content-#chunkmetaitem
+
+.. _\_MetaIndex: ./vtf-txb-_buffercomponents-swap#user-content-#_metaindex
