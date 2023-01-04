@@ -1,0 +1,117 @@
+
+.. role:: html(raw)
+   :format: html
+
+chars
+#####
+
+
+The module contains the ordinal types for "non-functional" inputs.
+
+| Char_
+| ├── ASCII_
+| │      └── Space_
+| ├── UTF8_
+| └── Pasted_
+
+
+Module contents
+***************
+
+
+Functions
+=========
+
+
+chars.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Char | Type[Char] :html:`<a href="./vtf-iodata-chars#user-content-#eval">¶</a>`
+
+    Return a Char_ object or type from a representative sting.
+
+    :raises:
+        ValueError(exception) on errors with the original exception as argument.
+
+
+Objects
+=======
+
+
+Datatypes
+---------
+
+
+*class* chars.\ :html:`<a id=#char><strong>Char</strong></a>`\ (str) :html:`<a href="./vtf-iodata-chars#user-content-#char">¶</a>`
+
+    The base class for characters.
+
+    Derivatives:
+        - ASCII_
+        - UTF8_
+        - Pasted_
+
+
+    :html:`<a id=#char-__repr__><strong>__repr__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-chars#user-content-#char-__repr__">¶</a>`
+
+        special
+
+
+    *staticmethod* :html:`<a id=#char-eval><strong>eval</strong></a>`\ (*x*) -> Char :html:`<a href="./vtf-iodata-chars#user-content-#char-eval">¶</a>`
+
+        Create a `Char` object from a representative sting of a `Char` object.
+
+        :raises:
+            ValueError(exception) on errors with the original exception as argument.
+
+
+*class* chars.\ :html:`<a id=#ascii><strong>ASCII</strong></a>`\ (Char) :html:`<a href="./vtf-iodata-chars#user-content-#ascii">¶</a>`
+
+    ASCII Character (Range 0x21 - 0x7e)
+
+    Derivatives:
+        - Space_
+
+
+*class* chars.\ :html:`<a id=#pasted><strong>Pasted</strong></a>`\ (Char) :html:`<a href="./vtf-iodata-chars#user-content-#pasted">¶</a>`
+
+    Pasted content when bracketed paste mode is active.
+
+    Activated by:
+        - [CSI ? 2004 h]    : DECPrivateMode_.high(2004)
+
+    # Resources:
+     ; `xterm/Bracketed-Paste-Mode`_
+     : `xterm/CSI/DECPM/Bracketed-Paste-Mode`_
+
+
+*class* chars.\ :html:`<a id=#space><strong>Space</strong></a>`\ (ASCII) :html:`<a href="./vtf-iodata-chars#user-content-#space">¶</a>`
+
+        - ``0x09`` : Tab -> "\t"
+        - ``0x0a`` : Linefeed -> "\n"
+        - ``0x0d`` : Return -> "\n"
+        - ``0x20`` : Space -> " "
+    
+        Note: replaces "\r" to "\n"
+
+
+*class* chars.\ :html:`<a id=#utf8><strong>UTF8</strong></a>`\ (Char) :html:`<a href="./vtf-iodata-chars#user-content-#utf8">¶</a>`
+
+    UTF8 Sequence (Sequence start in range 0xc2 - 0xf4)
+
+
+****
+
+:Date:              07 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _`xterm/Bracketed-Paste-Mode`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h2-Bracketed-Paste-Mode
+.. _`xterm/CSI/DECPM/Bracketed-Paste-Mode`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h4-Functions-using-CSI-%5F-ordered-by-the-final-character-lparen-s-rparen%3ACSI-%3F-Pm-h%3APs-%3D-2-0-0-4.1F7D
+
+.. _DECPrivateMode: ./vtf-iodata-decpm#user-content-#decprivatemode
+
+.. _ASCII: ./vtf-iodata-chars#user-content-#ascii
+.. _Char: ./vtf-iodata-chars#user-content-#char
+.. _Pasted: ./vtf-iodata-chars#user-content-#pasted
+.. _Space: ./vtf-iodata-chars#user-content-#space
+.. _UTF8: ./vtf-iodata-chars#user-content-#utf8
