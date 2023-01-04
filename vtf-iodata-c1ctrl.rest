@@ -1,0 +1,363 @@
+
+.. role:: html(raw)
+   :format: html
+
+c1ctrl
+######
+
+The module contains the top-level types of the escaped sequence typing hierarchy (`Fs, Fp, nF`_, and Fe_);
+the gradations of Fe (CSI_, SS3_, DCS_, OSC_, APP_); the wildcard classes ManualESC_ and UnknownESC_;
+and typing interpretation recognizers.
+
+
+Module contents
+***************
+
+
+Constants
+=========
+
+:html:`<a id=#festruc><strong>FeStruc</strong></a>`\ :  dict[str, Callable[ [str], bool] | None] :html:`<a href="./vtf-iodata-c1ctrl#user-content-#festruc">¶</a>`
+
+    | {
+    | 'DEFHMVWZ': None,
+    | 'NO': lambda other: isFinal(other[-1:], ((0x40, 0x7e), 0x20)),
+    | '[': lambda other: isFinal(other[-1:], ((0x40, 0x7e),)),
+    | 'PX]\^_': lambda other: isEscape27(other[-2:-1]) and other[-1:] == '\'
+    | }
+
+    The structure of Fe sequences in the form:
+    {Introducer Sequence: Query Final Character}
+
+
+:html:`<a id=#fsfpnfstruc><strong>FsFpnFStruc</strong></a>`\ :  dict[str, tuple[str, ...]] :html:`<a href="./vtf-iodata-c1ctrl#user-content-#fsfpnfstruc">¶</a>`
+
+    | {
+    | '  ': ('F', 'G', 'L', 'M', 'N'),
+    | '#': ('3', '4', '5', '6', '8'),
+    | '%': ('@', 'G'),
+    | '()*+': ('A', '', 'C', '5', 'H', '7', 'K', 'Q', '9', 'R', 'f', 'y', 'Z', '4', '">', '%2', '%6', '%=', '=',
+    | '`', 'E', '6', '0', '<', '>', '"4', '"?', '%0', '%5', '&4', '%3', '&5'),
+    | '-./': ('A', '', 'F', 'H', 'L', 'M'),
+    | '6789=>clmno|}~': ('',)
+    | }
+
+    The structure of Fs Fp and nF sequences in the form:
+    {Sequence of introducers: Sequence of possible parameterization}
+
+
+:html:`<a id=#none_seqs><strong>NONE_SEQS</strong></a>`\   =  NoneSeqs() :html:`<a href="./vtf-iodata-c1ctrl#user-content-#none_seqs">¶</a>`
+
+    Is returned internally by types if these are to be created over the class methods with `new_\*` prefix
+    and the passed string does not agree with the expected structure (only in APP_, Fe_ and FsFpnF_).
+
+
+Functions
+=========
+
+
+c1ctrl.\ :html:`<a id=#isescape27><strong>isEscape27</strong></a>`\ (*__c*) -> bool :html:`<a href="./vtf-iodata-c1ctrl#user-content-#isescape27">¶</a>`
+
+    Return whether `__c` is the escape character.
+
+
+c1ctrl.\ :html:`<a id=#isfe><strong>isFe</strong></a>`\ (*seqs*, *_intro_only=False*) -> bool :html:`<a href="./vtf-iodata-c1ctrl#user-content-#isfe">¶</a>`
+
+    Check if `seqs` fits to the Fe structure.
+    **The escape character must not be prepended**
+    Check only the intro character if `_intro_only` is True.
+
+
+c1ctrl.\ :html:`<a id=#isfeintro><strong>isFeIntro</strong></a>`\ (*seqs*, *has_esc=True*) -> bool :html:`<a href="./vtf-iodata-c1ctrl#user-content-#isfeintro">¶</a>`
+
+    Check if the intro character in `seqs` is a Fe sequence intro character.
+    Check for a prefixed escape character if `has_esc` is True.
+
+
+c1ctrl.\ :html:`<a id=#isfeseqs><strong>isFeSeqs</strong></a>`\ (*seqs*, *has_esc=True*) -> bool :html:`<a href="./vtf-iodata-c1ctrl#user-content-#isfeseqs">¶</a>`
+
+    Check if `seqs` fits to the Fe structure.
+    Check for a prefixed escape character if `has_esc` is True.
+
+
+c1ctrl.\ :html:`<a id=#isfinal><strong>isFinal</strong></a>`\ (*char*, *finals*) -> bool :html:`<a href="./vtf-iodata-c1ctrl#user-content-#isfinal">¶</a>`
+
+    Return whether the Unicode code point of `char` is in `finals`.
+    Values in the iterable `finals` are explicitly specified as integers or as ranges
+    ( ``tuple(incl. start, incl. end)`` ).
+
+
+c1ctrl.\ :html:`<a id=#isfsfpnf><strong>isFsFpnF</strong></a>`\ (*seqs*, *_intro_only=False*) -> bool :html:`<a href="./vtf-iodata-c1ctrl#user-content-#isfsfpnf">¶</a>`
+
+    Check if `seqs` fits to the Fs, Fp, or nF structure.
+    **The escape character must not be prepended**
+    Check only the intro character if `_intro_only` is True.
+
+
+c1ctrl.\ :html:`<a id=#isfsfpnfintro><strong>isFsFpnFIntro</strong></a>`\ (*seqs*, *has_esc=True*) -> bool :html:`<a href="./vtf-iodata-c1ctrl#user-content-#isfsfpnfintro">¶</a>`
+
+    Check if the intro character in `seqs` is a Fs, Fp, or nF sequence intro character.
+    Check for a prefixed escape character if `has_esc` is True.
+
+
+c1ctrl.\ :html:`<a id=#isfsfpnfseqs><strong>isFsFpnFSeqs</strong></a>`\ (*seqs*, *has_esc=True*) -> bool :html:`<a href="./vtf-iodata-c1ctrl#user-content-#isfsfpnfseqs">¶</a>`
+
+    Check if `seqs` fits to the Fs, Fp, or nF structure.
+    Check for a prefixed escape character if `has_esc` is True.
+
+
+Objects
+=======
+
+
+Datatypes
+---------
+
+
+*class* c1ctrl.\ :html:`<a id=#fe><strong>Fe</strong></a>`\ (EscSegment) :html:`<a href="./vtf-iodata-c1ctrl#user-content-#fe">¶</a>`
+
+    Fs (7-Bit) Escape Sequence
+
+    - [IND]   ESC D (0x84): Index
+    - [NEL]   ESC E (0x85): Next Line
+    - [---]   ESC F (0x86): To the lower left corner
+    - [HTS]   ESC H (0x88): Horizontal Tab Set  **[i] Windows / UNIX compatible**
+    - [RI]    ESC M (0x8d): Reverse Index  **[i] Windows / UNIX compatible**
+    - [SS2]   ESC N (0x8e): Single Shift Select of G2 Character Set (VT220) (Chr)
+    - [SS3]   ESC O (0x8f): Single Shift Select of G3 Character Set (VT220) (Chr)
+    - [DCS]   ESC P (0x90): Device Control String (Seq - t)
+    - [SPA]   ESC V (0x96): Start of Protected Area
+    - [EPA]   ESC W (0x97): End of Protected Area
+    - [SOS]   ESC X (0x98): Start of String (Seq - t) (``APP``)
+    - [DECID] ESC Z (0x9a): Terminal ID Request
+    - [CSI]   ESC [ (0x9b): Control Sequence Introducer (Seq)
+    - [ST]    ESC \ (0x9c): String Terminator (t)
+    - [OSC]   ESC ] (0x9d): Operating System Command (Seq - t)
+    - [PM]    ESC ^ (0x9e): Private Message (Seq - t) (``APP``)
+    - [APC]   ESC _ (0x9f): Application Program Command (Seq - t) (``APP``)
+
+    Derivatives:
+        - CSI_
+        - SS3_
+        - DCS_
+        - OSC_
+        - APP_
+
+
+    # Resources:
+     ; `xterm/C1-8-Bit-Control-Characters`_
+     ; `wikipedia/ANSI_escape_code/Fe_Escape_sequences`_
+     ; `microsoft/console-virtual-terminal-sequences/simple-cursor-positioning`_
+     ; `microsoft/console-virtual-terminal-sequences/tabs`_
+
+    :html:`<a id=#fe-__new__><strong>__new__</strong></a>`\ (*__c*) -> Fe :html:`<a href="./vtf-iodata-c1ctrl#user-content-#fe-__new__">¶</a>`
+
+        Create a new Fe type from the sequence `__c` (must be the escape-sequence **without ESC prefix**).
+
+
+    *classmethod* :html:`<a id=#fe-new_fe><strong>new_Fe</strong></a>`\ (*__c*) -> Fe | NoneSeqs :html:`<a href="./vtf-iodata-c1ctrl#user-content-#fe-new_fe">¶</a>`
+
+        Create a new Fe type from the sequence `__c` (must be the escape-sequence **without ESC prefix**).
+        Check the sequence before if the sequence structure fits and return NoneSeqs_ in case of no match.
+
+
+
+*class* c1ctrl.\ :html:`<a id=#fsfpnf><strong>FsFpnF</strong></a>`\ (EscSegment) :html:`<a href="./vtf-iodata-c1ctrl#user-content-#fsfpnf">¶</a>`
+
+    Fs-, Fp-, nF- Escape Sequence
+
+        Tell the Terminal to send C1 control characters as:
+            - [S7C1T]   ESC SP F : 7-Bit sequences  <nF>
+            - [S8C1T]   ESC SP G : 8-Bit sequences  <nF>
+            VT200 always accept 8-Bit sequences except when configured for VT100
+        Set ANSI conformance level to:
+            - ESC SP L : level 1  <nF>
+            - ESC SP M : level 2  <nF>
+            - ESC SP N : level 3  <nF>
+        DEC Screen:
+            - [DECDHL] ESC # 3 : double-height line, top half (VT100)  <nF>
+            - [DECDHL] ESC # 4 : double-height line, bottom half (VT100)  <nF>
+            - [DECSWL] ESC # 5 : single-width line (VT100)  <nF>
+            - [DECDWL] ESC # 6 : double-width line (VT100)  <nF>
+            - [DECALN] ESC # 8 : Screen Alignment Test (VT100)  <nF>
+        Select Character Set:
+            - ESC % @  : Default (ISO 8859-1)  <nF>
+            - ESC % G  : UTF-8  <nF>
+            - ESC ( Param : Designate G0 Character Set (VT100)  <nF>
+            - ESC ) Param : Designate G1 Character Set (VT100)  <nF>
+            - ESC * Param : Designate G2 Character Set (VT220)  <nF>
+            - ESC + Param : Designate G3 Character Set (VT220)  <nF>
+            - ESC - Param : Designate G1 Character Set (VT300)  <nF>
+            - ESC . Param : Designate G2 Character Set (VT300)  <nF>
+            - ESC / Param : Designate G3 Character Set (VT300)  <nF>
+            - [LS2] ESC n : Invoke the G2 Character Set as GL  <Fs>
+            - [LS3] ESC o : Invoke the G3 Character Set as GL  <Fs>
+            - [LS3R] ESC | : Invoke the G3 Character Set as GR  <Fs>
+            - [LS2R] ESC } : Invoke the G2 Character Set as GR  <Fs>
+            - [LS1R] ESC ~ : Invoke the G1 Character Set as GR (VT100)  <Fs>
+        Index:
+            - [DECBI] ESC 6 : Back Index (VT420)  <Fp>
+            - [DECFI] ESC 9 : Forward Index (VT420)  <Fp>
+        Cursor:
+            - [DECSC] ESC 7 : Save Cursor (VT100)  <Fp>  **[i] Windows / UNIX compatible**
+            - [DECRC] ESC 8 : Restore Cursor (VT100)  <Fp>  **[i] Windows / UNIX compatible**
+        Keypad:
+            - [DECKPAM] ESC = : Application Keypad  <Fp>  **[i] Windows / UNIX compatible**
+            - [DECKPNM] ESC > : Normal Keypad (VT100)  <Fp>  **[i] Windows / UNIX compatible**
+        - [RIS] ESC c : Full SGRReset (VT100)  <Fs>
+        - ESC l : Memory Lock. Lock mamory above the cursor. (HP)  <Fs>
+        - ESC m : Memory Unlock (HP)  <Fs>
+
+        # Resources:
+         ; `xterm/Controls-beginning-with-ESC`_
+         ; `wikipedia/ANSI_escape_code/Fs_Escape_sequences`_
+         ; `wikipedia/ANSI_escape_code/Fp_Escape_sequences`_
+         ; `wikipedia/ANSI_escape_code/nF_Escape_sequences`_
+         ; `microsoft/console-virtual-terminal-sequences/simple-cursor-positioning`_
+         ; `microsoft/console-virtual-terminal-sequences/mode-changes`_
+
+    :html:`<a id=#fsfpnf-__new__><strong>__new__</strong></a>`\ (*__c*) -> FsFpnF :html:`<a href="./vtf-iodata-c1ctrl#user-content-#fsfpnf-__new__">¶</a>`
+
+        Create a new FsFpnF type from the sequence `__c` (must be the escape-sequence **without ESC prefix**).
+
+
+    *classmethod* :html:`<a id=#fsfpnf-new_fsfpnf><strong>new_FsFpnF</strong></a>`\ (*__c*) -> FsFpnF | NoneSeqs :html:`<a href="./vtf-iodata-c1ctrl#user-content-#fsfpnf-new_fsfpnf">¶</a>`
+
+        Create a new FsFpnF type from the sequence `__c` (must be the escape-sequence **without ESC prefix**).
+        Check the sequence before if the sequence structure fits and return NoneSeqs_ in case of no match.
+
+
+*class* c1ctrl.\ :html:`<a id=#app><strong>APP</strong></a>`\ (Fe) :html:`<a href="./vtf-iodata-c1ctrl#user-content-#app">¶</a>`
+
+    Application defined Sequences  (terminated by ``ESC \`` String Terminator (0x9c))
+
+        - [SOS] ESC ``X`` Start of String (0x98)
+        - [PM ] ESC ``^`` Private Message (0x9e)
+        - [APC] ESC ``_`` Application Program Command (0x9f)
+        
+
+    :html:`<a id=#app-__new__><strong>__new__</strong></a>`\ (*__i*, \*\ *params*, *esc_string=''*) -> APP :html:`<a href="./vtf-iodata-c1ctrl#user-content-#app-__new__">¶</a>`
+
+        Create a new APP type from the intro character `__i` (can be 'X', '^' or '_'),
+        the sequence parameters `params` and the escape-string `esc_string`.
+    
+
+    *classmethod* :html:`<a id=#app-new_app><strong>new_app</strong></a>`\ (*__i*, \*\ *params*, *esc_string=''*) -> APP | NoneSeqs :html:`<a href="./vtf-iodata-c1ctrl#user-content-#app-new_app">¶</a>`
+
+        Create a new APP type from the intro character `__i`,
+        the sequence parameters `params` and the escape-string `esc_string`.
+        Check the sequence before if the sequence structure fits and return NoneSeqs_ in case of no match.
+
+
+
+*class* c1ctrl.\ :html:`<a id=#csi><strong>CSI</strong></a>`\ (Fe) :html:`<a href="./vtf-iodata-c1ctrl#user-content-#csi">¶</a>`
+
+    Control Sequence Introducer (0x9b) ``ESC [ ...``
+
+    :html:`<a id=#csi-__new__><strong>__new__</strong></a>`\ (\*\ *params*, *string=''*, *outro=''*) -> CSI :html:`<a href="./vtf-iodata-c1ctrl#user-content-#csi-__new__">¶</a>`
+    
+        Create a new CSI type from the sequence parameters `params`.
+        The fields `string` and `outro` are optional and will be processed according to EscSegment_.
+    
+
+    *classmethod* :html:`<a id=#csi-new_csi><strong>new_csi</strong></a>`\ (\*\ *params*, *string=''*, *outro=''*) -> CSI :html:`<a href="./vtf-iodata-c1ctrl#user-content-#csi-new_csi">¶</a>`
+    
+        Identical to ``__new__()``.
+
+
+*class* c1ctrl.\ :html:`<a id=#dcs><strong>DCS</strong></a>`\ (Fe) :html:`<a href="./vtf-iodata-c1ctrl#user-content-#dcs">¶</a>`
+
+    Device Control String (0x90) ``ESC P ...`` (terminated by ``ESC \`` String Terminator (0x9c))
+
+
+    :html:`<a id=#dcs-__new__><strong>__new__</strong></a>`\ (\*\ *params*, *esc_string=''*) -> DCS :html:`<a href="./vtf-iodata-c1ctrl#user-content-#dcs-__new__">¶</a>`
+    
+        Create a new DCS type from the sequence parameters `params` and the escape-string `esc_string`.
+    
+
+    *classmethod* :html:`<a id=#dcs-new_dcs><strong>new_dcs</strong></a>`\ (\*\ *params*, *esc_string=''*) -> DCS :html:`<a href="./vtf-iodata-c1ctrl#user-content-#dcs-new_dcs">¶</a>`
+    
+        Identical to ``__new__()``.
+
+
+*class* c1ctrl.\ :html:`<a id=#osc><strong>OSC</strong></a>`\ (Fe) :html:`<a href="./vtf-iodata-c1ctrl#user-content-#osc">¶</a>`
+
+    Operating System Command (0x9d) ``ESC ] ...`` (terminated by ``ESC \`` String Terminator (0x9c))
+
+
+    :html:`<a id=#osc-__new__><strong>__new__</strong></a>`\ (\*\ *params*, *esc_string=''*) -> OSC :html:`<a href="./vtf-iodata-c1ctrl#user-content-#osc-__new__">¶</a>`
+    
+        Create a new OSC type from the sequence parameters `params` and the escape-string `esc_string`.
+    
+
+    *classmethod* :html:`<a id=#osc-new_osc><strong>new_osc</strong></a>`\ (\*\ *params*, *esc_string=''*) -> OSC :html:`<a href="./vtf-iodata-c1ctrl#user-content-#osc-new_osc">¶</a>`
+    
+        Identical to ``__new__()``.
+
+
+*class* c1ctrl.\ :html:`<a id=#ss3><strong>SS3</strong></a>`\ (Fe) :html:`<a href="./vtf-iodata-c1ctrl#user-content-#ss3">¶</a>`
+
+    Single Shift Select of G3 Character Set (VT220) (0x8f) ``ESC O ...``
+
+    :html:`<a id=#ss3-__new__><strong>__new__</strong></a>`\ (\*\ *params*, *string=''*, *outro=''*) -> SS3 :html:`<a href="./vtf-iodata-c1ctrl#user-content-#ss3-__new__">¶</a>`
+    
+        Create a new SS3 type from the sequence parameters `params`.
+        The fields `string` and `outro` are optional and will be processed according to EscSegment_.
+    
+
+    *classmethod* :html:`<a id=#ss3-new_ss3><strong>new_ss3</strong></a>`\ (\*\ *params*, *string=''*, *outro=''*) -> SS3 :html:`<a href="./vtf-iodata-c1ctrl#user-content-#ss3-new_ss3">¶</a>`
+    
+        Identical to ``__new__()``.
+
+
+*class* c1ctrl.\ :html:`<a id=#manualesc><strong>ManualESC</strong></a>`\ (EscSegment) :html:`<a href="./vtf-iodata-c1ctrl#user-content-#manualesc">¶</a>`
+
+    Type for manually entered escape sequence.
+
+
+*class* c1ctrl.\ :html:`<a id=#noneseqs><strong>NoneSeqs</strong></a>`\ (str) :html:`<a href="./vtf-iodata-c1ctrl#user-content-#noneseqs">¶</a>`
+
+    Type for incorrect sequences. (identical to ``str()``)
+
+    :html:`<a id=#noneseqs-__bool__><strong>__bool__</strong></a>`\ () -> bool :html:`<a href="./vtf-iodata-c1ctrl#user-content-#noneseqs-__bool__">¶</a>`
+
+        Returns always False.
+
+
+*class* c1ctrl.\ :html:`<a id=#unknownesc><strong>UnknownESC</strong></a>`\ (EscSegment) :html:`<a href="./vtf-iodata-c1ctrl#user-content-#unknownesc">¶</a>`
+
+    Type for unknown escape sequence.
+
+
+****
+
+:Date:              07 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _`xterm/C1-8-Bit-Control-Characters`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-C1-%5F8-Bit%5F-Control-Characters
+.. _`wikipedia/ANSI_escape_code/Fe_Escape_sequences`: https://en.wikipedia.org/wiki/ANSI_escape_code#Fe_Escape_sequences
+.. _`microsoft/console-virtual-terminal-sequences/simple-cursor-positioning`: https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#simple-cursor-positioning
+.. _`microsoft/console-virtual-terminal-sequences/tabs`: https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#tabs
+
+.. _`xterm/Controls-beginning-with-ESC`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Controls-beginning-with-ESC
+.. _`wikipedia/ANSI_escape_code/Fs_Escape_sequences`: https://en.wikipedia.org/wiki/ANSI_escape_code#Fs_Escape_sequences
+.. _`wikipedia/ANSI_escape_code/Fp_Escape_sequences`: https://en.wikipedia.org/wiki/ANSI_escape_code#Fp_Escape_sequences
+.. _`wikipedia/ANSI_escape_code/nF_Escape_sequences`: https://en.wikipedia.org/wiki/ANSI_escape_code#nF_Escape_sequences
+.. _`microsoft/console-virtual-terminal-sequences/mode-changes`: https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#mode-changes
+
+.. _EscSegment: ./vtf-iodata-esccontainer#user-content-#escsegment
+
+.. _APP: ./vtf-iodata-c1ctrl#user-content-#app
+.. _CSI: ./vtf-iodata-c1ctrl#user-content-#csi
+.. _DCS: ./vtf-iodata-c1ctrl#user-content-#dcs
+.. _Fe: ./vtf-iodata-c1ctrl#user-content-#fe
+.. _Fs, Fp, nF: ./vtf-iodata-c1ctrl#user-content-#fsfpnf
+.. _FsFpnF: ./vtf-iodata-c1ctrl#user-content-#fsfpnf
+.. _ManualESC: ./vtf-iodata-c1ctrl#user-content-#manualesc
+.. _NoneSeqs: ./vtf-iodata-c1ctrl#user-content-#noneseqs
+.. _OSC: ./vtf-iodata-c1ctrl#user-content-#osc
+.. _SS3: ./vtf-iodata-c1ctrl#user-content-#ss3
+.. _UnknownESC: ./vtf-iodata-c1ctrl#user-content-#unknownesc
