@@ -96,7 +96,7 @@ Enter your password: my super secure password
 Use the power of ANSI escape sequences to hypnotize
 ===================================================
 
-.. image:: https://github.com/srccircumflex/TheVTPyProject/blob/main/_doc/pics/_doc/gifs/SGRHypno.gif
+.. image:: https://github.com/srccircumflex/TheVTPyProject/blob/main/_doc/gifs/SGRHypno.gif
     :width: 450
     :alt: SGRHypno.gif
 
