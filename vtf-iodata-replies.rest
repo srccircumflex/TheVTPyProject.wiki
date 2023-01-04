@@ -1,0 +1,519 @@
+
+.. role:: html(raw)
+   :format: html
+
+replies
+#######
+
+
+The module contains the reply types to request_ sequences.
+
+======================  ===========
+Request Factory Class   Reply Type[s]
+======================  ===========
+RequestDECPM_           ReplyDECPM_
+RequestDevice_          ReplyDA_, ReplyCKS_, ReplyTIC_, ReplyTID_
+RequestGeo_             ReplyCP_, ReplyWindow_
+RequestOSColor_         ReplyOSColor_
+======================  ===========
+
+When a request sequence is written to stdout and processed by the emulator,
+the emulator sends the corresponding reply escape sequence to stdin.
+The corresponding reply type is then created by the vtiinterpreter_.
+
+The original sequence is assigned to the attribute ``SEQ`` and the values are parsed into ``REPLY_VALUES``
+(NamedTuple).
+
+The values can also be queried directly via ``__getitem__`` ( ``<Type>[<keyword(not case sensitive)>]`` ).
+
+The types are also used as reference objects for a comparison with ``__eq__()`` ( ``==`` )
+and can be created defined in detail.
+
+
+Module contents
+***************
+
+
+Functions
+=========
+
+
+replies.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Reply | Type[Reply] :html:`<a href="./vtf-iodata-replies#user-content-#eval">¶</a>`
+
+    Return a Reply_ object or type from a representative sting.
+
+    :raises:
+        - ValueError(exception) on errors with the original exception as argument.
+
+
+*class* replies.\ :html:`<a id=#invalidreplyerror><strong>InvalidReplyError</strong></a>`\ (ValueError) :html:`<a href="./vtf-iodata-replies#user-content-#invalidreplyerror">¶</a>`
+
+    Raised if the reply is invalid (handled by vtiinterpreter).
+
+
+Objects
+=======
+
+
+Datatypes
+---------
+
+
+*class* replies.\ :html:`<a id=#reply><strong>Reply</strong></a>`\  :html:`<a href="./vtf-iodata-replies#user-content-#reply">¶</a>`
+
+    The base class for replies.
+
+    Derivatives:
+        - ReplyCKS_
+        - ReplyCP_
+        - ReplyDA_
+        - ReplyDECPM_
+        - ReplyOSColor_
+        - ReplyTIC_
+        - ReplyTID_
+        - ReplyWindow_
+
+
+    **REPLY_VALUES**: None | NamedTuple
+
+        The fields depend on the detailed reply type, see below.
+
+
+    **SEQS**: None | str
+
+        origin sequence
+
+
+    :html:`<a id=#reply-__contains__><strong>__contains__</strong></a>`\ (*name*) :html:`<a href="./vtf-iodata-replies#user-content-#reply-__contains__">¶</a>`
+    
+        Return whether the reply type contains the value with `name`.
+        Not case sensitive and spaces are converted to ``"_"``.
+
+        >>> "id" in <ReplyCKS>
+    
+
+    :html:`<a id=#reply-__eq__><strong>__eq__</strong></a>`\ (*other*) :html:`<a href="./vtf-iodata-replies#user-content-#reply-__eq__">¶</a>`
+    
+        Return whether `other` is the same kind of instance and the defined parameters of the
+        reference object correlate with those of the `other` one.
+    
+
+    :html:`<a id=#reply-__getitem__><strong>__getitem__</strong></a>`\ (*name*) :html:`<a href="./vtf-iodata-replies#user-content-#reply-__getitem__">¶</a>`
+    
+        Get the reply value by `name`. Not case sensitive and spaces are converted to ``"_"``.
+
+        >>> <ReplyCKS>["id"]
+        >>> <ReplyTID>["Manufacturing side"]
+
+        :raises:
+            - AttributeError if the value is not available.
+
+
+    :html:`<a id=#reply-__hash__><strong>__hash__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-replies#user-content-#reply-__hash__">¶</a>`
+
+        hash of ``repr(self)``
+
+
+    :html:`<a id=#reply-__init__><strong>__init__</strong></a>`\ (\*\ *args*, \**\ *kwargs*) :html:`<a href="./vtf-iodata-replies#user-content-#reply-__init__">¶</a>`
+
+        Create a reference object over the parent class.
+
+
+    :html:`<a id=#reply-__iter__><strong>__iter__</strong></a>`\ () -> Generator[tuple[str, Any]]: :html:`<a href="./vtf-iodata-replies#user-content-#reply-__iter__">¶</a>`
+
+        Generator[<(reply value name, reply value)>]
+
+        :raises:
+            - AttributeError: REPLY_VALUES of the parent class are None
+
+
+    :html:`<a id=#reply-__repr__><strong>__repr__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-replies#user-content-#reply-__repr__">¶</a>`
+
+        special
+    
+
+    :html:`<a id=#reply-__str__><strong>__str__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-replies#user-content-#reply-__str__">¶</a>`
+
+        ``SEQ``
+
+        :raises:
+            - TypeError: SEQS of reference objects are None
+    
+
+    *staticmethod* :html:`<a id=#reply-eval><strong>eval</strong></a>`\ (*x*) -> Reply :html:`<a href="./vtf-iodata-replies#user-content-#reply-eval">¶</a>`
+    
+        Create a `Reply` object from a representative sting of a `Reply` object.
+
+        :raises:
+            - ValueError(exception) on errors with the original exception as argument.
+    
+
+
+*class* replies.\ :html:`<a id=#replycks><strong>ReplyCKS</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replycks">¶</a>`
+
+    [DECCKSR] Memory Checksum Report
+    
+    `ReplyCKS["ID"]`: int
+        only set if defined at request
+    
+    `ReplyCKS["CHECKSUM"]`: str[four hexadecimal digits]
+        The checksum report of the current text macro definitions.
+
+    # Resources:
+     ; `vt100.net/DECCKSR`_
+     ; `xterm/CSI/DSR-DEC/DECCKSR`_
+
+
+    :html:`<a id=#replycks-__init__><strong>__init__</strong></a>`\ (\*, *ID=None*, *CHECKSUM=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replycks-__init__">¶</a>`
+
+        Create a new reference object.
+
+        If a keyword is not specified, the comparison of this value is skipped and becomes True,
+        otherwise the expected values must be parameterized by strings.
+
+
+
+*class* replies.\ :html:`<a id=#replycp><strong>ReplyCP</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replycp">¶</a>`
+
+    [CPR] Cursor Position Report | [DECXCPR] Extended Cursor Position
+    
+    `ReplyCP["x"]`: int
+        current column
+    
+    `ReplyCP["y"]`: int
+        current line
+    
+    `ReplyCP["PAGE"]`: int
+        current page (only set if the extended mode was used)
+    
+    # Resources:
+     ; `xterm/CSI/DSR/CPR`_
+     ; `xterm/CSI/DSR-DEC/DECXCPR`_
+
+
+    :html:`<a id=#replycp-__init__><strong>__init__</strong></a>`\ (\*, *PAGE=None*, *x=None*, *y=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replycp-__init__">¶</a>`
+
+        Create a new reference object.
+
+        If a keyword is not specified, the comparison of this value is skipped and becomes True.
+
+        The coordinates can be defined as an explicit position ( ``<int>`` )
+        or as a range ( ``tuple(<start>, <stop>)`` ).
+
+
+*class* replies.\ :html:`<a id=#replyda><strong>ReplyDA</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replyda">¶</a>`
+
+    [DA1] Primary Device Attributes
+    
+    `ReplyDA["VT"]`: int | str
+        Current operating VT level. Known class codes are converted into levels.
+    
+        Known classes:
+            - 1 = 100 or 101 = 100
+            - 1 ; 0 = 101
+            - 4 = 132
+            - 6 = 102
+            - 7 = 131
+            - 12 = 125
+            - 62 = 220
+            - 63 = 320
+            - 64 = 420
+    
+        If the level is not found, `ReplyDA["VT"]` is the unconverted class code (str)
+        if the value is greater than 64 (level >= 4); otherwise `ReplyDA["VT"]` is ``None``.
+    
+    `ReplyDA["PARAMS"]`: tuple[int, ...]
+        Device attributes.
+    
+        Attributes for levels less than 220:
+            - 0 = no options
+            - 2 = advanced video options
+            - 6 = advanced video and graphics
+    
+        Attributes for levels greater/equal than 220:
+            - 0 = no options
+            - 1 = 132-columns
+            - 2 = Printer
+            - 3 = ReGIS graphics
+            - 4 = Sixel graphics
+            - 6 = selective erase
+            - 7 = soft character set
+            - 8 = user-defined keys
+            - 9 = national replacement charachter set
+            - 15 = technical characters
+            - 16 = locator port
+            - 17 = terminal state interrogation
+            - 18 = user windows
+            - 21 = horizontal scrolling
+            - 22 = ANSI color
+            - 28 = rectangular editing
+            - 29 = ANSI text locator
+            - 42 = CHARSET_ISO_LATIN2
+            - 45 = soft key map
+            - 46 = ASCII emulation
+
+    Under Windows cmd, ``ReplyDA(VT=100, PARAMS=(0,))`` is always emitted.
+
+    # Resources:
+     ; `vt100.net/DA1`_
+     ; `xterm/CSI/Primary-DA`_
+     ; `microsoft/console-virtual-terminal-sequences/query-state`_
+
+
+    :html:`<a id=#replyda-__init__><strong>__init__</strong></a>`\ (\*, *VT=None*, *PARAMS=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replyda-__init__">¶</a>`
+
+        Create a new reference object.
+
+        If a keyword is not specified, the comparison of this value is skipped and becomes True.
+
+        `VT` can be explicitly defined as one of the known levels ( ``<int>`` )
+        or as an unknown classes id, whose value implies a level >= 4. ( ``<str>`` ).
+        To represent a selection of possible values, these can be represented by a tuple.
+
+        The parameter values can be defined as a single expected value or as a tuple of expected values;
+        the comparison becomes true if every value from it is present in the object.
+
+
+*class* replies.\ :html:`<a id=#replydecpm><strong>ReplyDECPM</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replydecpm">¶</a>`
+
+    [DECRQM] Request DEC Mode [DECRPM]
+
+    `ReplyDECPM["MODE"]`: int
+        The queried DEC mode.
+
+    `ReplyDECPM["VALUE"]`: int
+        The return value.
+
+        - 0 = not recognized
+        - 1 = set
+        - 2 = reset
+        - 3 = permanently set
+        - 4 = permanently reset
+
+    The return value is also stored in the global `decpm.__ReplyCache__`_ during interpretation,
+    for a query via `DECPrivateMode.reply_cache(<mode>)`_.
+
+    # Resources:
+     ; `vt100.net/DECRPM`_
+     ; `xterm/CSI/DECRQM`_
+
+
+    :html:`<a id=#replydecpm-__init__><strong>__init__</strong></a>`\ (\*, *MODE=None*, *VALUE=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replydecpm-__init__">¶</a>`
+
+        Create a new reference object.
+
+        If a keyword is not specified, the comparison of this value is skipped and becomes True.
+
+        To represent a selection of possible values, these can be represented by a tuple.
+
+        
+*class* replies.\ :html:`<a id=#replyoscolor><strong>ReplyOSColor</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replyoscolor">¶</a>`
+
+    [OSC] Operating System Command Color Palette Reply
+
+    `ReplyOSColor["TARGET"]`: int
+        The index to which the value refers.
+
+        - Palette colors:  (The real values of the palette colors are negated)
+            - ``0`` | ``-8`` : black | bright black
+            - ``-1`` | ``-9`` : red | bright red
+            - ``-2`` | ``-10`` : green | bright green
+            - ``-3`` | ``-11`` : yellow | bright yellow
+            - ``-4`` | ``-12`` : blue | bright blue
+            - ``-5`` | ``-13`` : magenta | bright magenta
+            - ``-6`` | ``-14`` : cyan | bright cyan
+            - ``-7`` | ``-15`` : white | bright white
+            - ``-255 - 0``: remainder of the 256-color table
+
+        - Environment colors:
+            - ``10`` | ``15`` : foreground | Tektronix foreground
+            - ``11`` | ``16`` : background | Tektronix background
+
+        - Cursor colors:
+            - ``12`` | ``18`` : standard | Tektronix cursor
+
+        - Highlighting colors:
+            - ``19`` : foreground
+            - ``17`` : background
+
+        - Pointer colors
+            - ``13`` : foreground
+            - ``14`` : background
+
+    `ReplyOSColor["r"]`: int
+        red of the rgb value
+
+    `ReplyOSColor["g"]`: int
+        green of the rgb value
+
+    `ReplyOSColor["b"]`: int
+        blue of the rgb value
+
+    # Resources:
+     ; `xterm/OSC`_
+
+
+    :html:`<a id=#replyoscolor-__init__><strong>__init__</strong></a>`\ (\*, *TARGET=None*, *R=None*, *G=None*, *B=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replyoscolor-__init__">¶</a>`
+
+        Create a new reference object.
+
+        If a keyword is not specified, the comparison of this value is skipped and becomes True.
+
+        `TARGET` can be explicitly defined ( ``<int>`` ) or as a selection of possible values,
+        these can be represented by a tuple.
+
+        `R`, `G` and `B` can be explicitly defined ( ``<int>`` ) or as a range ( ``tuple(<start>, <stop>)`` ).
+
+
+
+*class* replies.\ :html:`<a id=#replytic><strong>ReplyTIC</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replytic">¶</a>`
+
+    [DA2] Secondary Device Attributes
+
+    `ReplyTIC["VT"]`: int | str
+        Terminal identification code. Known classes codes are converted into levels.
+
+        Known classes:
+            - 0 = 100
+            - 1 = 220
+            - 2 = 240 or 241 = 240
+            - 18 = 330
+            - 19 = 340
+            - 24 = 320
+            - 32 = 382
+            - 41 = 420
+            - 61 = 510
+            - 64 = 520
+            - 65 = 525
+
+        If the level is not found, `ReplyTIC["VT"]` is the unconverted class code (str)
+        if the value is greater than 65 (level >= 5); otherwise `ReplyTIC["VT"]` is ``None``.
+
+    `ReplyTIC["FIRMWARE"]`: int
+        Firmware version
+
+    `ReplyTIC["KEYBOARD"]`: bool
+        - True = PC Keyboard option
+        - False = STD Keyboard
+
+    # Resources:
+     ; `vt100.net/DA2`_
+     ; `xterm/CSI/Secondary-DA`_
+
+
+    
+
+
+    :html:`<a id=#replytic-__init__><strong>__init__</strong></a>`\ (\*, *VT=None*, *FIRMWARE=None*, *KEYBOARD=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replytic-__init__">¶</a>`
+
+        Create a new reference object.
+
+        If a keyword is not specified, the comparison of this value is skipped and becomes True.
+
+        `VT` can be explicitly defined as one of the known levels ( ``<int>`` )
+        or as an unknown classes id, whose value implies a level >= 5. ( ``<str>`` ).
+        To represent a selection of possible values, these can be represented by a tuple.
+
+        `FIRMWARE` can be explicitly defined as a id ( ``<int>`` ) or as an tuple
+        ( ``(<int>, <int>, ...)`` ) to represent a selection of possible values.
+
+
+*class* replies.\ :html:`<a id=#replytid><strong>ReplyTID</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replytid">¶</a>`
+
+    [DA3] Tertiary Device Attributes
+
+    `ReplyTID["MANUFACTURING_SIDE"]`: str[one hexadecimal digit]
+        Manufacturing side code
+
+    `ReplyTID["TERMINAL_ID"]`: str[three hexadecimal digits]
+        Unique terminal manufacturer identification
+
+    # Resources:
+     ; `vt100.net/DA3`_
+
+
+    :html:`<a id=#replytid-__init__><strong>__init__</strong></a>`\ (\*, *MANUFACTURING_SIDE=None*, *TERMINAL_ID=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replytid-__init__">¶</a>`
+
+        Create a new reference object.
+
+        If a keyword is not specified, the comparison of this value is skipped and becomes True,
+        otherwise the expected values must be parameterized by strings.
+        
+
+*class* replies.\ :html:`<a id=#replywindow><strong>ReplyWindow</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replywindow">¶</a>`
+
+    [XTWINOPS] Extended Window Options
+
+    `ReplyWindow["MODE"]`: int
+        The mode used.
+
+    `ReplyWindow["x"]`: int
+        x-axis value
+
+    `ReplyWindow["y"]`: int
+        y-axis value
+
+    # Resources:
+     ; `xterm/CSI/Report xterm text area size`_
+
+
+    :html:`<a id=#replywindow-__init__><strong>__init__</strong></a>`\ (\*, *MODE=None*, *x=None*, *y=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replywindow-__init__">¶</a>`
+
+        Create a new reference object.
+
+        If a keyword is not specified, the comparison of this value is skipped and becomes True.
+
+        The coordinates can be defined as an explicit position ( ``<int>`` )
+        or as a range ( ``tuple(<start>, <stop>)`` ).
+
+
+****
+
+:Date:              07 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _`vt100.net/DECCKSR`: https://vt100.net/docs/vt510-rm/DECCKSR.html
+.. _`xterm/CSI/DSR-DEC/DECCKSR`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h4-Functions-using-CSI-%5F-ordered-by-the-final-character-lparen-s-rparen%3ACSI-%3F-Ps-n%3APs-%3D-6-3.1ED2
+
+.. _`xterm/CSI/DSR/CPR`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h4-Functions-using-CSI-%5F-ordered-by-the-final-character-lparen-s-rparen%3ACSI-Ps-n%3APs-%3D-6.1E06
+.. _`xterm/CSI/DSR-DEC/DECXCPR`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h4-Functions-using-CSI-%5F-ordered-by-the-final-character-lparen-s-rparen%3ACSI-%3F-Ps-n%3APs-%3D-6.1E72
+
+.. _`vt100.net/DA1`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h4-Functions-using-CSI-%5F-ordered-by-the-final-character-lparen-s-rparen%3ACSI-Ps-c.1CA3
+.. _`xterm/CSI/Primary-DA`: https://vt100.net/docs/vt510-rm/DA1.html
+.. _`microsoft/console-virtual-terminal-sequences/query-state`: https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#query-state
+
+.. _`vt100.net/DECRPM`: https://vt100.net/docs/vt510-rm/DECRPM.html
+.. _`xterm/CSI/DECRQM`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h4-Functions-using-CSI-%5F-ordered-by-the-final-character-lparen-s-rparen%3ACSI-Ps-%24-p.1D01
+
+.. _`xterm/OSC`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Operating-System-Commands
+
+.. _`vt100.net/DA2`: https://vt100.net/docs/vt510-rm/DA2.html
+.. _`xterm/CSI/Secondary-DA`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h4-Functions-using-CSI-%5F-ordered-by-the-final-character-lparen-s-rparen%3ACSI-gt-Ps-c.1DAB
+
+.. _`vt100.net/DA3`: https://vt100.net/docs/vt510-rm/DA3.html
+
+.. _`xterm/CSI/Report xterm text area size`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h4-Functions-using-CSI-%5F-ordered-by-the-final-character-lparen-s-rparen%3ACSI-Ps%3BPs%3BPs-t%3APs-%3D-1-4.2064
+
+.. _decpm.__ReplyCache__: ./vtf-iodata-decpm#user-content-#__replycache__
+.. _DECPrivateMode.reply_cache(<mode>): ./vtf-iodata-decpm#user-content-#decprivatemode-reply_cache
+
+.. _request: ./vtf-iodata-requests
+.. _RequestDECPM: ./vtf-iodata-requests#user-content-#requestdecpm
+.. _RequestDevice: ./vtf-iodata-requests#user-content-#requestdevice
+.. _RequestGeo: ./vtf-iodata-requests#user-content-#requestgeo
+.. _RequestOSColor: ./vtf-iodata-requests#user-content-#requestoscolor
+
+.. _vtiinterpreter: ./vtf-iosys-vtiinterpreter
+
+.. _Reply: ./vtf-iodata-reply
+.. _ReplyCKS: ./vtf-iodata-reply#user-content-#replycks
+.. _ReplyCP: ./vtf-iodata-reply#user-content-#replycp
+.. _ReplyDA: ./vtf-iodata-reply#user-content-#replyda
+.. _ReplyDECPM: ./vtf-iodata-reply#user-content-#replydecpm
+.. _ReplyOSColor: ./vtf-iodata-reply#user-content-#replyoscolor
+.. _ReplyTIC: ./vtf-iodata-reply#user-content-#replytic
+.. _ReplyTID: ./vtf-iodata-reply#user-content-#replytid
+.. _ReplyWindow: ./vtf-iodata-reply#user-content-#replywindow
