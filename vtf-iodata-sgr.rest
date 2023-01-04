@@ -1,0 +1,793 @@
+
+.. role:: html(raw)
+   :format: html
+
+sgr
+####
+
+
+The module contains the special type for the text styling sequences "Select Graphic Rendition" (SGR).
+See also |moduleesccontainer|_ and its properties, these were developed especially for this data type.
+
+The SGR types SGRSeqs_ and SGRWrap_ receive the parameterization of the sequence by SGRParams_ objects.
+SGRParams for the color parameterization are created using the static factory methods in classes
+Fore_, Ground_ and `_ColoredUnderline`_. Parameters for the appearance are available as constants or in
+container classes. The parameters may be specified multibyte or concatenated ( ``+`` ).
+
+A selection of the basic color palette for foregrounds and backgrounds are available in the factory classes
+as class variables; in the attributes extended by `_rel`, the parameters for the terminal color palette slots
+are stored. These are referenced internally by the emulator and can be overwritten
+(see `OSColorControl.set_rel_color`_).
+
+>>> SGRSeqs(Fore.blue, Ground.name('gold') + BOLD)
+"\x1b[38;2;0;0;255;48;2;255;215;0;1m"
+>>> SGRWrap(" < Python > ", Fore.hex("FFDD53"), StyleBasics.UNDERLINE, Ground.rgb(58, 118, 166))
+"\x1b[38;2;255;221;83;4;48;2;58;118;166m < Python > \x1b[m"
+
+The sequence types are equipped with the `__STYLE_GATE__`_ decorator.
+
+
+Module contents
+***************
+
+
+Constants
+=========
+
+:html:`<a id=#blink><strong>BLINK</strong></a>`\   =  StyleBasics.blink :html:`<a href="./vtf-iodata-sgr#user-content-#blink">¶</a>`
+
+:html:`<a id=#bold><strong>BOLD</strong></a>`\    =  StyleBasics.bold :html:`<a href="./vtf-iodata-sgr#user-content-#bold">¶</a>`
+
+    Some terminals and the Windows cmd represent bold text as a bright version.
+
+:html:`<a id=#dim><strong>DIM</strong></a>`\    =  StyleBasics.dim :html:`<a href="./vtf-iodata-sgr#user-content-#dim">¶</a>`
+
+:html:`<a id=#invert><strong>INVERT</strong></a>`\    =  StyleBasics.invert :html:`<a href="./vtf-iodata-sgr#user-content-#invert">¶</a>`
+
+:html:`<a id=#reset><strong>RESET</strong></a>`\    =  StyleBasics.purge_sgr :html:`<a href="./vtf-iodata-sgr#user-content-#reset">¶</a>`
+
+:html:`<a id=#strike><strong>STRIKE</strong></a>`\    =  StyleBasics.strike :html:`<a href="./vtf-iodata-sgr#user-content-#strike">¶</a>`
+
+:html:`<a id=#underline><strong>UNDERLINE</strong></a>`\    =  StyleBasics.underline :html:`<a href="./vtf-iodata-sgr#user-content-#underline">¶</a>`
+
+
+Containers
+----------
+
+
+*class* sgr.\ :html:`<a id=#stylebasics><strong>StyleBasics</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#stylebasics">¶</a>`
+
+    Collection of basic SGR style parameters.
+
+
+    **blink** = SGRParams(5)
+
+    **bold** = SGRParams(1)
+
+    **dim** = SGRParams(2)
+
+    **invert** = SGRParams(7)
+
+    **purge_sgr** = SGRParams(0)
+
+    **strike** = SGRParams(9)
+
+    **underline** = SGRParams(4)
+
+    *class* **SupportRare**
+
+        rarely supported
+
+
+        **blink_rapid** = SGRParams(6)
+
+        **hide** = SGRParams(8)
+
+        **italic** = SGRParams(3)
+
+        **underline_doubly** = SGRParams(21)
+
+
+
+*class* sgr.\ :html:`<a id=#stylefonts><strong>StyleFonts</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#stylefonts">¶</a>`
+
+    Collection of font parameters. Rarely supported in general.
+
+
+    **XI** = SGRParams(11)
+
+    **XII** = SGRParams(12)
+
+    **XIII** = SGRParams(13)
+
+    **XIV** = SGRParams(14)
+
+    **XIX** = SGRParams(19)
+
+    **XV** = SGRParams(15)
+
+    **XVI** = SGRParams(16)
+
+    **XVII** = SGRParams(17)
+
+    **XVIII** = SGRParams(18)
+
+    **reset** = **default** = SGRParams(10)
+
+    *class* **SupportRare**
+
+        supported even more rarely
+
+
+        **blackletter** = SGRParams(20)
+
+
+
+*class* sgr.\ :html:`<a id=#styleresets><strong>StyleResets</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#styleresets">¶</a>`
+
+    Collection of resets of the corresponding parameters.
+
+
+    | **any** = (
+    |     StyleBasics.not_bold +
+    |     StyleBasics.not_italic +
+    |     StyleBasics.not_blackletter +
+    |     StyleBasics.not_underlined +
+    |     StyleBasics.not_blink +
+    |     StyleBasics.not_invert +
+    |     StyleBasics.not_hide +
+    |     StyleBasics.not_strike
+    | )
+
+    **not_blackletter** = SGRParams(23)
+
+    **not_blink** = SGRParams(25)
+
+    **not_bold** = SGRParams(22)
+
+    **not_hide** = SGRParams(28)
+
+    **not_invert** = SGRParams(27)
+
+    **not_italic** = SGRParams(23)
+
+    **not_strike** = SGRParams(29)
+
+    **not_underlined** = SGRParams(24)
+
+    **purge_sgr** = StyleBasics.purge_sgr
+
+
+
+*class* sgr.\ :html:`<a id=#stylespecials><strong>StyleSpecials</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#stylespecials">¶</a>`
+
+    Collection of special style parameters. Rarely supported in general.
+
+
+    **proportional_spacing** = SGRParams(26)
+
+    **not_proportional_spacing** = SGRParams(50)
+
+    **overlined** = SGRParams(53)
+
+    **not_overlined** = SGRParams(55)
+
+    *class* **Ideogram**:
+
+        **underline** = SGRParams(60)
+
+        **underline_doubly** = SGRParams(61)
+
+        **overline** = SGRParams(62)
+
+        **overline_doubly** = SGRParams(63)
+
+        **stress** = SGRParams(64)
+
+        **reset** = SGRParams(65)
+
+    *class* **SupportMintty**:
+
+        Supported only by Mintty.
+
+
+        **framed** = SGRParams(51)
+
+        **encircled** = SGRParams(52)
+
+        **not_framed** = SGRParams(54)
+
+        **not_encircled** = SGRParams(54)
+
+        **superscript** = SGRParams(73)
+
+        **subscript** = SGRParams(74)
+
+        **not_superscript** = SGRParams(75)
+
+        **not_subscript** = SGRParams(75)
+
+
+Functions
+=========
+
+
+| *@lru_cache()*
+| sgr.\ :html:`<a id=#_get256><strong>_get256</strong></a>`\ (*_256*) -> tuple[int, int] :html:`<a href="./vtf-iodata-sgr#user-content-#_get256">¶</a>`
+
+    (5, <256>)
+
+    Create a component for the SGR color parameterization by using an index from the 256 colors palette.
+    (Internal)
+
+    :raises:
+        - ValueError(_256): if `_256` is not in range.
+    
+
+| *@lru_cache()*
+| sgr.\ :html:`<a id=#_getname><strong>_getname</strong></a>`\ (*color*, *src_table=search(".\*[\\\\\\\\/]", __file__).group() + '_rgb/_X11color_table.txt'*) -> tuple[int, int, int, int] :html:`<a href="./vtf-iodata-sgr#user-content-#_getname">¶</a>`
+
+    (2, <r>, <g>, <b>)
+
+    Create a component for the SGR color parameterization by using rgb values from the `X11 color`_ table.
+    (Internal)
+
+    :raises:
+        - LookupError(color): if the color name is not contained in the X11 table.
+
+
+| *@lru_cache()*
+| sgr.\ :html:`<a id=#_getrgb><strong>_getrgb</strong></a>`\ (*r*, *g*, *b*) -> tuple[int, int, int, int] :html:`<a href="./vtf-iodata-sgr#user-content-#_getrgb">¶</a>`
+
+    (2, <r>, <g>, <b>)
+
+    Create a component for the SGR color parameterization by using rgb values.
+    (Internal)
+
+    :raises:
+        - ValueError(r, g, b): if one of (r, g, b) is not in range.
+    
+
+sgr.\ :html:`<a id=#hasname><strong>hasname</strong></a>`\ (*color*) -> tuple[int, int, int, int] | None :html:`<a href="./vtf-iodata-sgr#user-content-#hasname">¶</a>`
+
+    Returns ``(2, r, g, b)`` if `color` is contained in the `X11 color`_ table, otherwise ``None``.
+
+    `Color table: ./_rgb/_X11color_table.txt`
+
+
+Objects
+=======
+
+
+Factory Classes
+---------------
+
+
+*class* sgr.\ :html:`<a id=#fore><strong>Fore</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#fore">¶</a>`
+
+    Factory methods and default values for SGR foreground color parameters.
+
+
+    **black** = SGRParams(38, \*_getrgb(0, 0, 0))
+
+    **black_rel** = SGRParams(30)
+
+    **blue** = SGRParams(38, \*_getrgb(0, 0, 255))
+
+    **blue_rel** = SGRParams(34)
+
+    **cyan** = SGRParams(38, \*_getrgb(0, 255, 255))
+
+    **cyan_rel** = SGRParams(36)
+
+    **green** = SGRParams(38, \*_getrgb(0, 255, 0))
+
+    **green_rel** = SGRParams(32)
+
+    **magenta** = SGRParams(38, \*_getrgb(255, 0, 255))
+
+    **magenta_rel** = SGRParams(35)
+
+    **red** = SGRParams(38, \*_getrgb(255, 0, 0))
+
+    **red_rel** = SGRParams(31)
+
+    **reset** = **default** = SGRParams(39)
+
+    **white** = SGRParams(38, \*_getrgb(255, 255, 255))
+
+    **white_rel** = SGRParams(37)
+
+    **yellow** = SGRParams(38, \*_getrgb(255, 255, 0))
+
+    **yellow_rel** = SGRParams(33)
+
+
+    *staticmethod* :html:`<a id=#fore-b256><strong>b256</strong></a>`\ (*_256*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#fore-b256">¶</a>`
+
+        SGRParams(38, 5, _256)
+
+        Get the color parameters from the base 256 table.
+
+        :raises:
+            - ValueError(_256): if `_256` is not in range.
+
+
+    *overload* :html:`<a id=#fore-get><strong>get</strong></a>`\ (*color_name*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
+        
+    *overload* :html:`<a id=#fore-get><strong>get</strong></a>`\ (*hex_string*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
+        
+    *overload* :html:`<a id=#fore-get><strong>get</strong></a>`\ (*b256*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
+        
+    *overload* :html:`<a id=#fore-get><strong>get</strong></a>`\ (*r*, *g*, *b*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
+
+    *staticmethod* :html:`<a id=#fore-get><strong>get</strong></a>`\ (\*\ *args*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
+
+        SGRParams(38, 2, r, g, b)  |  SGRParams(38, 5, b256)
+
+        Get the color parameters from a hex string ( ``"#<rrggbb>"`` ),
+        from numeric rgb values ( ``<int>``, ``<int>``, ``<int>`` )
+        by an `X11 color`_ name ( ``"<X11 color name>"`` )
+        or from the 256-color table ( ``<int>`` ).
+
+        :raises:
+            - LookupError(color name): if the color name is not contained in the X11 table.
+            - ValueError(r, g, b): if one of (r, g, b) is not in range.
+            - ValueError(base 256): if `b256` is not in range.
+            - ValueError(hex-string): if the hex-literal is invalid.
+
+
+    *staticmethod* :html:`<a id=#fore-hex><strong>hex</strong></a>`\ (*x*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#fore-hex">¶</a>`
+
+        SGRParams(38, 2, r, g, b)
+    
+        Get the color parameters from a hex string ( ``"rrggbb"`` [ ! ] without ``"#"`` ).
+    
+        :raises:
+            - ValueError(r, g, b): if one of (r, g, b) is not in range.
+            - ValueError(hex-string): if the hex-literal is invalid.
+            
+    
+
+    *staticmethod* :html:`<a id=#fore-name><strong>name</strong></a>`\ (*color*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#fore-name">¶</a>`
+
+        SGRParams(38, 2, r, g, b)
+
+        Get the color parameter by an name from the `X11 color`_ table. (`Color table: ./_rgb/_X11color_table.txt`)
+
+        :raises:
+            - LookupError(color name): if the color name is not contained in the X11 table.
+
+
+    *staticmethod* :html:`<a id=#fore-rgb><strong>rgb</strong></a>`\ (*r*, *g*, *b*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#fore-rgb">¶</a>`
+
+        SGRParams(38, 2, r, g, b)
+    
+        Get the color parameters from numeric rgb values.
+
+        :raises:
+            - ValueError(r, g, b): if one of (r, g, b) is not in range.
+            
+    
+*class* sgr.\ :html:`<a id=#ground><strong>Ground</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#ground">¶</a>`
+
+    Factory methods and default values for background color SGR parameters.
+
+
+    **black** = SGRParams(48, \*_getrgb(0, 0, 0))
+
+    **black_rel** = SGRParams(40)
+
+    **blue** = SGRParams(48, \*_getrgb(0, 0, 255))
+
+    **blue_rel** = SGRParams(44)
+
+    **cyan** = SGRParams(48, \*_getrgb(0, 255, 255))
+
+    **cyan_rel** = SGRParams(46)
+
+    **green** = SGRParams(48, \*_getrgb(0, 255, 0))
+
+    **green_rel** = SGRParams(42)
+
+    **magenta** = SGRParams(48, \*_getrgb(255, 0, 255))
+
+    **magenta_rel** = SGRParams(45)
+
+    **red** = SGRParams(48, \*_getrgb(255, 0, 0))
+
+    **red_rel** = SGRParams(41)
+
+    **reset** = **default** = SGRParams(49)
+
+    **white** = SGRParams(48, \*_getrgb(255, 255, 255))
+
+    **white_rel** = SGRParams(47)
+
+    **yellow** = SGRParams(48, \*_getrgb(255, 255, 0))
+
+    **yellow_rel** = SGRParams(43)
+
+    *staticmethod* :html:`<a id=#ground-b256><strong>b256</strong></a>`\ (*_256*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#ground-b256">¶</a>`
+
+        SGRParams(48, 5, _256)
+
+        Get the color parameters from the base 256 table.
+
+        :raises:
+            - ValueError(_256): if `_256` is not in range.
+            
+    
+
+    *overload* :html:`<a id=#ground-get><strong>get</strong></a>`\ (*color_name*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
+
+    *overload* :html:`<a id=#ground-get><strong>get</strong></a>`\ (*hex_string*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
+
+    *overload* :html:`<a id=#ground-get><strong>get</strong></a>`\ (*b256*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
+
+    *overload* :html:`<a id=#ground-get><strong>get</strong></a>`\ (*r*, *g*, *b*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
+
+    *staticmethod* :html:`<a id=#ground-get><strong>get</strong></a>`\ (\*\ *args*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
+
+        SGRParams(38, 2, r, g, b)  |  SGRParams(38, 5, b256)
+    
+        Get the color parameters from a hex string ( ``"#<rrggbb>"`` ),
+        from numeric rgb values ( ``<int>``, ``<int>``, ``<int>`` )
+        by an `X11 color`_ name ( ``"<X11 color name>"`` )
+        or from the 256-color table ( ``<int>`` ).
+
+        :raises:
+            - LookupError(color name): if the color name is not contained in the X11 table.
+            - ValueError(r, g, b): if one of (r, g, b) is not in range.
+            - ValueError(base 256): if `b256` is not in range.
+            - ValueError(hex-string): if the hex-literal is invalid.
+    
+
+    *staticmethod* :html:`<a id=#ground-hex><strong>hex</strong></a>`\ (*x*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#ground-hex">¶</a>`
+
+        SGRParams(48, 2, r, g, b)
+
+        Get the color parameters from a hex string ( ``"rrggbb"`` [ ! ] without ``"#"`` ).
+
+        :raises:
+            - ValueError(r, g, b): if one of (r, g, b) is not in range.
+            - ValueError(hex-string): if the hex-literal is invalid.
+    
+
+    *staticmethod* :html:`<a id=#ground-name><strong>name</strong></a>`\ (*color*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#ground-name">¶</a>`
+
+        SGRParams(48, 2, r, g, b)
+
+        Get the color parameter by an name from the `X11 color`_ table. (`Color table: ./_rgb/_X11color_table.txt`)
+
+        :raises:
+            - LookupError(color name): if the color name is not contained in the X11 table.
+    
+
+    *staticmethod* :html:`<a id=#ground-rgb><strong>rgb</strong></a>`\ (*r*, *g*, *b*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#ground-rgb">¶</a>`
+
+        SGRParams(48, 2, r, g, b)
+    
+        Get the color parameters from numeric rgb values.
+    
+        :raises:
+            - ValueError(r, g, b): if one of (r, g, b) is not in range.
+
+
+
+*class* sgr.\ :html:`<a id=#_coloredunderline><strong>_ColoredUnderline</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline">¶</a>`
+
+    Emulator dependent support of colored underlines.
+
+    Known emulators:
+        - Kitty
+        - VTE
+        - Mintty
+        - iTerm2
+
+
+    **black** = SGRParams(58, \*_getrgb(0, 0, 0))
+
+    **blue** = SGRParams(58, \*_getrgb(0, 0, 255))
+
+    **cyan** = SGRParams(58, \*_getrgb(0, 255, 255))
+
+    **green** = SGRParams(58, \*_getrgb(0, 255, 0))
+
+    **magenta** = SGRParams(58, \*_getrgb(255, 0, 255))
+
+    **red** = SGRParams(58, \*_getrgb(255, 0, 0))
+
+    **reset** = **default** = SGRParams(59)
+
+    **white** = SGRParams(58, \*_getrgb(255, 255, 255))
+
+    **yellow** = SGRParams(58, \*_getrgb(255, 255, 0))
+
+
+    *staticmethod* :html:`<a id=#_coloredunderline-b256><strong>b256</strong></a>`\ (*_256*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-b256">¶</a>`
+
+        SGRParams(58, 5, _256)
+
+        Get the color parameters from the base 256 table.
+
+        :raises:
+            - ValueError(_256): if `_256` is not in range.
+    
+
+    *overload* :html:`<a id=#_coloredunderline-get><strong>get</strong></a>`\ (*color_name*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
+
+    *overload* :html:`<a id=#_coloredunderline-get><strong>get</strong></a>`\ (*hex_string*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
+
+    *overload* :html:`<a id=#_coloredunderline-get><strong>get</strong></a>`\ (*b256*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
+
+    *overload* :html:`<a id=#_coloredunderline-get><strong>get</strong></a>`\ (*r*, *g*, *b*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
+
+    *staticmethod* :html:`<a id=#_coloredunderline-get><strong>get</strong></a>`\ (\*\ *args*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
+
+        SGRParams(38, 2, r, g, b)  |  SGRParams(38, 5, b256)
+    
+        Get the color parameters from a hex string ( ``"#<rrggbb>"`` ),
+        from numeric rgb values ( ``<int>``, ``<int>``, ``<int>`` )
+        by an `X11 color`_ name ( ``"<X11 color name>"`` )
+        or from the 256-color table ( ``<int>`` ).
+
+        :raises:
+            - LookupError(color name): if the color name is not contained in the X11 table.
+            - ValueError(r, g, b): if one of (r, g, b) is not in range.
+            - ValueError(base 256): if `b256` is not in range.
+            - ValueError(hex-string): if the hex-literal is invalid.
+    
+
+    *staticmethod* :html:`<a id=#_coloredunderline-hex><strong>hex</strong></a>`\ (*x*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-hex">¶</a>`
+
+        SGRParams(58, 2, r, g, b)
+    
+        Get the color parameters from a hex string ( ``"rrggbb"`` [ ! ] without ``"#"`` ).
+
+        :raises:
+            - ValueError(r, g, b): if one of (r, g, b) is not in range.
+            - ValueError(hex-string): if the hex-literal is invalid.
+
+
+    *staticmethod* :html:`<a id=#_coloredunderline-name><strong>name</strong></a>`\ (*color*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-name">¶</a>`
+
+        SGRParams(58, 2, r, g, b)
+    
+        Get the color parameter by an name from the `X11 color`_ table. (`Color table: ./_rgb/_X11color_table.txt`)
+    
+        :raises:
+            - LookupError(color name): if the color name is not contained in the X11 table.
+
+
+    *staticmethod* :html:`<a id=#_coloredunderline-rgb><strong>rgb</strong></a>`\ (*r*, *g*, *b*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-rgb">¶</a>`
+
+        SGRParams(58, 2, r, g, b)
+    
+        Get the color parameters from numeric rgb values.
+
+        :raises:
+            - ValueError(r, g, b): if one of (r, g, b) is not in range.
+
+
+Datatypes
+---------
+
+
+*class* sgr.\ :html:`<a id=#sgrparams><strong>SGRParams</strong></a>`\ (tuple) :html:`<a href="./vtf-iodata-sgr#user-content-#sgrparams">¶</a>`
+
+    Select Graphic Rendition Parameters ( (param, ...) )
+        
+
+    :html:`<a id=#sgrparams-__add__><strong>__add__</strong></a>`\ (*x*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#sgrparams-__add__">¶</a>`
+    
+
+    :html:`<a id=#sgrparams-__new__><strong>__new__</strong></a>`\ (\*\ *sgr*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#sgrparams-__new__">¶</a>`
+
+    
+    
+*class* sgr.\ :html:`<a id=#sgrreset><strong>SGRReset</strong></a>`\ (CSI) :html:`<a href="./vtf-iodata-sgr#user-content-#sgrreset">¶</a>`
+
+    Reset the Graphic Rendition ( CSI m )
+
+    **[i] Windows / UNIX compatible**
+
+    # Resources:
+     ; `microsoft/console-virtual-terminal-sequences/text-formatting`_
+     ; `xterm/CSI/SGR`_
+
+
+    | *@__STYLE_GATE__(lambda cls, *args, **kwargs: cls.new_nul())*
+    | :html:`<a id=#sgrreset-__new__><strong>__new__</strong></a>`\ () -> SGRReset :html:`<a href="./vtf-iodata-sgr#user-content-#sgrreset-__new__">¶</a>`
+
+        Create a new SGR reset sequence.
+
+    
+*class* sgr.\ :html:`<a id=#sgrseqs><strong>SGRSeqs</strong></a>`\ (CSI) :html:`<a href="./vtf-iodata-sgr#user-content-#sgrseqs">¶</a>`
+
+    Select Graphic Rendition Sequence ( CSI param;... m )
+
+    **[i] Windows / UNIX compatible**
+
+    # Resources:
+     ; `microsoft/console-virtual-terminal-sequences/text-formatting`_
+     ; `xterm/CSI/SGR`_
+
+
+    | *@__STYLE_GATE__(lambda cls, *args, **kwargs: cls.new_nul())*
+    | :html:`<a id=#sgrseqs-__new__><strong>__new__</strong></a>`\ (\*\ *params*) -> SGRSeqs :html:`<a href="./vtf-iodata-sgr#user-content-#sgrseqs-__new__">¶</a>`
+
+        Create a new SGR sequence from SGRParams.
+    
+    
+    
+*class* sgr.\ :html:`<a id=#sgrwrap><strong>SGRWrap</strong></a>`\ (CSI) :html:`<a href="./vtf-iodata-sgr#user-content-#sgrwrap">¶</a>`
+
+    CSI param;... m { string } CSI m
+
+    Wraps the `string` in the SGR sequence of the `params` ( SGRParams_ ) and the reset sequence ( SGRReset_ ).
+    "``CSI params m (SGR-Sequence) {`` `string` ``} CSI m(Graphic Rendition Reset)``"
+
+    **[i] Windows / UNIX compatible**
+
+    # Resources:
+     ; `microsoft/console-virtual-terminal-sequences/text-formatting`_
+     ; `xterm/CSI/SGR`_
+
+
+    :html:`<a id=#sgrwrap-__mul__><strong>__mul__</strong></a>`\ (*n*) -> SGRWrap :html:`<a href="./vtf-iodata-sgr#user-content-#sgrwrap-__mul__">¶</a>`
+    
+        Works as in ``str``, but only affects the wrapped string.
+
+
+    :html:`<a id=#sgrwrap-__new__><strong>__new__</strong></a>`\ (*string*, \*\ *params*, *inner=False*, *cellular=False*) -> SGRWrap | EscSegment | EscContainer :html:`<a href="./vtf-iodata-sgr#user-content-#sgrwrap-__new__">¶</a>`
+
+        Create a new SGR sequence wrap.
+
+        The keyword arguments `inner` and `cellular` are used when `string` is an EscSegment_ or EscContainer_ type.
+        Depending on `inner`, the outermost escape sequences are then expanded:
+
+            wrap:
+                - EscSegment:
+                    >>> <EscSegment(intro=sufseq + self.intro, self.string, outro=self.outro + preseq)>
+                - EscContainer:
+                    >>> <EscContainer(first EscSegment(intro="\x1b[32m", ...), ..., last EscSegment(..., outtro="\x1b[m"))>.wrap("\x1b[47m", "\x1b[31m")
+                    >>> <EscContainer(first EscSegment(intro="\x1b[47m\x1b[32m", ...), ..., last EscSegment(..., outtro="\x1b[m\x1b[31m"))>
+
+            inner-wrap:
+                - EscSegment:
+                    >>> <EscSegment(intro=self.intro + sufseq, self.string, outro=preseq + self.outro)>
+                - EscContainer:
+                    >>> <EscContainer(first EscSegment(intro="\x1b[32m", ...), ..., last EscSegment(..., outtro="\x1b[m"))>.wrap("\x1b[47m", "\x1b[31m", inner=True)
+                    >>> <EscContainer(first EscSegment(intro="\x1b[32m\x1b[47m", ...), ..., last EscSegment(..., outtro="\x1b[31m\x1b[m"))>
+
+        If `cellular` is ``True`` and `string` is an ``EscContainer`` type, the wrap method is applied to each segment in
+        `string`.
+
+
+X11 Color Table Tool
+--------------------
+
+
+*class* sgr.\ :html:`<a id=#rgbtablesprism><strong>RGBTablesPrism</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism">¶</a>`
+
+    Processing of rgb tables.
+
+    Static methods:
+        - create_rgb_row
+        - rgb_from_row
+        - Prism.[...]
+
+
+    *class* **Prism**
+
+        *staticmethod* :html:`<a id=#rgbtablesprism-gray><strong>gray</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-gray">¶</a>`
+
+        *staticmethod* :html:`<a id=#rgbtablesprism-light><strong>light</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-light">¶</a>`
+
+        *staticmethod* :html:`<a id=#rgbtablesprism-dark><strong>dark</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-dark">¶</a>`
+
+        *staticmethod* :html:`<a id=#rgbtablesprism-red><strong>red</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-red">¶</a>`
+
+        *staticmethod* :html:`<a id=#rgbtablesprism-green><strong>green</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-green">¶</a>`
+
+        *staticmethod* :html:`<a id=#rgbtablesprism-blue><strong>blue</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-blue">¶</a>`
+
+        *staticmethod* :html:`<a id=#rgbtablesprism-cyan><strong>cyan</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-cyan">¶</a>`
+
+        *staticmethod* :html:`<a id=#rgbtablesprism-yellow><strong>yellow</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-yellow">¶</a>`
+
+        *staticmethod* :html:`<a id=#rgbtablesprism-magenta><strong>magenta</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-magenta">¶</a>`
+
+
+    **pallet_folder**: str
+
+    **src_file**: str | None
+
+
+    :html:`<a id=#rgbtablesprism-__init__><strong>__init__</strong></a>`\ (*pallet_folder*, *src_file=None*) :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-__init__">¶</a>`
+
+        `pallet_folder` must be the storage folder for the spectral files.
+        If ``refraction()`` is to be executed, the source file must also be specified.
+
+
+    :html:`<a id=#rgbtablesprism-_get_spectra_file_func><strong>_get_spectra_file_func</strong></a>`\ () -> dict[str, tuple[str], Callable[ [int, int, int], bool]] :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-_get_spectra_file_func">¶</a>`
+
+        Composes an index from the attributes in Prism.
+
+        { spectrum-name : ( dst-path, comparison function ) }
+
+
+    *staticmethod* :html:`<a id=#rgbtablesprism-create_rgb_row><strong>create_rgb_row</strong></a>`\ (*r*, *g*, *b*, *_id*) -> bytes :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-create_rgb_row">¶</a>`
+
+        Creates and returns (r, g, b, _id) in table row format.
+
+        "%-3d %-3d %-3d    %s"
+
+
+    :html:`<a id=#rgbtablesprism-flush><strong>flush</strong></a>`\ () -> None :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-flush">¶</a>`
+
+        Deletes the content of each spectrum file.
+
+
+    :html:`<a id=#rgbtablesprism-refraction><strong>refraction</strong></a>`\ () -> None :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-refraction">¶</a>`
+
+        Distributes the values from the source table into files from partial spectra.
+        The files are opened in append mode.
+
+
+    *staticmethod* :html:`<a id=#rgbtablesprism-rgb_from_row><strong>rgb_from_row</strong></a>`\ (*row*, *_name_regex=b"[\\\\w  ]\*\\\\w"*) -> tuple[int, int, int, bytes] | None :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-rgb_from_row">¶</a>`
+
+        Returns the rgb values and the name from a table `row`.
+        The name is defined by a regular expression in bytes and is terminated by
+        ``(#|$)`` in the method. By default, the pattern applies to every row in the X11 color table.
+
+
+    *staticmethod* :html:`<a id=#rgbtablesprism-rgb_from_row_by_pattern_obj><strong>rgb_from_row_by_pattern_obj</strong></a>`\ (*row*, *_name_regex=re.compile(b"[\\\\w  ]\*\\\\w")*) -> tuple[int, int, int, bytes] | None :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-rgb_from_row_by_pattern_obj">¶</a>`
+
+        Identical to rgb_from_row_, except that the regular expression is passed as a ``re.Pattern``
+        object (use ``re.compile()``), thus allowing the use of the re.flags.
+
+
+    :html:`<a id=#rgbtablesprism-spectra_headers><strong>spectra_headers</strong></a>`\ () -> list[str] :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-spectra_headers">¶</a>`
+
+        Returns a list of the partial spectra.
+
+
+    :html:`<a id=#rgbtablesprism-spectrum><strong>spectrum</strong></a>`\ (*header*) -> list[tuple[int, int, int, bytes]] :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-spectrum">¶</a>`
+
+        Returns all values of a partial spectrum.
+
+        [ ( r, g, b, name ), ... ]
+
+
+
+****
+
+:Date:              07 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. |moduleesccontainer| replace:: esccontainer
+.. _moduleesccontainer: ./vtf-iodata-esccontainer
+
+.. _EscSegment: ./vtf-iodata-esccontainer#user-content-#escsegment
+.. _EscContainer: ./vtf-iodata-esccontainer#user-content-#esccontainer
+.. _OSColorControl.set_rel_color: ./vtf-iodata-os#user-content-#oscolorcontrol-reset_rel_color
+.. _\__STYLE_GATE__: ./vtf-iosys-gates#user-content-#__style_gate__
+
+.. _`microsoft/console-virtual-terminal-sequences/text-formatting`: https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#text-formatting
+.. _`xterm/CSI/SGR`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h4-Functions-using-CSI-%5F-ordered-by-the-final-character-lparen-s-rparen%3ACSI-Pm-m.1CA7
+.. _`X11 color`: https://en.wikipedia.org/wiki/X11_color_names
+
+.. _\_ColoredUnderline: ./vtf-iodata-sgr#user-content-#_coloredunderline
+.. _Fore: ./vtf-iodata-sgr#user-content-#fore
+.. _Ground: ./vtf-iodata-sgr#user-content-#ground
+.. _SGRParams: ./vtf-iodata-sgr#user-content-#sgrparams
+.. _SGRReset: ./vtf-iodata-sgr#user-content-#sgrreset
+.. _SGRSeqs: ./vtf-iodata-sgr#user-content-#sgrseqs
+.. _SGRWrap: ./vtf-iodata-sgr#user-content-#sgrwrap
+
+.. _rgb_from_row: ./vtf-iodata-sgr#user-content-#rgbtablesprism-rgb_from_row
