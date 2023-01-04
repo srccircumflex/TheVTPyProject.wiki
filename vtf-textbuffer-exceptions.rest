@@ -1,0 +1,78 @@
+
+.. role:: html(raw)
+   :format: html
+
+exceptions
+##########
+
+
+*class* exceptions.\ :html:`<a id=#configurationerror><strong>ConfigurationError</strong></a>`\ (RuntimeError) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#configurationerror">¶</a>`
+
+    Raised when an action is not possible due to the current configuration of the buffer components.
+        
+
+*class* exceptions.\ :html:`<a id=#configurationwarning><strong>ConfigurationWarning</strong></a>`\ (RuntimeWarning) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#configurationwarning">¶</a>`
+
+    Raised when the current configuration of the buffer components is not expected.
+        
+
+*class* exceptions.\ :html:`<a id=#cursorchunkloaderror><strong>CursorChunkLoadError</strong></a>`\ (CursorError) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#cursorchunkloaderror">¶</a>`
+
+    Raised if the position cannot be reached via the swap because
+    the chunk of a position or direction is not available.
+        
+
+*class* exceptions.\ :html:`<a id=#cursorchunkmetaerror><strong>CursorChunkMetaError</strong></a>`\ (CursorChunkLoadError) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#cursorchunkmetaerror">¶</a>`
+
+    FATAL ERROR
+
+    Raised when chunks of the required side are present, but the metadata indicates
+    that a chunk for the expected position cannot be loaded. This error should never
+    occur unless the swap's metadata or the database is corrupted.
+        
+
+*class* exceptions.\ :html:`<a id=#cursorerror><strong>CursorError</strong></a>`\ (EOFError) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#cursorerror">¶</a>`
+
+    Base Exception type for cursor movement errors.
+        
+
+*class* exceptions.\ :html:`<a id=#cursornegativeindexingerror><strong>CursorNegativeIndexingError</strong></a>`\ (CursorError) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#cursornegativeindexingerror">¶</a>`
+
+    Raised when a negative value is passed as the expected position.
+        
+
+*class* exceptions.\ :html:`<a id=#cursorplacingerror><strong>CursorPlacingError</strong></a>`\ (CursorError) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#cursorplacingerror">¶</a>`
+
+    Raised when a required chunk was loaded or not needed, but the final cursor positioning
+    in the rows of the ``TextBuffer`` was not successful (may indicate a too high value).
+        
+
+*class* exceptions.\ :html:`<a id=#databasecorruptederror><strong>DatabaseCorruptedError</strong></a>`\ (DatabaseError) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#databasecorruptederror">¶</a>`
+
+    FATAL ERROR
+
+    Raised when the data in the database does not meet the expectations.
+        
+
+*class* exceptions.\ :html:`<a id=#databasefileserror><strong>DatabaseFilesError</strong></a>`\ (DatabaseInitError) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#databasefileserror">¶</a>`
+
+    Raised when there are conflicts with the files of a database.
+        
+
+*class* exceptions.\ :html:`<a id=#databaseiniterror><strong>DatabaseInitError</strong></a>`\ (DatabaseError) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#databaseiniterror">¶</a>`
+
+    Basic Exception type for errors during the creation of a database.
+        
+
+*class* exceptions.\ :html:`<a id=#databasetableerror><strong>DatabaseTableError</strong></a>`\ (DatabaseInitError) :html:`<a href="./vtf-textbuffer-exceptions#user-content-#databasetableerror">¶</a>`
+
+    Raised when errors occur during the creation of tables in a database.
+        
+
+
+****
+
+:Date:              21 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
