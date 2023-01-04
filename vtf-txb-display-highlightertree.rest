@@ -1,0 +1,298 @@
+
+.. role:: html(raw)
+   :format: html
+
+highlightertree
+###############
+
+
+The module contains the derivatives of the syntaxtree_ for the highlighters_
+and the objects for designing the Highlight-Syntax-Tree.
+
+
+Module contents
+***************
+
+
+Objects
+=======
+
+
+... for the design
+------------------
+
+
+*class* highlightertree.\ :html:`<a id=#highlighterbranch><strong>HighlighterBranch</strong></a>`\ (`_SyntaxBranch`_) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch">¶</a>`
+
+    The object represents a syntax branch of the highlighting.
+
+    The definition of the node point and the stop point of a branch are each given by a RegularExpression;
+    in addition, a graphical representation can optionally be assigned to the matched characters of the points,
+    as SGRWrap_-parameters. The graphical rendering of the characters matching `node_pattern` and
+    `stop_pattern`, is implemented by the ``Highlighter*`` component in the ``Display*`` via ``SGRWrap``. Therefore,
+    the keyword arguments `*_sgr_params`, `*_sgr_inner` and `*_sgr_cellular` are passed to SGRWrap_.
+
+    The `*_priority` of a syntax leaf over others found in a string is realized with ``__lt__``.
+
+    The parameterization can be defined differently by an executable object, this executable object gets the origin
+    HighlighterLeaf_ and the other ``HighlighterLeaf`` and must return a boolean value whether the origin
+    ``HighlighterLeaf`` has a higher priority than the other.
+    If ``True`` is passed to `*_priority`, the earliest leaf has the highest priority, and if there is a tie
+    the match with the largest span has priority. If the `*_priority` parameter is ``False``, the earliest leaf
+    with the smallest span has priority.
+
+    The `stop_pattern` of a branch can also be specified as an executable object, for example, to define the end of a
+    branch depending on the node that occurred.
+    The function is then executed when the branch is activated with the node-`HighlighterLeaf`_ and must return
+    the stopping pattern.
+
+    >>> HighlighterBranch(node_pattern="['\"]", stop_pattern=lambda leaf: leaf.match.group())
+
+    A branch is activated when the `node_pattern` occurs and when the node leaf has the highest priority over other
+    found leaves in the string. By default, the activation method returns the same object if the `stop_pattern` is
+    parameterized as a pattern. If an executable object is passed as described above, an image of the current
+    attributes of the branch is created by default during activation to preserve the stopping pattern (``snap``-method).
+    A deviating activation function can also be passed via the keyword argument `activate`, this function then receives
+    this branch object on activation and must return a branch object.
+
+    The parameterizations of `multirow` and `multiline` are evaluated within the parsing process and indicate whether
+    the branch is valid across rows or lines. The string passed during the single execution of a parsing method in the
+    ``_HighlightTree*`` (`_SyntaxTree`_) is interpreted as a row; a line break is defined via the argument
+    `has_end` of the parsing methods.
+
+    The leaves of the branch are also specified as RegularExpression -- SGRWrap_-parameter pairs using the
+    ``add_leaf`` method, the `prority` is defined as for the node and stop leaves.
+    Further ramifications are again added as a ``HighlighterBranch`` via the ``add_branch`` method.
+
+    The freely definable `label`\ s of a branch or leaf, are used for a later identification of syntax definitions,
+    for example by the methods ``remove_leafs_by_label`` and ``remove_branches_by_label`` in the ``HighlighterBranch``.
+        
+    :html:`<a id=#highlighterbranch-attributes href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-attributes">_¶</a>`
+
+    :html:`<a id=#highlighterbranch-__init__><strong>__init__</strong></a>`\ (*node_pattern*, *stop_pattern*, \*, *node_sgr_params=None*, *node_sgr_inner=True*, *node_sgr_cellular=True*, *node_priority=True*, *stop_sgr_params=None*, *stop_sgr_inner=True*, *stop_sgr_cellular=True*, *stop_priority=True*, *activate=None*, *multirow=True*, *multiline=False*, *label=None*) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-__init__">¶</a>`
+
+
+    :html:`<a id=#highlighterbranch-add_branch><strong>add_branch</strong></a>`\ (*branch*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-add_branch">¶</a>`
+    
+        Add a ramification to the HighlighterBranch_.
+            
+    
+    :html:`<a id=#highlighterbranch-add_leaf><strong>add_leaf</strong></a>`\ (*pattern*, *sgr_params*, \*, *sgr_inner=True*, *sgr_cellular=True*, *priority=True*, *label=None*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-add_leaf">¶</a>`
+    
+        Add a highlight rule to the HighlighterBranch_.
+            
+
+
+*class* highlightertree.\ :html:`<a id=#highlighterglobals><strong>HighlighterGlobals</strong></a>`\ (** `_SyntaxGlobals`_\ **) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterglobals">¶</a>`
+
+    The container for branch-independent highlight definitions.
+
+    Definitions are created as RegularExpression -- SGRWrap_-parameter pairs using the ``add`` method,
+    additionally each object can be used as a label to remove definitions afterwards.
+
+    The graphical rendering of the characters matching `pattern`, is implemented by the ``Highlighter*`` component in
+    the ``Display*`` via ``SGRWrap``. Therefore, the keyword arguments `sgr_inner` and `sgr_cellular` are passed to
+    ``SGRWrap``.
+
+    The `priority` of a syntax leaf over others found in a string is realized with ``__lt__``.
+
+    The parameterization can be defined differently by an executable object, this executable object gets the origin
+    HighlighterLeaf_ and the other ``HighlighterLeaf`` and must return a boolean value whether the origin
+    ``HighlighterLeaf`` has a higher priority than the other.
+    If ``True`` is passed to `priority`, the earliest leaf has the highest priority, and if there is a tie
+    the match with the largest span has priority. If the `priority` parameter is ``False``, the earliest leaf
+    with the smallest span has priority.
+
+    .. code-block:: python
+
+        from re import compile
+        from vtframework.iodata.sgr import Ground
+        __highlighter__: HighlightAdvanced
+
+        # enable trailing spaces
+        __highlighter__.globals.add(compile("\\s*$"), Ground.name("cyan"), label="trailing spaces")
+
+        # disable trailing spaces
+        __highlighter__.globals.remove_by_label("trailing spaces")
+        
+
+    :html:`<a id=#highlighterglobals-attributes href="./vtf-txb-display-highlightertree#user-content-#highlighterglobals-attributes">_¶</a>`
+
+    **leafs**: tuple[tuple[Pattern | str,Callable[ [HighlighterGlobals, Pattern | str, Match, int], HighlighterLeaf], Any], ...]
+
+
+    :html:`<a id=#highlighterglobals-add><strong>add</strong></a>`\ (*pattern*, *sgr_params*, \*, *sgr_inner=True*, *sgr_cellular=True*, *priority=True*, *label=None*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterglobals-add">¶</a>`
+    
+        Add a globally applicable highlight rule to the HighlighterGlobals_.
+
+
+
+*class* highlightertree.\ :html:`<a id=#highlighterleaf><strong>HighlighterLeaf</strong></a>`\ (`_SyntaxLeaf`_) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterleaf">¶</a>`
+
+    The syntax leaf object is generated as the result of a parse by ``_HighlightTree*`` (`_SyntaxTree`_)
+    and is used for further automatic processing of the highlighting.
+
+    The object contains the ``parent`` HighlighterBranch_ or HighlighterGlobals_, the ``re.Match``,
+    the relative start ( ``relstart`` ) of a substring and, if the leaf represents the beginning of a
+    ``HighlighterBranch``, the beginning branch under ``node``.
+
+    In addition, to the deviation is assigned the relevant `_Row`_ object and an action, for the graphical
+    conversion of the matched text.
+
+    Since the string is sliced during the parsing process, the ``start``/``end``/``span`` methods of the ``re.Match``
+    object (also realized as properties in the ``HighlighterLeaf``) may not return the actual values with reference to
+    the passed string; therefore, the values can be obtained considering the relative starting point via the properties
+    with ``total_*`` prefix.
+    
+
+
+Syntax tree derivatives
+-----------------------
+
+*class* highlightertree.\ :html:`<a id=#_highlighttreeadvanced><strong>_HighlightTreeAdvanced</strong></a>`\ (`_SyntaxTree`_) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced">¶</a>`
+
+
+    :html:`<a id=#_highlighttreeadvanced-branch_growing><strong>branch_growing</strong></a>`\ (*string*, *has_end*, *_branches_*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-branch_growing">¶</a>`
+    
+        This method is executed during the parsing process.
+
+        Apply to a `string` only the HighlighterBranch_ configurations (skip parsing the leaves) and expand or
+        shorten the list of `_branches_`.
+        Via `has_end` it is specified whether the string has a terminating end and is processed in connection with the
+        ``multiline`` parameterization of the ``HighlighterBranch``.
+        The list of `_branches_` represents the current sequence of active ``HighlighterBranch``'s; if it is empty,
+        the ``root`` is the current ``HighlighterBranch``.
+            
+
+    | *@property*
+    | :html:`<a id=#_highlighttreeadvanced-globals><strong>globals</strong></a>`\ () -> HighlighterGlobals :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-globals">¶</a>`
+
+        The HighlighterGlobals_.
+            
+
+    :html:`<a id=#_highlighttreeadvanced-map_globals><strong>map_globals</strong></a>`\ (*string*, *row*, *_out_*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-map_globals">¶</a>`
+    
+        This method is executed during the parsing process.
+
+        Apply the leaves defined in the HighlighterGlobals_ to a `string`, append the parsed leaves to the
+        `_out_` list as HighlighterLeaf_ objects.
+            
+
+    :html:`<a id=#_highlighttreeadvanced-map_leafs><strong>map_leafs</strong></a>`\ (*string*, *row*, *has_end*, *_branches_*, *_leaf_out_*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-map_leafs">¶</a>`
+    
+        This method is executed during the parsing process.
+
+        Apply the entire configurations of the HighlighterBranch_'s and their HighlighterLeaf_'s to a
+        `string`. Append the parsed leaves to the list `_leaf_out_` and expand or shorten the list of active
+        `_branches_`.
+        Via `has_end` it is specified whether the string has a terminating end and is processed in connection with the
+        ``multiline`` parameterization of the ``HighlighterBranch``.
+        The list of `_branches_` represents the current sequence of active ``HighlighterBranch``'s; if it is empty,
+        the ``root`` is the current ``HighlighterBranch``.
+            
+
+    :html:`<a id=#_highlighttreeadvanced-purge_globals><strong>purge_globals</strong></a>`\ () -> HighlighterGlobals :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-purge_globals">¶</a>`
+    
+        Reinitialize the current HighlighterGlobals_.
+            
+
+    :html:`<a id=#_highlighttreeadvanced-purge_root><strong>purge_root</strong></a>`\ () -> HighlighterBranch :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-purge_root">¶</a>`
+    
+        Reinitialize the current HighlighterBranch_.
+            
+
+    | *@property*
+    | :html:`<a id=#_highlighttreeadvanced-root><strong>root</strong></a>`\ () -> HighlighterBranch :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-root">¶</a>`
+    
+        The root-`HighlighterBranch`_.
+            
+
+    :html:`<a id=#_highlighttreeadvanced-set_globals><strong>set_globals</strong></a>`\ (*__new_globals*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-set_globals">¶</a>`
+    
+        Set the HighlighterGlobals_.
+            
+
+    :html:`<a id=#_highlighttreeadvanced-set_root><strong>set_root</strong></a>`\ (*__new_root*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-set_root">¶</a>`
+    
+        Set the HighlighterBranch_.
+            
+
+
+*class* highlightertree.\ :html:`<a id=#_highlighttreeregex><strong>_HighlightTreeRegex</strong></a>`\ (`_SyntaxTree`_) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex">¶</a>`
+
+
+    :html:`<a id=#_highlighttreeregex-branch_growing><strong>branch_growing</strong></a>`\ (\*\ *args*, \**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-branch_growing">¶</a>`
+    
+        Raises AttributeError.
+    
+
+    | *@property*
+    | :html:`<a id=#_highlighttreeregex-globals><strong>globals</strong></a>`\ () -> HighlighterGlobals :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-globals">¶</a>`
+    
+        The HighlighterGlobals_.
+            
+
+    :html:`<a id=#_highlighttreeregex-map_globals><strong>map_globals</strong></a>`\ (*string*, *row*, *_out_*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-map_globals">¶</a>`
+
+        This method is executed during the parsing process.
+
+        Apply the leaves defined in the globals to a `string`, append the parsed leaves to the `_out_` list as
+        HighlighterLeaf_ objects.
+            
+
+    :html:`<a id=#_highlighttreeregex-map_leafs><strong>map_leafs</strong></a>`\ (\*\ *args*, \**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-map_leafs">¶</a>`
+    
+        Raises AttributeError.
+    
+
+    :html:`<a id=#_highlighttreeregex-map_tree><strong>map_tree</strong></a>`\ (\*\ *args*, \**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-map_tree">¶</a>`
+    
+        Raises AttributeError.
+    
+
+    :html:`<a id=#_highlighttreeregex-purge_globals><strong>purge_globals</strong></a>`\ () -> HighlighterGlobals :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-purge_globals">¶</a>`
+    
+        Reinitialize the current HighlighterGlobals_.
+            
+
+    :html:`<a id=#_highlighttreeregex-purge_root><strong>purge_root</strong></a>`\ () -> _SyntaxBranch :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-purge_root">¶</a>`
+    
+        Raises AttributeError.
+    
+
+    | *@property*
+    | :html:`<a id=#_highlighttreeregex-root><strong>root</strong></a>`\ () -> _SyntaxBranch :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-root">¶</a>`
+    
+        Raises AttributeError.
+    
+
+    :html:`<a id=#_highlighttreeregex-set_globals><strong>set_globals</strong></a>`\ (*__new_globals*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-set_globals">¶</a>`
+    
+        Set the HighlighterGlobals_.
+            
+
+    :html:`<a id=#_highlighttreeregex-set_root><strong>set_root</strong></a>`\ (*__new_root*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-set_root">¶</a>`
+    
+        Raises AttributeError.
+
+    
+
+****
+
+:Date:              20 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+.. _highlighters: ./vtf-txb-display-highlighters
+.. _syntaxtree: ./vtf-txb-display-syntaxtree
+.. _SGRWrap: ./vtf-iodata-sgr#user-content-#sgrwrap
+.. _\_Row:
+.. _\_SyntaxBranch: ./vtf-txb-display-syntaxtree#user-content-#syntaxbranch
+.. _\_SyntaxGlobals: ./vtf-txb-display-syntaxtree#user-content-#syntaxglobals
+.. _\_SyntaxLeaf: ./vtf-txb-display-syntaxtree#user-content-#syntaxleaf
+.. _\_SyntaxTree: ./vtf-txb-display-syntaxtree#user-content-#syntaxtree
+
+.. _HighlighterBranch: ./vtf-txb-display-highlightertree#user-content-#highlighterbranch
+.. _HighlighterGlobals: ./vtf-txb-display-highlightertree#user-content-#highlighterglobals
+.. _HighlighterLeaf: ./vtf-txb-display-highlightertree#user-content-#highlighterleaf
