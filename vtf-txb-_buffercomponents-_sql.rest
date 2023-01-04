@@ -1,0 +1,109 @@
+
+.. role:: html(raw)
+   :format: html
+
+_sql
+####
+
+
+The module contains helpers and advanced features in SQLite handling.
+
+
+Module contents
+***************
+
+
+Constants
+=========
+
+
+**DATABASE_FILES_ERROR_SUIT**:  `_DBInitSuit`_  =  _DBInitSuit()
+
+    This context manager is used when checking whether the database file already exists.
+
+
+**DATABASE_TABLE_ERROR_SUIT**:  `_DBInitSuit`_  =  _DBInitSuit()
+
+    This context manager is used when creating the database tables.
+
+
+
+Functions
+=========
+
+
+_sql.\ :html:`<a id=#path_from_uri><strong>path_from_uri</strong></a>`\ (*uri*) -> tuple[str, bool] | None :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#path_from_uri">¶</a>`
+
+    Parse the file path from a `uri` or return ``None`` if the input is not a `uri`.
+
+    Return a positive value as a tuple:
+        ``(`` `<the file path | memory database name>`, `<whether memory mode is used>` ``)``
+    
+
+
+Objects
+=======
+
+
+*class* _sql.\ :html:`<a id=#_dbinitsuit><strong>_DBInitSuit</strong></a>`\ (ContextManager) :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit">¶</a>`
+
+    A contextmanager/suit that is applied when a database is created.
+
+    Allows to handle or ignore database errors during creation.
+
+    For example, if a database is passed during parameterization whose files and tables already exist,
+    this will normally cause an error. If these errors are to be avoided and the database is to be accepted
+    nevertheless, the method ``do_ignore`` can be executed over the global constants ``DATABASE_FILES_ERROR_SUIT``
+    and ``DATABASE_TABLE_ERROR_SUIT`` of the module beforehand.
+
+
+    :html:`<a id=#_dbinitsuit-do_ignore><strong>do_ignore</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit-do_ignore">¶</a>`
+
+        Enable ignoring of all errors.
+
+
+    :html:`<a id=#_dbinitsuit-do_raise><strong>do_raise</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit-do_raise">¶</a>`
+
+        Enable the raising of errors.
+
+
+    :html:`<a id=#_dbinitsuit-set_handler><strong>set_handler</strong></a>`\ (*handler*) -> None :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit-set_handler">¶</a>`
+
+        Set a custom handler for exiting.
+
+        This function is executed within the `__exit__`_ method and receives the same parameters,
+        the return value is also returned by ``__exit__``.
+
+
+
+*class* _sql.\ :html:`<a id=#sqltscursor><strong>SQLTSCursor</strong></a>`\ (Cursor) :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#sqltscursor">¶</a>`
+
+    A thread-safe `SQLite Cursor`_ object.
+
+    Used inside the buffer components `_LocalHistory`_ and `_Swap`_ as the database cursor,
+    since the property ``check_same_thread`` is disabled in the `SQLite Connection`_'s.
+
+    Contains a RLock_ which is used inside the ``execute*`` methods.
+
+
+    **__lock__**: RLock
+    
+
+
+****
+
+:Date:              20 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _SQLite Cursor: https://docs.python.org/3.10/library/sqlite3.html#sqlite3.Cursor
+.. _SQLite Connection: https://docs.python.org/3.10/library/sqlite3.html#sqlite3.connect
+.. _RLock: https://docs.python.org/3.10/library/threading.html#rlock-objects
+.. _\__exit__: https://docs.python.org/3.10/reference/datamodel.html?highlight=__exit__#object.__exit__
+
+.. _\_LocalHistory: ./vtf-txb-_buffercomponents-localhistory
+.. _\_Swap: ./vtf-txb-_buffercomponents-swap
+
+.. _\_DBInitSuit: ./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit
