@@ -1,0 +1,334 @@
+
+.. role:: html(raw)
+   :format: html
+
+textctrl
+########
+
+
+The module provides factory methods categorized in classes for escape sequences of text control and modification.
+
+CharSet_ for character set selection; Erase_ to erase a specific range of characters from the terminal and
+TextModification_ for character positioning, precise erasing and more.
+
+Also look in module sgr_ for the "Select Graphic Rendition" (SGR), the sequence for the text styling.
+
+
+Module contents
+***************
+
+
+Objects
+=======
+
+
+Factory Classes
+---------------
+
+
+*class* textctrl.\ :html:`<a id=#charset><strong>CharSet</strong></a>`\  :html:`<a href="./vtf-iodata-textctrl#user-content-#charset">¶</a>`
+
+    Select character set:  (.select)
+        ESC ...
+            - % @  : Default (ISO 8859-1)
+            - % G  : UTF-8
+
+    Designate character set:  (.designate\*)
+        ESC ...
+            - (   : Designate G0 Character Set (VT100)  **[i] Windows / UNIX compatible**
+            - )   : Designate G1 Character Set (VT100)
+            - \* : Designate G2 Character Set (VT220)
+            - \+ : Designate G3 Character Set (VT220)
+            Parameters:
+                - A   : UK (VT100)
+                - B   : USASCII (VT100)  **[i] Windows / UNIX compatible**
+                - C   : Finnish (VT200)
+                - H   : Swedish (VT200)
+                - K   : German (VT200)
+                - Q   : French Canadian (VT200)
+                - R   : French (VT200)
+                - y   : Italian (VT200)
+                - Z   : Spanish (VT200)
+                - 4   : Dutch (VT200)
+                - " > : Greek (VT500)
+                - % 2 : Turkish (VT500)
+                - % 6 : Portuguese (VT300)
+                - % = : Hebrew (VT500)
+                - =   : Swiss (VT200)
+                - E   : Norwegian (VT200)
+                - 0   : DEC Special Characters and Line Drawing (VT100)  **[i] Windows / UNIX compatible**
+                - <   : DEC Supplemental (VT200)
+                - >   : DEC Technical (VT300)
+                - " 4 : DEC Hebrew (VT500)
+                - " ? : DEC Greek (VT500)
+                - % 0 : DEC Turkish (VT500)
+                - % 5 : DEC Supplemental Graphics (VT300)
+                - & 4 : DEC Cyrillic (VT500)
+                - % 3 : SCS NRCS (VT500)
+                - & 5 : DEC Russian (VT500)
+
+    Designate character set (VT >= 300):  (.designate*)
+        ESC ...
+            - \-  : Designate G1 Character Set (VT300)
+            - .    : Designate G2 Character Set (VT300)
+            - /    : Designate G3 Character Set (VT300)
+            Parameters:
+                - A  : ISO Latin-1 Supplemental (VT300)
+                - B  : ISO Latin-2 Supplemental (VT500)
+                - F  : ISO Greek Supplemental (VT500)
+                - H  : ISO Hebrew Supplemental (VT500)
+                - L  : ISO Latin-Cyrillic (VT500)
+                - M  : ISO Latin-5 Supplemental (VT500)
+
+    Invoke character set: (.invoke)
+        ESC ...
+            - [LS2]  n  : Invoke the G2 Character Set as GL
+            - [LS3]  o  : Invoke the G3 Character Set as GL
+            - [LS3R] |  : Invoke the G3 Character Set as GR
+            - [LS2R] }  : Invoke the G2 Character Set as GR
+            - [LS1R] ~  : Invoke the G1 Character Set as GR (VT100)
+
+    # Resources:
+     ; `microsoft/console-virtual-terminal-sequences/designate-character-set`_
+     ; `xterm/Controls-beginning-with-ESC`_
+
+
+    *staticmethod* :html:`<a id=#charset-designateg0_vt100><strong>designateG0_VT100</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg0_vt100">¶</a>`
+
+        ESC ( { param }
+    
+        Designate G0 Character Set (VT100).
+
+
+    *staticmethod* :html:`<a id=#charset-designateg1_vt100><strong>designateG1_VT100</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg1_vt100">¶</a>`
+
+        ESC ) { param }
+
+        Designate G1 Character Set (VT100).
+
+
+    *staticmethod* :html:`<a id=#charset-designateg1_vt300><strong>designateG1_VT300</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg1_vt300">¶</a>`
+    
+        ESC - { param }
+    
+        Designate G1 Character Set (VT300).
+
+
+    *staticmethod* :html:`<a id=#charset-designateg2_vt220><strong>designateG2_VT220</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg2_vt220">¶</a>`
+    
+        ESC * { param }
+    
+        Designate G2 Character Set (VT220).
+
+
+    *staticmethod* :html:`<a id=#charset-designateg2_vt300><strong>designateG2_VT300</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg2_vt300">¶</a>`
+    
+        ESC . { param }
+    
+        Designate G2 Character Set (VT300).
+
+
+    *staticmethod* :html:`<a id=#charset-designateg3_vt220><strong>designateG3_VT220</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg3_vt220">¶</a>`
+    
+        ESC + { param }
+    
+        Designate G3 Character Set (VT220).
+
+
+    *staticmethod* :html:`<a id=#charset-designateg3_vt300><strong>designateG3_VT300</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg3_vt300">¶</a>`
+    
+        ESC \ { param }
+    
+        Designate G3 Character Set (VT300).
+
+
+    *staticmethod* :html:`<a id=#charset-invoke><strong>invoke</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-invoke">¶</a>`
+    
+        ESC { param }
+    
+        Invoke character set.
+
+
+    *staticmethod* :html:`<a id=#charset-select><strong>select</strong></a>`\ (*utf8=False*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-select">¶</a>`
+    
+        ESC %G  (UTF8)  |  ESC %@  (ISO 8859-1, default)
+            
+        Select character set.
+
+
+*class* textctrl.\ :html:`<a id=#erase><strong>Erase</strong></a>`\  :html:`<a href="./vtf-iodata-textctrl#user-content-#erase">¶</a>`
+
+    VT100:
+        - [ED] CSI 0 J  (.display_below)  **[i] Windows / UNIX compatible**
+        - [ED] CSI 1 J  (.display_above)  **[i] Windows / UNIX compatible**
+        - [ED] CSI 2 J  (.display)  **[i] Windows / UNIX compatible**
+        - [ED] CSI 3 J  (.display_lines)
+        - [EL] CSI 0 K  (.line_right)  **[i] Windows / UNIX compatible**
+        - [EL] CSI 1 K  (.line_left)  **[i] Windows / UNIX compatible**
+        - [EL] CSI 2 K  (.line)  **[i] Windows / UNIX compatible**
+        - [RIS] ESC c   (.terminal)
+
+        Term: VT100
+
+    VT220: (selective erase)
+        - [DECSED] CSI ? 0 J  (.display_below) (default)
+        - [DECSED] CSI ? 1 J  (.display_above)
+        - [DECSED] CSI ? 2 J  (.display)
+        - [DECSED] CSI ? 3 J  (.display_lines)
+        - [DECSEL] CSI ? 0 K  (.line_right)
+        - [DECSEL] CSI ? 1 K  (.line_left)
+        - [DECSEL] CSI ? 2 K  (.line)
+        - [DECSTR] CSI ! p    (.terminal)  **[i] Windows / UNIX compatible**
+
+        Term: VT220
+
+    # Resources:
+     ; `microsoft/console-virtual-terminal-sequences/text-modification`_
+     ; `microsoft/console-virtual-terminal-sequences/soft-reset`_
+     ; `xterm/CSI`_
+
+
+    *staticmethod* :html:`<a id=#erase-display><strong>display</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-display">¶</a>`
+    
+        CSI 2 J  (VT100, default)  |  CSI ? 2 J  (VT220)
+
+        Erase all displayed lines.
+
+
+    *staticmethod* :html:`<a id=#erase-display_above><strong>display_above</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-display_above">¶</a>`
+    
+        CSI 1 J  (VT100, default)  |  CSI ? 1 J  (VT220)
+
+        Erase displayed lines above.
+
+
+    *staticmethod* :html:`<a id=#erase-display_below><strong>display_below</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-display_below">¶</a>`
+    
+        CSI 0 J  (VT100, default)  |  CSI ? 0 J  (VT220)
+            
+        Erase displayed lines below.
+
+
+    *staticmethod* :html:`<a id=#erase-display_lines><strong>display_lines</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-display_lines">¶</a>`
+    
+        CSI 3 J  (VT100, default)  |  CSI ? 3 J  (VT220)
+
+        Erase saved lines.
+
+        Term: xterm
+    
+
+    *staticmethod* :html:`<a id=#erase-line><strong>line</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-line">¶</a>`
+    
+        CSI 2 K  (VT100, default)  |  CSI ? 2 K  (VT220)
+
+        Erase the whole line.
+
+
+    *staticmethod* :html:`<a id=#erase-line_left><strong>line_left</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-line_left">¶</a>`
+    
+        CSI 1 K ( VT100, default)  |  CSI ? 1 K  (VT220)
+
+        Erase the left side of the line.
+
+
+    *staticmethod* :html:`<a id=#erase-line_right><strong>line_right</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-line_right">¶</a>`
+    
+        CSI 0 K  (VT100, default)  |  CSI ? 0 K  (VT220)
+
+        Erase the right side of the line.
+
+
+    *staticmethod* :html:`<a id=#erase-terminal><strong>terminal</strong></a>`\ (*vt100=True*) -> FsFpnF | CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-terminal">¶</a>`
+    
+        ESC c  (VT100, default)  |  CSI ! p  (VT220)
+
+        Terminal reset.
+    
+
+*class* textctrl.\ :html:`<a id=#textmodification><strong>TextModification</strong></a>`\  :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification">¶</a>`
+
+    Character positioning
+
+    - [HPR] CSI n=1 a  (.chr_pos_rel)
+    - [HPA] CSI n=1 `  (.chr_pos_abs)
+    - [ICH] CSI n=1 @  (.ins_chr)  **[i] Windows / UNIX compatible**
+    - [DCH] CSI n=1 P  (.del_chr)  **[i] Windows / UNIX compatible**
+    - [ECH] CSI n=1 X  (.erase_chr)  **[i] Windows / UNIX compatible**
+    - [IL] CSI n=1 L   (.ins_ln)  **[i] Windows / UNIX compatible**
+    - [DL] CSI n=1 M   (.del_ln)  **[i] Windows / UNIX compatible**
+
+    # Resources:
+     ; `microsoft/console-virtual-terminal-sequences/text-modification`_
+     ; `xterm/CSI`_
+
+
+    *staticmethod* :html:`<a id=#textmodification-chr_pos_abs><strong>chr_pos_abs</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-chr_pos_abs">¶</a>`
+    
+        CSI { n } \`
+    
+        Character to position n -- absolute (HPA).
+            
+
+    *staticmethod* :html:`<a id=#textmodification-chr_pos_rel><strong>chr_pos_rel</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-chr_pos_rel">¶</a>`
+    
+        CSI { n } a
+    
+        Character to position n -- relative (HPR).
+    
+
+    *staticmethod* :html:`<a id=#textmodification-del_chr><strong>del_chr</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-del_chr">¶</a>`
+    
+        CSI { n } P
+    
+        Delete n characters (DCH).
+
+
+    *staticmethod* :html:`<a id=#textmodification-del_ln><strong>del_ln</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-del_ln">¶</a>`
+    
+        CSI { n } M
+    
+        Delete n lines (DL).
+
+
+    *staticmethod* :html:`<a id=#textmodification-erase_chr><strong>erase_chr</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-erase_chr">¶</a>`
+    
+        CSI { n } X
+    
+        Erase n characters (ECH).
+
+
+    *staticmethod* :html:`<a id=#textmodification-ins_chr><strong>ins_chr</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-ins_chr">¶</a>`
+    
+        CSI { n } @
+    
+        Insert n blank characters (ICH).
+
+
+    *staticmethod* :html:`<a id=#textmodification-ins_ln><strong>ins_ln</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-ins_ln">¶</a>`
+    
+        CSI { n } L
+    
+        Insert n lines (IL).
+            
+
+****
+
+:Date:              07 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _`microsoft/console-virtual-terminal-sequences/designate-character-set`: https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#designate-character-set
+.. _`xterm/Controls-beginning-with-ESC`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Controls-beginning-with-ESC
+
+.. _`microsoft/console-virtual-terminal-sequences/text-modification`: https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#text-modification
+.. _`microsoft/console-virtual-terminal-sequences/soft-reset`: https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#soft-reset
+.. _`xterm/CSI`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Functions-using-CSI-%5F-ordered-by-the-final-character%5Fs%5F
+
+.. _sgr: ./vtf-iodata-sgr
+
+.. _CharSet: ./vtf-iodata-textctrl#user-content-#charset
+.. _Erase: ./vtf-iodata-textctrl#user-content-#erase
+.. _TextModification: ./vtf-iodata-textctrl#user-content-#textmodification
