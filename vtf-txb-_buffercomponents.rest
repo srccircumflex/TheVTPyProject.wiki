@@ -1,0 +1,48 @@
+
+.. role:: html(raw)
+   :format: html
+
+_buffercomponents
+#################
+
+This package contains optional components for the TextBuffer_; data types and members of the ``TextBuffer``.
+
+These objects are created and used highly dependent on the ``TextBuffer`` object.
+Under normal use of the framework, it is not intended to use objects and types directly from this package.
+
+Index:
+
+    ================== ============================================================================== ==================
+    `_sql`_            Utilities and advanced functions for SQLite editing.
+    `_suit`_           Context manager for special operations.
+    eofmetas_          Metadata about the size of stored data.
+    globcursor_        Storage and handler for global cursor position on x-axis and cursor anchors.
+    items_             Data management.
+    localhistory_      Functions around chronological history.                                        Optional Component
+    marker_            Creation, editing and processing of data markers.                              Optional Component
+    nullcomponent_     NULL object.
+    row_               Editing and manipulation of text.
+    swap_              Swapping chunks of data into an SQL database.                                  Optional Component
+    trimmer_           Limiting and handling the number of rows.                                      Optional Component
+    ================== ============================================================================== ==================
+
+
+
+****
+
+:Date:              21 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+
+.. _TextBuffer: ./vtf-textbuffer-TextBuffer
+.. _\_sql: ./vtf-txb-_buffercomponents-_sql
+.. _\_suit: ./vtf-txb-_buffercomponents-_suit
+.. _eofmetas: ./vtf-txb-_buffercomponents-eofmetas
+.. _globcursor: ./vtf-txb-_buffercomponents-globcursor
+.. _items: ./vtf-txb-_buffercomponents-items
+.. _localhistory: ./vtf-txb-_buffercomponents-localhistory
+.. _marker: ./vtf-txb-_buffercomponents-marker
+.. _nullcomponent: ./vtf-txb-_buffercomponents-nullcomponent
+.. _row: ./vtf-txb-_buffercomponents-row
+.. _swap: ./vtf-txb-_buffercomponents-swap
+.. _trimmer: ./vtf-txb-_buffercomponents-trimmer
