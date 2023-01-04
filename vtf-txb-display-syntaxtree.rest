@@ -1,0 +1,713 @@
+
+.. role:: html(raw)
+   :format: html
+
+|modulesyntaxtree|
+##################
+
+
+Basic objects for the design of an abstract syntax tree (AST).
+These are derived in highlightertree_ to create the highlighters_.
+
+
+Module contents
+***************
+
+
+Objects
+=======
+
+
+The tree object
+---------------
+
+
+*class* syntaxtree.\ :html:`<a id=#syntaxtree><strong>SyntaxTree</strong></a>`\  :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree">¶</a>`
+
+    Parser base object for designing an abstract syntax tree.
+
+Designing
+~~~~~~~~~
+
+    The branches of the syntax tree are defined by SyntaxBranch_ objects and are attached to the main ``root``
+    branch; the start/node, termination, and leaves of a branch (and root branch) are created as a
+    RegularExpression -- SyntaxLeaf_-factory pair.
+
+    Leaves defined in ``globals`` (SyntaxGlobals_) apply independently of currently active branches.
+
+    .. code-block:: python
+
+        from re import compile
+
+        #                     _ _ _ _ _ _ _ _
+        #                    |               |
+        #                    B - l - l - g - l ... E
+        #                   /
+        # R - l - g - l - l ... i
+
+        ast = SyntaxTree()
+
+        B = SyntaxBranch(node_pattern=compile("\\("), stop_pattern=compile("\\)"))
+        B.adopt_self()
+
+        B.add_leaf(compile("regex"), lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart))
+        ...
+        ast.root.add_branch(B)
+        ast.globals.add(compile("regex"), lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart))
+
+    .. code-block:: python
+
+        from re import compile
+
+        #                      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+        #                    |                                  |
+        #                    B1 - l - l - l - E                 |
+        #                   /                                  /
+        # R - l - l - l - l - l - l ... i         B3 - l - l - l - l - l - E
+        #                          \             /                 |
+        #                           B2 - l - l - l ... E           |
+        #                            \ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |
+
+        ast = SyntaxTree()
+
+        B1 = SyntaxBranch(node_pattern=compile('"'), stop_pattern=compile('"'))
+        B2 = SyntaxBranch(...
+        B3 = SyntaxBranch(...
+
+        ast.root.add_branch(B1)
+        ast.root.add_branch(B2)
+
+        B2.add_branch(B3)
+
+        B3.add_branch(B1)
+
+        B3.add_branch(B2)
+
+        B*.add_leaf(...
+        ...
+
+Parsing Process
+~~~~~~~~~~~~~~~
+
+    When using the special characters of regular expressions that refer to the beginning or end of a string,
+    such as ``"^"`` or ``"\\Z"``, it must be noted that the row is sliced during parsing.
+    The following illustration sketches the parsing process.
+
+    .. code-block:: python
+
+        from re import compile
+
+        square_bracket_branch = SyntaxBranch(node_pattern=compile("\\[node]"), stop_pattern=compile("\\[end]"))
+        curly_bracket_branch = SyntaxBranch(node_pattern=compile("\\{node}"), stop_pattern=compile("\\{end}"))
+        square_bracket_branch.add_branch(curly_bracket_branch)
+
+        #   node_leaf      node_leaf          end_leaf              end_leaf
+        #    |    |  leafs  |    |    leafs    |   |     leafs       |   |
+        #    |    |[ - - - -|    |{ - - - - - }|   |- - - - - - - - ]|   |
+        #    |    |         |    |             |   |                 |   |
+        "... [node] foo bar {node} foo bar ... {end} ... foo bar ... [end] ..."
+
+        ...
+        "[node]"                                                    # node found
+        " foo bar {node} foo bar ... {end} ... foo bar ... [end]"   # search for a sub-node
+        "{node}"                                                    # sub-node found
+        " foo bar "                                                 # applying Leave configurations to the remaining string
+        " foo bar ... {end} ... foo bar ... [end]"                  # search for the end of a branch
+        "{end}"                                                     # end of a branch found
+        " foo bar ... "                                             # apply leave configurations to the remaining string
+        ...
+
+    Applicable leaves, branch-node leaves, and ending leaves of a branch are appended to a passed list
+    (as SyntaxLeaf_ objects) during parsing; active branches are passed within a list to the parsing
+    process and expanded by it should another branch occur, or truncated should a branch end.
+
+    A ``SyntaxLeaf`` contains the matched ``re.Match`` object, the origin ``SyntaxBranch`` and the relative starting
+    point in the row, since it is sliced during the pars process. The methods with ``total_*`` prefix return the
+    actual position in the row.
+
+    Also, the ``node`` attribute is not ``None`` but the beginning ``SyntaxBranch`` object if the leaf represents the
+    beginning of a branch.
+
+
+    The parse process is performed row by row using the methods with ``map_*`` prefix, or only a part solely to capture
+    the branch bifurcations by ``branch_grow``. The methods ``map_leafs`` and ``branch_grow`` are interfaces to the
+    actual methods which are realized as recursions, these underlying methods cannot be overwritten in inheritances.
+
+
+Contents
+~~~~~~~~
+
+
+    | *@property*
+    | :html:`<a id=#syntaxtree-globals><strong>globals</strong></a>`\ () -> SyntaxGlobals :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-globals">¶</a>`
+
+        The SyntaxGlobals_.
+
+
+    | *@property*
+    | :html:`<a id=#syntaxtree-root><strong>root</strong></a>`\ () -> SyntaxBranch :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-root">¶</a>`
+
+        The ``root`` - SyntaxBranch_
+
+
+    :html:`<a id=#syntaxtree-branch_growing><strong>branch_growing</strong></a>`\ (*string*, *has_end*, *_branches_*) -> list[SyntaxBranch] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-branch_growing">¶</a>`
+
+        string: str
+
+        has_end: bool
+
+        _branches_: list[SyntaxBranch]
+
+        Apply to a `string` only the SyntaxBranch_ configurations (skip parsing the leaves)
+        and expand or shorten the list of `_branches_`.
+
+        Via `has_end` it is specified whether the string has a terminating end and is processed in
+        connection with the `multiline` parameterization of the ``SyntaxBranch``.
+
+        The list of `_branches_` represents the current sequence of active ``SyntaxBranch``'s;
+        if it is empty, the ``root`` is the current ``SyntaxBranch``.
+
+
+    :html:`<a id=#syntaxtree-map_globals><strong>map_globals</strong></a>`\ (*string*, *_out_*) -> list[SyntaxLeaf] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-map_globals">¶</a>`
+
+        string: str
+
+        _out_: list[SyntaxLeaf]
+
+
+        Apply the leaves defined in the ``globals`` to a `string`,
+        append the parsed leaves to the `_out_` list as SyntaxLeaf_ objects.
+
+
+
+    :html:`<a id=#syntaxtree-map_leafs><strong>map_leafs</strong></a>`\ (*string*, *has_end*, *_branches_*, *_leaf_out_*) -> tuple[list[SyntaxBranch], list[SyntaxLeaf]] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-map_leafs">¶</a>`
+
+        string: str
+
+        has_end: bool
+
+        _branches_: list[SyntaxBranch]
+
+        _leaf_out_: list[SyntaxLeaf]
+
+
+        Apply the entire configurations of the SyntaxBranch_'s and their SyntaxLeaf_'s to a `string`.
+        Append the parsed leaves to the list `_leaf_out_` and expand or shorten the list of active `_branches_`.
+
+        Via `has_end` it is specified whether the string has a terminating end and is processed in
+        connection with the `multiline` parameterization of the ``SyntaxBranch``.
+
+        The list of `_branches_` represents the current sequence of active ``SyntaxBranch``'s;
+        if it is empty, the ``root`` is the current ``SyntaxBranch``.
+
+
+
+    :html:`<a id=#syntaxtree-map_tree><strong>map_tree</strong></a>`\ (*string*, *has_end*, *_branches_*, *_leaf_out_*) -> tuple[list[SyntaxBranch], list[SyntaxLeaf]] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-map_tree">¶</a>`
+
+        string: str
+
+        has_end: bool
+
+        _branches_: list[SyntaxBranch]
+
+        _leaf_out_: list[SyntaxLeaf]
+
+
+        Apply the entire configurations of the SyntaxBranch_'s and their SyntaxLeaf_'s to a `string`.
+        Append the parsed leaves to the list `_leaf_out_` and expand or shorten the list of active `_branches_`.
+
+        Then apply the leaves defined in ``globals`` to the `string` and append
+        the parsed leaves as ``SyntaxLeaf`` objects to the `_leaf_out_` list.
+
+        Via `has_end` it is specified whether the string has a terminating end and is processed in
+        connection with the `multiline` parameterization of the ``SyntaxBranch``.
+
+        The list of `_branches_` represents the current sequence of active ``SyntaxBranch``'s;
+        if it is empty, the ``root`` is the current ``SyntaxBranch``.
+
+
+
+    :html:`<a id=#syntaxtree-purge_globals><strong>purge_globals</strong></a>`\ () -> SyntaxGlobals :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-purge_globals">¶</a>`
+
+        Reinitialize the current SyntaxGlobals_.
+
+
+    :html:`<a id=#syntaxtree-purge_root><strong>purge_root</strong></a>`\ () -> SyntaxBranch :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-purge_root">¶</a>`
+
+        Reinitialize the current ``root`` - SyntaxBranch_.
+
+
+
+    :html:`<a id=#syntaxtree-set_globals><strong>set_globals</strong></a>`\ (*__new_globals*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-set_globals">¶</a>`
+
+        \__new_globals: SyntaxGlobals
+
+        Set the SyntaxGlobals_.
+
+
+    :html:`<a id=#syntaxtree-set_root><strong>set_root</strong></a>`\ (*__new_root*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-set_root">¶</a>`
+
+        \__new_root: SyntaxBranch
+
+        Set the ``root`` - SyntaxBranch_.
+
+
+
+The tree components
+-------------------
+
+
+*class* syntaxtree.\ :html:`<a id=#syntaxbranch><strong>SyntaxBranch</strong></a>`\  :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch">¶</a>`
+
+    Syntax branch object used by the SyntaxTree_.
+
+    The beginning of a branch is defined by the `node_pattern` and the leaf is created by the `node_leaf`
+    factory, which must return a SyntaxLeaf_ object with the ``node`` attribute set to the beginning
+    branch.
+
+    If the beginning of a branch is recognized by the parser methods in the AST, a definable `activate` function
+    is executed, which must return a branch object.
+
+    By default, the same object is returned and appended to the sequence of active branches if the `stop_pattern`
+    is a pattern;
+
+    if the `stop_pattern` is defined as an executable object, it receives the ``SyntaxBranch`` object
+    and the node-``SyntaxLeaf`` on activation and must return a ``pattern`` that defines the end of the branch.
+    Upon activation, a "deep copy" (``snap``) of the branch object is then created and appended to the sequence
+    of active branches, if `activate` was ``None`` at creation.
+
+    The terminating leaf object is then created by the factory `stop_leaf` when the pattern occurs.
+
+    The leaf factories receive the parent ``SyntaxBranch``, the applicable ``pattern``, the ``re.Match`` and the
+    ``relative start`` of the sub-string when the `node_pattern` or `stop_pattern` occurs; in additionally, the
+    beginning ``SyntaxBranch`` object is passed to the `node_leaf` factory.
+
+    The parameters `multirow` and `multiline` are evaluated in the parser methods of the AST.
+    If the parameter `multirow` is set to ``True``, after processing a single string the branch is NOT removed from
+    the sequence of active branches if the string is not line ending.
+    If the parameter `multiline` is set to ``True``, the branch will be kept in the sequence even over line endings.
+
+    Via the parameterization `label` each object can be passed to identify the branch.
+
+    The attributes ``__start_leaf__`` and ``__parent_branch__`` are only set by the AST when the ``activate``-METHOD
+    is executed, then the ``stop_pattern`` is determined within the method and finally the PARAMETERIZED
+    `activate`-FUNCTION is executed.
+
+    The leaves of the branch are created as ``pattern`` -- ``SyntaxLeaf``-factory pairs and further forks to branches
+    within the branch are also defined as ``SyntaxBranch`` objects.
+
+    .. code-block:: python
+
+        from re import compile
+
+        ast = SyntaxTree()
+
+        B1 = SyntaxBranch(node_pattern=compile("\\("), stop_pattern=compile("\\)"), multiline=True, label="numbers in tuple")
+        B1.add_leaf(compile("\\d+"),)
+        B1.add_leaf(compile(","), label="comma")
+
+        B2 = SyntaxBranch(node_pattern=compile("#"), stop_pattern="$", multirow=False, label="comment")
+        B2.add_leaf(compile(".+"), lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart))
+
+        B1.add_branch(B2)
+        ast.root.add_branch(B1)
+
+    Via methods with ``adopt_*`` prefix definitions of branches and/or leaves can be adopted from other branches.
+
+    .. code-block:: python
+
+        from re import compile
+
+        #                     _ _ _ _ _ _ _ _
+        #                    |               |
+        #                    B - l - l - l - l ... E
+        #                   /
+        # R - l - l - l - l ... i
+
+        ast = SyntaxTree()
+
+        B = SyntaxBranch(...
+        B.adopt_self()
+        ...
+        ast.root.add_branch(B)
+
+    .. code-block:: python
+
+        from re import compile
+        #                    _ _ _ _ _ _ _[adopt_branches(root) **] _ _ _ _ _ _ _ _ _ _ _
+        #                   |     _ _ [adopt_branches(B1) + adopt_leafs(B1)] _ _ _ _ _   |
+        #                   |    |                                                    |  |
+        #                   |   B1 - l - l - l - E       B3 - l - l - l - l - l - E   |  |
+        #                   \ /      \                /                               |  |
+        #                    /        B2 - l - l - l ... E                            |  |
+        #                   /                                                         |  |
+        # R - l - l - l - l - l - l ... i         B5 - l - l - l - l - l - E          |  |
+        #                         /\             /                                    |  |
+        #                        /  B4 - l - l - l ... E                              |  |
+        #                       |_[**] _ _ /   |  \ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |  |
+        #                                      | _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |
+        ast = SyntaxTree()
+
+        B1 = SyntaxBranch(...
+        B2 = SyntaxBranch(...
+        B3 = SyntaxBranch(...
+        B4 = SyntaxBranch(...
+        B5 = SyntaxBranch(...
+
+        ast.root.add_branch(B1)
+
+        B1.add_branch(B2)
+        B2.add_branch(B3)
+
+        ast.root.add_branch(B4)
+
+        B4.add_branch(B5)
+
+        B4.adopt_branches(ast.root)
+
+        B4.adopt_branches(B1)
+
+        B*.add_leaf(...
+
+        B4.adopt_leafs(B1)
+        ...
+
+    :html:`<a id=#syntaxbranch-attributes href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-attributes">_¶</a>`
+
+    **__node_leaf__**: SyntaxLeaf
+
+    **__parent_branch__**: SyntaxBranch
+
+    **branches**: tuple[SyntaxBranch]
+
+    **label**: Any
+
+    **leafs**: tuple[tuple[Pattern | str, Callable[ [SyntaxBranch, Pattern | str, Match, int], SyntaxLeaf], Any], ...]
+
+    **multiline**: bool
+
+    **multirow**: bool
+
+    **node_leaf**: Callable[ [SyntaxBranch, Pattern | str, Match, int, SyntaxBranch], SyntaxLeaf]
+
+    **node_pattern**: Pattern | str
+
+    **stop_leaf**: Callable[ [SyntaxBranch, Pattern | str, Match, int], SyntaxLeaf]
+
+    **stop_pattern**: Pattern | str | None
+
+
+    :html:`<a id=#syntaxbranch-activate><strong>activate</strong></a>`\ (*node_leaf*, *parent*) -> SyntaxBranch :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-activate">¶</a>`
+
+        node_leaf: SyntaxLeaf
+
+        parent: SyntaxBranch
+
+        Set the ``__node_leaf__`` and ``__parent_branch__`` attributes, poll the ``stop_pattern``
+        and return the activated version of the ``SyntaxBranch`` object.
+
+        Executed inside the pars methods in the SyntaxTree_ and gets the node-`SyntaxLeaf`_
+        and the parent ``SyntaxBranch``.
+
+
+    :html:`<a id=#syntaxbranch-add_branch><strong>add_branch</strong></a>`\ (*branch*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-add_branch">¶</a>`
+
+        branch: SyntaxBranch
+
+        Add a fork to the branch.
+
+
+    :html:`<a id=#syntaxbranch-add_leaf><strong>add_leaf</strong></a>`\ (*pattern*, *leaf=lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart)*, *label=None*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-add_leaf">¶</a>`
+
+        pattern: Pattern | str
+
+        leaf: Callable[ [SyntaxBranch, Pattern | str, Match, int], SyntaxLeaf]
+
+        label: Any
+
+        Add a leaf of the branch as a ``pattern`` -- SyntaxLeaf_-factory.
+
+        .. code-block:: python
+
+            from re import compile
+            branch.add_leaf("regex",)
+            branch.add_leaf(compile(","), label="comma")
+            branch.add_leaf(compile(".+"), lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart))
+
+        For later identification, each object can be used as a `label`.
+
+
+    :html:`<a id=#syntaxbranch-adopt_branches><strong>adopt_branches</strong></a>`\ (*branch*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-adopt_branches">¶</a>`
+
+        branch: SyntaxBranch
+
+        Add forks to the branch from another branch.
+
+
+    :html:`<a id=#syntaxbranch-adopt_leafs><strong>adopt_leafs</strong></a>`\ (*branch_or_globals*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-adopt_leafs">¶</a>`
+
+        branch_or_globals: SyntaxBranch | SyntaxGlobals
+
+        Add leaves from another branch to the branch.
+
+
+    :html:`<a id=#syntaxbranch-adopt_self><strong>adopt_self</strong></a>`\ () -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-adopt_self">¶</a>`
+
+        Add to the branch itself for a recursion.
+
+
+    :html:`<a id=#syntaxbranch-branch_mapping><strong>branch_mapping</strong></a>`\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-branch_mapping">¶</a>`
+
+        string: str
+
+        relstart: int
+
+        _out_: list[SyntaxLeaf]
+
+        Apply each definition of nodes to branches to the "string".
+        Append matches as SyntaxLeaf_ objects to the list `_out_`.
+
+        `relstart` specifies the start position of a substring.
+
+        This method is executed inside the parsing methods in the SyntaxTree_.
+
+
+    :html:`<a id=#syntaxbranch-leaf_mapping><strong>leaf_mapping</strong></a>`\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-leaf_mapping">¶</a>`
+
+        string: str
+
+        relstart: int
+
+        _out_: list[SyntaxLeaf]
+
+        Apply each branch leaf definition to the `string`.
+        Append matches as SyntaxLeaf_ objects to the list `_out_`.
+
+        `relstart` specifies the start position of a substring.
+
+        This method is executed inside the parsing methods in the SyntaxTree_.
+
+
+    :html:`<a id=#syntaxbranch-poll_stop_pattern><strong>poll_stop_pattern</strong></a>`\ (*node_leaf=None*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-poll_stop_pattern">¶</a>`
+
+        node_leaf: SyntaxLeaf
+
+        Poll the ``stop_pattern``.
+
+        Executed within the ``activate`` method and is only efficient if the
+        `stop_pattern` is defined as an executable object.
+
+        :raises:
+            - AttributeError: ``node_leaf`` is not passed and ``__node_leaf__`` is not yet set in the object.
+
+
+    :html:`<a id=#syntaxbranch-remove_branches_by_attributes><strong>remove_branches_by_attributes</strong></a>`\ (*deep=False*, *_or_=False*, \**\ *attributes*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_branches_by_attributes">¶</a>`
+
+        deep: bool
+
+        _or_: bool
+
+        Remove branch ramifications with the applicable attributes [, to the `deep` of all branches and ramifications].
+        Remove when all attribute conditions are satisfied `_or_` when only one attribute applies.
+
+
+    :html:`<a id=#syntaxbranch-remove_branches_by_label><strong>remove_branches_by_label</strong></a>`\ (*label*, *deep=False*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_branches_by_label">¶</a>`
+
+        label: Any
+
+        deep: bool
+
+        Remove branch ramifications with `label` [, to the `deep` of all branches and ramifications].
+
+
+    :html:`<a id=#syntaxbranch-remove_leafs_by_label><strong>remove_leafs_by_label</strong></a>`\ (*label*, *deep=False*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_leafs_by_label">¶</a>`
+
+        label: Any
+
+        deep: bool
+
+        Remove ``SyntaxLeaf`` definitions with `label` [, in the `deep` of all branches and ramifications].
+
+
+    :html:`<a id=#syntaxbranch-remove_leafs_by_pattern><strong>remove_leafs_by_pattern</strong></a>`\ (*pattern*, *deep=False*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_leafs_by_pattern">¶</a>`
+
+        pattern: Pattern | str
+
+        deep: bool
+
+        Remove ``SyntaxLeaf`` definitions with `pattern` [, in the `deep` of all branches and ramifications].
+
+
+    :html:`<a id=#syntaxbranch-snap><strong>snap</strong></a>`\ () -> SyntaxBranch :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-snap">¶</a>`
+
+        Create a "deep copy" (snap) from the current attributes of the ``SyntaxBranch``.
+        (Preservation should e.g. exist dependencies to the ``stop_pattern``).
+
+
+    :html:`<a id=#syntaxbranch-starts><strong>starts</strong></a>`\ (*string*, *relstart*, *parent*) -> SyntaxLeaf | None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-starts">¶</a>`
+
+        string: str
+
+        relstart: int
+
+        parent: SyntaxBranch
+
+        Return a SyntaxLeaf_ when the branch starts in the `string`.
+
+        Executed inside the pars methods in the SyntaxTree_ and gets the
+        `relative starting` point of a substring and the `parent`-``SyntaxBranch``.
+
+
+    :html:`<a id=#syntaxbranch-stops><strong>stops</strong></a>`\ (*string*, *relstart*) -> SyntaxLeaf | None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-stops">¶</a>`
+
+        string: str
+
+        relstart: int
+
+        Return a SyntaxLeaf_ when the branch stops in the `string`.
+
+        Executed inside the pars methods in the SyntaxTree_ and gets the
+        `relative starting` point of a substring.
+
+
+
+*class* syntaxtree.\ :html:`<a id=#syntaxglobals><strong>SyntaxGlobals</strong></a>`\  :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals">¶</a>`
+
+    A container for globally defined SyntaxLeaf_'s.
+
+    The global leafs are created as RegularExpression -- SyntaxLeaf-factory pairs,
+    additionally each object can be used as a label to remove definitions afterwards.
+
+    .. code-block:: python
+
+        from re import compile
+
+        ast = SyntaxTree()
+        ast.globals.add(compile("bar"), label=Any)
+        ast.globals.add(compile("foo"), label=object())
+        ...
+        ast.globals.remove_by_label(Any)
+
+    :html:`<a id=#syntaxglobals-attributes href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-attributes">_¶</a>`
+
+    **leafs**: tuple[tuple[Pattern | str, Callable[ [SyntaxGlobals, Pattern | str, Match, int], SyntaxLeaf], Any], ...]
+
+
+    :html:`<a id=#syntaxglobals-add><strong>add</strong></a>`\ (*pattern*, *leaf=lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart)*, *label=None*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-add">¶</a>`
+
+        pattern: Pattern | str
+
+        leaf: Callable[ [SyntaxGlobals, Pattern | str, Match, int], SyntaxLeaf]
+
+        Add a SyntaxLeaf_-rule.
+        To the `leaf`-factory is passed on occurrence of a match on `pattern`; the ``SyntaxGlobals`` object, the
+        `pattern`, the ``re.Match`` and the relative start, the execution should return an SyntaxLeaf_.
+        Additionally, each object can be used as a `label` to remove definitions afterwards.
+
+
+    :html:`<a id=#syntaxglobals-mapping><strong>mapping</strong></a>`\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-mapping">¶</a>`
+
+        string: str
+
+        relstart: int
+
+        _out_: list[SyntaxLeaf]
+
+        Apply each definition of global leaves to the `string`. Append matches as SyntaxLeaf_ objects to the
+        list `_out_`.
+
+        `relstart` specifies the start position of a substring.
+
+        This method is executed inside the parsing methods in the SyntaxTree_.
+
+
+    :html:`<a id=#syntaxglobals-remove_by_label><strong>remove_by_label</strong></a>`\ (*label*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-remove_by_label">¶</a>`
+
+        label: Any
+
+        Remove all definitions with `label`.
+
+
+    :html:`<a id=#syntaxglobals-remove_by_pattern><strong>remove_by_pattern</strong></a>`\ (*pattern*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-remove_by_pattern">¶</a>`
+
+        pattern: Pattern | str
+
+        Remove all definitions with `pattern`.
+
+
+
+*class* syntaxtree.\ :html:`<a id=#syntaxleaf><strong>SyntaxLeaf</strong></a>`\  :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf">¶</a>`
+
+    The syntax leaf object is generated as the result of a parse by SyntaxTree_ and is used for further
+    processing.
+
+    The object contains the ``parent`` SyntaxBranch_ or SyntaxGlobals_, the ``re.Match``,
+    the relative start ( ``relstart`` ) of a substring and, if the leaf represents the beginning of a
+    ``SyntaxBranch``, the beginning branch under ``node``.
+
+    The `priority` of a leaf over others found in a string is realized with ``__lt__``.
+
+    The parameterization can be defined differently by an executable object, this executable object gets
+    this ``SyntaxLeaf`` and the other ``SyntaxLeaf`` and must return a boolean value if this ``SyntaxLeaf`` has a
+    higher priority than the other.
+    If ``True`` is passed to `priority`, the earliest leaf has the highest priority, and if there is a tie
+    the match with the largest span has priority. If the `priority` parameter is ``False``, the earliest leaf
+    with the smallest span has priority.
+
+    Since the string is sliced during the parsing process, the ``start``/``end``/``span`` methods of the ``re.Match``
+    object (also realized as properties in the ``SyntaxLeaf``) may not return the actual values with reference to the
+    passed string; therefore, the values can be obtained considering the relative starting point via the properties
+    with ``total_*`` prefix.
+
+    :html:`<a id=#syntaxleaf-attributes href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-attributes">_¶</a>`
+
+    **match**: re.Match
+
+    **node**: SyntaxBranch | None
+
+    **parent**: SyntaxGlobals | SyntaxBranch
+
+    **relstart**: int
+
+
+    | *@property*
+    | :html:`<a id=#syntaxleaf-end><strong>end</strong></a>`\ () -> int :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-end">¶</a>`
+
+
+    | *@property*
+    | :html:`<a id=#syntaxleaf-span><strong>span</strong></a>`\ () -> tuple[int, int] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-span">¶</a>`
+
+
+    | *@property*
+    | :html:`<a id=#syntaxleaf-start><strong>start</strong></a>`\ () -> int :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-start">¶</a>`
+
+
+    | *@property*
+    | :html:`<a id=#syntaxleaf-total_end><strong>total_end</strong></a>`\ () -> int :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-total_end">¶</a>`
+
+
+    | *@property*
+    | :html:`<a id=#syntaxleaf-total_span><strong>total_span</strong></a>`\ () -> tuple[int, int] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-total_span">¶</a>`
+
+
+    | *@property*
+    | :html:`<a id=#syntaxleaf-total_start><strong>total_start</strong></a>`\ () -> int :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-total_start">¶</a>`
+
+
+****
+
+:Date:              13 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. |modulesyntaxtree| replace:: syntaxtree
+
+.. _highlightertree: ./vtf-txb-display-highlightertree
+.. _highlighters: ./vtf-txb-display-highlighters
+
+.. _SyntaxBranch: ./vtf-txb-display-syntaxtree#user-content-#syntaxbranch
+.. _SyntaxGlobals: ./vtf-txb-display-syntaxtree#user-content-#syntaxglobals
+.. _SyntaxLeaf: ./vtf-txb-display-syntaxtree#user-content-#syntaxleaf
+.. _SyntaxTree: ./vtf-txb-display-syntaxtree#user-content-#syntaxtree
