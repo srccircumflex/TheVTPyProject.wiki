@@ -1,0 +1,425 @@
+
+.. role:: html(raw)
+   :format: html
+
+vtiinterpreter
+##############
+
+
+The module contains the parser to interpreting the stdin stream.
+
+
+Module contents
+***************
+
+
+The MainInterpreter
+===================
+
+
+*class* vtiinterpreter.\ :html:`<a id=#maininterpreter><strong>MainInterpreter</strong></a>`\ (_BaseInterpreter) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter">¶</a>`
+
+
+    This is the main interpreter object, all other interpreter types in the module are used by this one.
+
+    The input types of the framework are created character by character by this object.
+    The interpretation starts with the first call of the interpreter's `__call__`_ method, depending on whether the
+    character is completed at the call, an input type or a subinterpreter is returned.
+    Sub-interpreters obtain the following characters through `__lshift__`_ until the sequential input is completed and
+    an input type is returned. The query whether the return value is a complete input type is made by isdone_.
+
+    >>> sequence = interpreter(char)
+    >>> while not interpreter.isdone(sequence):
+    >>>     sequence <<= char
+
+    The complete generation of final objects can be done via gen_.
+
+    The class provides a close interface to the processed characters through methods with `bind_`_ prefix.
+
+        The following code block is an example to visualize escape sequences and how the interpreter works using
+        the ``bind_`` methods.
+
+        >>> interpreter.bind_esc(lambda: print("\nESC   :: MAIN"))
+        >>> interpreter.bind_intro(lambda c: print("%-4s  :: MAIN" % repr(c)[2:-1]))
+        >>> interpreter.bind_to_interpreter("any", "p", lambda i, c: print("%-4s  :: ╚%s" % (repr(c)[2:-1], i.__class__.__name__)))
+        >>> interpreter.bind_to_interpreter("any", "f", lambda i, c: print("%-4s  :: ╚%s\n" % (repr(c)[2:-1], i.__class__.__name__)))
+
+    Since the combined input with Alt/Meta prefixes the character with an escape character, the way in which an escape
+    sequence is to be interpreted can be determined by the ACCEPTED_META_KEYS_ and PROTECTED_INTRODUCERS_
+    attributes.
+
+    ``PROTECTED_INTRODUCERS`` defines code numbers of introductory characters to be interpreted as escape sequence.
+    By default, the values ``(0x4f, 0x50, 0x5b, 0x5d)`` = ``("O" (SS3), "P" (DCS), "[" (CSI), "]" (OSC))``
+    are used, these are the components of the control characters for the regular response sequences and the inputs of
+    the mouse or function keys of the keyboard.
+    Inside the attribute is a collection of predefined values, and it can be modified via
+    `PROTECTED_INTRODUCERS.set()`_.
+
+    ``ACCEPTED_META_KEYS`` defines code numbers of characters that are accepted as Meta_\ types.
+    By default, all characters (which are not picked up by ``PROTECTED_INTRODUCERS``) are accepted.
+    Inside the attribute is a collection of predefined values, and it can be modified via
+    `ACCEPTED_META_KEYS.set()`_.
+
+    Whether ``Tab``, ``Return``, ``Linefeed`` or ``Space`` is to be created as Space_ or Ctrl_ can
+    be determined via SPACE_TARGETS_. By default, only ``Space`` is created as Space.
+    Inside the attribute is a collection of predefined values, and it can be modified via
+    `SPACE_TARGETS.set()`_.
+
+    # Recources:
+     ; `xterm/CSI`_ ff.
+     ; `xterm/OSC`_ ff.
+     ; `xterm/Special-Keyboard-Keys`_ ff.
+     ; `microsoft/console-virtual-terminal-sequences/input-sequences`_
+
+    :html:`<a id=#maininterpreter-attributes href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-attributes">_¶</a>`
+
+    **ACCEPTED_META_KEYS**: `_AcceptedMetaKeys`_
+
+    **PROTECTED_INTRODUCERS**: `_ProtectedIntroducers`_
+
+    **SPACE_TARGETS**: `_SpaceTargets`_
+
+    **bound_esc**: Callable[ [], Any]
+
+    **bound_esc_intro**: Callable[ [bytes], Any]
+
+    **bound_final_utf**: Callable[ [_BaseInterpreter, bytes], Any]
+
+    **bound_utf**: Callable[ [_BaseInterpreter, bytes], Any]
+
+    **esc_sequences**: bool
+
+
+    :html:`<a id=#maininterpreter-__call__><strong>__call__</strong></a>`\ (*_in*) -> Ctrl | ASCII | DelIns | Space | Utf8Interpreter | MainInterpreter :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-__call__">¶</a>`
+
+
+    :html:`<a id=#maininterpreter-__init__><strong>__init__</strong></a>`\ (*esc_sequences=True*) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-__init__">¶</a>`
+
+        `esc_sequences`: enable the interpretation of escape sequences.
+
+
+    :html:`<a id=#maininterpreter-__lshift__><strong>__lshift__</strong></a>`\ (*_introducer*) -> _BaseInterpreter | EscSegment | Key | Char | Reply :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-__lshift__">¶</a>`
+
+
+    :html:`<a id=#maininterpreter-bind_esc><strong>bind_esc</strong></a>`\ (*__f=lambda *_: None*) -> None :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-bind_esc">¶</a>`
+
+        Bind the execution of function `__f` to the occurrence of an introductory escape character.
+
+
+    :html:`<a id=#maininterpreter-bind_intro><strong>bind_intro</strong></a>`\ (*__f=lambda *_: None*) -> None :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-bind_intro">¶</a>`
+
+        Bind the execution of function `__f` to the introductory character of an escape sequence after the escape
+        character. The function gets the character when it is executed.
+        The introductory character after escape, is also known as the second component part of the control character,
+        a sequence could be finalized by this.
+
+
+    :html:`<a id=#maininterpreter-bind_to_interpreter><strong>bind_to_interpreter</strong></a>`\ (*interpreter*, *to_char*, *__f=lambda *_: None*) -> None :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-bind_to_interpreter">¶</a>`
+
+        Bind within the sequence-`interpreter`-type, to the parameter characters and/or to the final character,
+        the execution of function `__f`.
+
+        The `interpreter` is defined as type and passed to ``isinstance()`` to determine the target.
+        Note the hierarchy of interpreter classes for this:
+
+        - BaseInterpreterFinalST_
+            - DevCtrlStrInterpreter_
+            - OSCmdInterpreter_
+            - AppInterpreter_
+        - SingeShiftInterpreter_
+            - SingeShift3Interpreter_
+        - CtrlSeqsInterpreter_
+        - MouseInterpreter_
+        - FsFpnFInterpreter_
+        - Utf8Interpreter_
+
+        For binding to all types, ``"any"`` can be specified.
+
+        The character type `to_char` can be specified as ``"param"`` or ``"final"``; or as ``"any"`` for both types.
+
+        The function `__f` receives at execution the active interpreter object and the character as parameterization.
+
+
+    :html:`<a id=#maininterpreter-gen><strong>gen</strong></a>`\ (*_in*) -> EscSegment | Key | Mouse | Reply | Char :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-gen">¶</a>`
+
+        Generate a complete sequence from the return values of `_in`.
+
+
+    *staticmethod* :html:`<a id=#maininterpreter-isdone><strong>isdone</strong></a>`\ (*__o*) -> bool :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-isdone">¶</a>`
+
+        Return whether the object is a completed sequence.
+
+
+MainInterpreter Property Objects
+--------------------------------
+
+
+*class* vtiinterpreter.\ :html:`<a id=#_acceptedmetakeys><strong>_AcceptedMetaKeys</strong></a>`\ (_CodeNumProperty) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#_acceptedmetakeys">¶</a>`
+
+    These characters are considered to be enabled for ``Alt/Meta+Key`` interpretation (Meta_).
+
+    The default values of ``((0x00, 0x7f), (0xc2, 0xf4))`` span the range of
+    ASCII Control Characters, ASCII Printable Characters,
+    ASCII Delete and the start bytes of UTF8 sequences -- so all.
+
+
+    **ASCII** = _CodeNumPredefinedValue((0x20, 0x7e), )
+
+    **ASCII_CTRL** = _CodeNumPredefinedValue((0x00, 0x1f), )
+
+    **DELETE** = _CodeNumPredefinedValue(0x7f, )
+
+    **NONE** = _CodeNumPredefinedValue()
+
+    **UTF8** = _CodeNumPredefinedValue(0xc2, 0xf4)
+
+
+    :html:`<a id=#_acceptedmetakeys-set><strong>set</strong></a>`\ (\*\ *args*) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#_acceptedmetakeys-set">¶</a>`
+
+        Set an unspecified number of character code points to the property.
+        Can be passed as a single value ( ``<int>`` ), range as a tuple ( ``(<start>, <inclusive end>)`` )
+        and with the predefined values.
+
+
+*class* vtiinterpreter.\ :html:`<a id=#_protectedintroducers><strong>_ProtectedIntroducers</strong></a>`\ (_CodeNumProperty) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#_protectedintroducers">¶</a>`
+
+    Escaping sequences starting with these characters are further
+    interpreted as escaping sequences and not as pressing ``Alt/Meta+Key`` (Meta_).
+
+    The default value of ``(0x4f, 0x50, 0x5b, 0x5d)`` corresponds to
+    ``("O" (SS3), "P" (DCS), "[" (CSI), "]" (OSC))``,
+    these are regular response sequences or sequences of the keyboard or mouse.
+
+
+    **Fe_App** = _CodeNumPredefinedValue(0x58, 0x5e, 0x5f)
+
+    **Fe_REPLIES** = _CodeNumPredefinedValue(0x4f, 0x50, 0x5b, 0x5d)  # O P [ ]  (SS3, DCS, CSI, OSC)
+
+    **Fe_Seqs** = _CodeNumPredefinedValue(0x44, 0x45, 0x46, 0x48, (0x4d, 0x50), 0x56, 0x57, 0x58, 0x5a, (0x5b, 0x5f))
+
+    **Fp_Seqs** = _CodeNumPredefinedValue((0x36, 0x39), 0x3d, 0x3e)
+
+    **Fs_Seqs** = _CodeNumPredefinedValue(0x63, (0x6d, 0x6f), 0x7c, 0x7d, 0x7e)
+
+    **HP_Keys** = _CodeNumPredefinedValue((0x41, 0x44), 0x4a, 0x46, 0x51, 0x53, 0x54, 0x68)
+
+    **NONE** = _CodeNumPredefinedValue()
+
+    **VT52_KeyPad** = _CodeNumPredefinedValue(0x3f, )
+
+    **VT52_Keys** = _CodeNumPredefinedValue((0x41, 0x44), 0x52)
+
+    **nF_Seqs** = _CodeNumPredefinedValue(0x20, 0x23, 0x25, (0x28, 0x2b), 0x2d, 0x2e, 0x2f)
+
+
+    :html:`<a id=#_protectedintroducers-set><strong>set</strong></a>`\ (\*\ *args*) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#_protectedintroducers-set">¶</a>`
+
+        Set an unspecified number of character code points to the property.
+        Can be passed as a single value ( ``<int>`` ), range as a tuple ( ``(<start>, <inclusive end>)`` )
+        and with the predefined values.
+
+
+*class* vtiinterpreter.\ :html:`<a id=#_spacetargets><strong>_SpaceTargets</strong></a>`\ (_CodeNumProperty) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#_spacetargets">¶</a>`
+
+    Create ``Tab``, ``Return``, ``Linefeed`` or ``Space`` as Space_ instead of Ctrl_.
+
+    Default:
+        - ``Space`` -> `Space`
+        - ``Tab``, ``Return``, ``Linefeed`` -> `Ctrl`
+
+
+    **ANY** = ENTER + SPACE + TAB
+
+    **ENTER** = LINEFEED + RETURN
+
+    **LINEFEED** = _CodeNumPredefinedValue(0x0a, )
+
+    **NONE** = _CodeNumPredefinedValue()
+
+    **RETURN** = _CodeNumPredefinedValue(0x0d, )
+
+    **SPACE** = _CodeNumPredefinedValue(0x20, )
+
+    **TAB** = _CodeNumPredefinedValue(0x09, )
+
+
+    :html:`<a id=#_spacetargets-set><strong>set</strong></a>`\ (\*\ *args*) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#_spacetargets-set">¶</a>`
+
+        Set an unspecified number of character code points to the property.
+        Can be passed as a single value ( ``<int>`` ), range as a tuple ( ``(<start>, <inclusive end>)`` )
+        and with the predefined values.
+
+
+The Sub-Interpreters
+--------------------
+
+
+*class* vtiinterpreter.\ :html:`<a id=#_baseinterpreter><strong>_BaseInterpreter</strong></a>`\  :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#_baseinterpreter">¶</a>`
+
+    The base class of interpreters.
+
+    Derivatives and structure:
+
+    MainInterpreter_ ->
+        - BaseInterpreterFinalST_
+            - DevCtrlStrInterpreter_
+            - OSCmdInterpreter_
+            - AppInterpreter_
+        - SingeShiftInterpreter_
+            - SingeShift3Interpreter_
+        - CtrlSeqsInterpreter_
+        - MouseInterpreter_
+        - FsFpnFInterpreter_
+        - Utf8Interpreter_
+
+
+*class* vtiinterpreter.\ :html:`<a id=#appinterpreter><strong>AppInterpreter</strong></a>`\ (BaseInterpreterFinalST) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#appinterpreter">¶</a>`
+
+    Interpreter for APP_-lication defined sequences beginning with
+        - ``"X"`` (SOS)
+        - ``"^"`` (PM)
+        - ``"_"`` (APC)
+    and terminated by ``"ESC \"`` (ST).
+
+
+*class* vtiinterpreter.\ :html:`<a id=#baseinterpreterfinalst><strong>BaseInterpreterFinalST</strong></a>`\ (_BaseInterpreter) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#baseinterpreterfinalst">¶</a>`
+
+    Base interpreter for escape sequences starting with ``"P"`` (DCS_), ``"X"`` (SOS (APP_)),
+    ``"]"`` (OSC_), ``"^"`` (PM (APP_)) or ``"_"`` (APC (APP_)) and terminated by a string
+    terminator ``"ESC \"`` (ST).
+    
+    Derivatives:
+        - DevCtrlStrInterpreter_  (DCS)
+        - OSCmdInterpreter_  (OSC)
+        - AppInterpreter_  (SOS, PM, APC)
+        
+
+*class* vtiinterpreter.\ :html:`<a id=#brpasteminterpreter><strong>BrPasteMInterpreter</strong></a>`\ (_BaseInterpreter) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#brpasteminterpreter">¶</a>`
+
+    Interpreter for bracketed Pasted_ mode sequences beginning with ``"ESC [ 200 ~"``
+    and terminated by ``"ESC [ 201 ~"``.
+
+    Sub-interpreter of CtrlSeqsInterpreter_.
+
+    Activated by:  (DECPrivateMode_)
+        - [CSI ? 2004 h]
+
+
+*class* vtiinterpreter.\ :html:`<a id=#ctrlseqsinterpreter><strong>CtrlSeqsInterpreter</strong></a>`\ (_BaseInterpreter) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#ctrlseqsinterpreter">¶</a>`
+
+    Interpreter for control sequences beginning with ``"["`` (CSI_).
+
+    Most keystrokes and all mouse actions are represented by them.
+    Mouse actions are forwarded to MouseInterpreter_.
+    Bracketed paste forwarded to BrPasteMInterpreter_.
+
+
+*class* vtiinterpreter.\ :html:`<a id=#devctrlstrinterpreter><strong>DevCtrlStrInterpreter</strong></a>`\ (BaseInterpreterFinalST) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#devctrlstrinterpreter">¶</a>`
+
+    Interpreter for Device-Control-String sequences beginning with ``"P"`` (DCS_) and terminated by
+    ``"ESC \"`` (ST). Are used for some replies.
+        
+
+*class* vtiinterpreter.\ :html:`<a id=#fsfpnfinterpreter><strong>FsFpnFInterpreter</strong></a>`\ (_BaseInterpreter) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#fsfpnfinterpreter">¶</a>`
+
+    Interpreter for the less complex Fs-, Fp- and nF- Escape Sequences (FsFpnF_).
+
+
+*class* vtiinterpreter.\ :html:`<a id=#mouseinterpreter><strong>MouseInterpreter</strong></a>`\ (_BaseInterpreter) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#mouseinterpreter">¶</a>`
+
+    Interpreter for Mouse_ actions. Sub-interpreter of CtrlSeqsInterpreter_.
+
+
+    Activated by one of:  (DECPrivateMode_)
+        - [CSI ? 9 h]
+        - [CSI ? 1000 h]
+        - [CSI ? 1002 h]
+        - [CSI ? 1003 h]
+
+    Modified by one of:  (DECPrivateMode_)
+        - [CSI ? 1005 h]
+        - [CSI ? 1006 h]
+
+
+*class* vtiinterpreter.\ :html:`<a id=#oscmdinterpreter><strong>OSCmdInterpreter</strong></a>`\ (BaseInterpreterFinalST) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#oscmdinterpreter">¶</a>`
+
+    Interpreter for Operating-System-Command sequences beginning with ``"]"`` (OSC_) and terminated by
+    ``"ESC \"`` (ST). Used for OSC-replies.
+
+
+*class* vtiinterpreter.\ :html:`<a id=#singeshift3interpreter><strong>SingeShift3Interpreter</strong></a>`\ (SingeShiftInterpreter) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#singeshift3interpreter">¶</a>`
+
+    Interpreter for single-shift select G3 sequences starting with ``"O"`` (SS3_).
+
+    Used less frequently for the representation of keystrokes.
+    But mostly for the unmodified representation of F1 to F4 or arrow keys.
+
+
+*class* vtiinterpreter.\ :html:`<a id=#singeshiftinterpreter><strong>SingeShiftInterpreter</strong></a>`\ (_BaseInterpreter) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#singeshiftinterpreter">¶</a>`
+
+    Base class for interpreters of single-shift sequences beginning with
+    ``"N"`` (SS2) and ``"O"`` (SS3_). This is only used for SS2 and creates a Fe_ sequence.
+    
+    Derivatives:
+        - SingeShift3Interpreter_
+        
+
+*class* vtiinterpreter.\ :html:`<a id=#utf8interpreter><strong>Utf8Interpreter</strong></a>`\ (_BaseInterpreter) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#utf8interpreter">¶</a>`
+
+    UTF8_-Sequence Interpreter.
+
+
+
+****
+
+:Date:              11 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+.. _Ctrl: ./vtf-iodata-keys#user-content-#ctrl
+.. _DECPrivateMode: ./vtf-iodata-decpm#user-content-#decprivatemode
+.. _Mouse: ./vtf-iodata-mouse
+.. _Space: ./vtf-iodata-chars#user-content-#space
+.. _Meta: ./vtf-iodata-keys#user-content-#meta
+.. _UTF8: ./vtf-iodata-chars#user-content-#utf8
+.. _Pasted: ./vtf-iodata-chars#user-content-#pasted
+.. _SS3: ./vtf-iodata-c1ctrl#user-content-#ss3
+.. _OSC: ./vtf-iodata-c1ctrl#user-content-#osc
+.. _DCS: ./vtf-iodata-c1ctrl#user-content-#dcs
+.. _CSI: ./vtf-iodata-c1ctrl#user-content-#csi
+.. _APP: ./vtf-iodata-c1ctrl#user-content-#app
+.. _FsFpnF: ./vtf-iodata-c1ctrl#user-content-#fsfpnf
+.. _Fe: ./vtf-iodata-c1ctrl#user-content-#fe
+
+.. _`xterm/CSI`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Functions-using-CSI-%5f-ordered-by-the-final-character%5fs%5f
+.. _`xterm/OSC`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Operating-System-Commands
+.. _`xterm/Special-Keyboard-Keys`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h2-Special-Keyboard-Keys
+.. _`microsoft/console-virtual-terminal-sequences/input-sequences`: https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#input-sequences
+
+.. _\__call__: ./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-__call__
+.. _\__lshift__: ./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-__lshift__
+.. _\_AcceptedMetaKeys: ./vtf-iosys-vtiinterpreter#user-content-#_acceptedmetakeys
+.. _\_ProtectedIntroducers: ./vtf-iosys-vtiinterpreter#user-content-#_protectedintroducers
+.. _\_SpaceTargets: ./vtf-iosys-vtiinterpreter#user-content-#_spacetargets
+.. _bind_: ./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-bind_esc
+.. _gen: ./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-gen
+.. _isdone: ./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-isdone
+.. _ACCEPTED_META_KEYS: ./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-attributes
+.. _PROTECTED_INTRODUCERS: ./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-attributes
+.. _SPACE_TARGETS: ./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-attributes
+.. _ACCEPTED_META_KEYS.set(): ./vtf-iosys-vtiinterpreter#user-content-#_acceptedmetakeys-set
+.. _PROTECTED_INTRODUCERS.set(): ./vtf-iosys-vtiinterpreter#user-content-#_protectedintroducers-set
+.. _SPACE_TARGETS.set(): ./vtf-iosys-vtiinterpreter#user-content-#_spacetargets-set
+.. _AppInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#appinterpreter
+.. _BaseInterpreterFinalST: ./vtf-iosys-vtiinterpreter#user-content-#baseinterpreterfinalst
+.. _BrPasteMInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#brpasteminterpreter
+.. _CtrlSeqsInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#ctrlseqsinterpreter
+.. _DevCtrlStrInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#devctrlstrinterpreter
+.. _FsFpnFInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#fsfpnfinterpreter
+.. _MainInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#maininterpreter
+.. _MouseInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#mouseinterpreter
+.. _OSCmdInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#oscmdinterpreter
+.. _SingeShift3Interpreter: ./vtf-iosys-vtiinterpreter#user-content-#singeshift3interpreter
+.. _SingeShiftInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#singeshiftinterpreter
+.. _Utf8Interpreter: ./vtf-iosys-vtiinterpreter#user-content-#utf8interpreter
