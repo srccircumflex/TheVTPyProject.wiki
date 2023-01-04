@@ -144,7 +144,7 @@ Module Structure
 .. _\_i_vtframework.iosys.vtiinterpreter: ./wiki-index#user-content-#vtframework-iosys-vtiinterpreter
 .. _\_i_vtframework.textbuffer: ./wiki-index#user-content-#vtframework-textbuffer
 .. _\_i_vtframework.textbuffer.ChunkBuffer: ./wiki-index#user-content-#vtframework-textbuffer-ChunkBuffer
-.. _\_i_vtframework.textbuffer.TextBuffer: ./wiki-index#user-content-#vtframework-textbuffer-TextBuffer
+.. _\_i_vtframework.textbuffer.TextBuffer: ./wiki-index#user-content-#vtframework-textbuffer-TextBuffer-TextBuffer
 .. _\_i_vtframework.textbuffer.bufferreader: ./wiki-index#user-content-#vtframework-textbuffer-bufferreader
 .. _\_i_vtframework.textbuffer.chunkiter: ./wiki-index#user-content-#vtframework-textbuffer-chunkiter
 .. _\_i_vtframework.textbuffer.exceptions: ./wiki-index#user-content-#vtframework-textbuffer-exceptions
@@ -1476,7 +1476,7 @@ Attribute Index
 
 `vtframework.textbuffer.TextBuffer`_     :html:`<a id=#vtframework-textbuffer-TextBuffer href="./wiki-index#user-content-#vtframework-textbuffer-TextBuffer">¶</a>`
 
-`vtframework.textbuffer.TextBuffer.TextBuffer`_
+`vtframework.textbuffer.TextBuffer.TextBuffer`_     :html:`<a id=#vtframework-textbuffer-TextBuffer-TextBuffer href="./wiki-index#user-content-#vtframework-textbuffer-TextBuffer-TextBuffer">¶</a>`
 
 `vtframework.textbuffer.TextBuffer.TextBuffer.__eof_content__`_
 
@@ -1545,8 +1545,6 @@ Attribute Index
 `vtframework.textbuffer.TextBuffer.TextBuffer.tab_replace`_
 
 `vtframework.textbuffer.TextBuffer.TextBuffer.write`_
-
-`vtframework.textbuffer.TextBuffer.TextBuffer.¶`_
 
 `vtframework.textbuffer.bufferreader`_     :html:`<a id=#vtframework-textbuffer-bufferreader href="./wiki-index#user-content-#vtframework-textbuffer-bufferreader">¶</a>`
 
