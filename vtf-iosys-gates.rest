@@ -1,0 +1,101 @@
+
+.. role:: html(raw)
+   :format: html
+
+gates
+#####
+
+
+The module provides the possibility to switch some escape sequences of the framework on and off centrally.
+
+For example, the future creation of new SGR sequences in runtime can be switched off via:
+
+    >>> __STYLE_GATE__.disable()
+
+
+
+Module contents
+***************
+
+
+Constants
+=========
+
+
+*class* gates.\ :html:`<a id=#__decpm_gate__><strong>__DECPM_GATE__</strong></a>`\   =  Gate() :html:`<a href="./vtf-iosys-gates#user-content-#__decpm_gate__">¶</a>`
+
+    This gate is adapted to the methods in factory class DECPrivateMode_.
+    After the deactivation, the methods return an empty EscSegment_ (``<EscSegment("")>``).
+
+
+*class* gates.\ :html:`<a id=#__style_gate__><strong>__STYLE_GATE__</strong></a>`\   =  Gate() :html:`<a href="./vtf-iosys-gates#user-content-#__style_gate__">¶</a>`
+
+    This gate is adapted to some factory methods of "non-functional" escape sequences in os_ and cursor_;
+    and to the Types in sgr_.
+    After the deactivation, the methods and types return an empty EscSegment_ (``<EscSegment("")>``).
+
+
+Objects
+=======
+
+
+*class* gates.\ :html:`<a id=#gate><strong>Gate</strong></a>`\  :html:`<a href="./vtf-iosys-gates#user-content-#gate">¶</a>`
+
+    A wrapper class for a decorator that executes the function or an alternative depending on ``self.status``
+    (control via ``enable`` | ``disable`` | ``destroy``).
+
+    Statuses:
+        - ``True`` : enabled
+        - ``None`` : disabled
+        - ``False`` : permanently disabled (destroyed)
+
+
+    **state**: bool | None
+
+
+    :html:`<a id=#gate-__bool__><strong>__bool__</strong></a>`\ () -> bool :html:`<a href="./vtf-iosys-gates#user-content-#gate-__bool__">¶</a>`
+    
+        ``bool(self.state)``
+    
+
+    :html:`<a id=#gate-__call__><strong>__call__</strong></a>`\ (*alt=lambda cls, \*\ args, \*\*\ kwargs: str()) -> Callable[ [...], ...] :html:`<a href="./vtf-iosys-gates#user-content-#gate-__call__">¶</a>`
+
+        The wrapper function.
+    
+
+    :html:`<a id=#gate-destroy><strong>destroy</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-gates#user-content-#gate-destroy">¶</a>`
+    
+        Set ``status`` to ``False``, future executions of ``enable`` | ``disable`` have no effect in runtime.
+
+
+    :html:`<a id=#gate-disable><strong>disable</strong></a>`\ () -> bool :html:`<a href="./vtf-iosys-gates#user-content-#gate-disable">¶</a>`
+    
+        Set ``status`` to ``None``, the alternative function will be executed.
+        Return whether the gate is not permanently disabled.
+
+
+    :html:`<a id=#gate-enable><strong>enable</strong></a>`\ () -> bool :html:`<a href="./vtf-iosys-gates#user-content-#gate-enable">¶</a>`
+    
+        Set ``status`` to ``True``, the original function will be executed.
+        Return whether the gate is not permanently disabled.
+
+
+    :html:`<a id=#gate-wrapper><strong>wrapper</strong></a>`\ (*alt=lambda cls, \*\ args, \*\*\ kwargs: str()) -> Callable[ [...], ...] :html:`<a href="./vtf-iosys-gates#user-content-#gate-wrapper">¶</a>`
+    
+        The wrapper function.
+
+
+****
+
+:Date:              11 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _DECPrivateMode: ./vtf-iodata-decpm#user-content-#decprivatemode
+.. _EscSegment: ./vtf-iodata-esccontainer#user-content-#escsegment
+
+.. _os: ./vtf-iodata-os
+.. _cursor: ./vtf-iodata-cursor
+.. _sgr: ./vtf-iodata-sgr
