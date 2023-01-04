@@ -1,0 +1,111 @@
+
+.. role:: html(raw)
+   :format: html
+
+items
+#####
+
+
+The module contains items used by the displays_ for data management.
+
+
+Objects
+=======
+
+
+
+*class* items.\ :html:`<a id=#displayitem><strong>DisplayItem</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-display-items#user-content-#displayitem">¶</a>`
+
+    The display rows (list[DisplayRowItem_]) and relative cursor coordinates.
+
+
+    **pointer_column**: int
+
+    **pointer_row**: int
+
+    **rows**: list[DisplayRowItem]
+
+    :html:`<a id=#displayitem-__iter__><strong>__iter__</strong></a>`\ () -> Generator[EscSegment | EscContainer] :html:`<a href="./vtf-txb-display-items#user-content-#displayitem-__iter__">¶</a>`
+    
+
+
+*class* items.\ :html:`<a id=#displayrowitem><strong>DisplayRowItem</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-display-items#user-content-#displayrowitem">¶</a>`
+
+    The final display row and VisRowItem_.
+        
+
+    **display_row**: EscSegment | EscContainer
+
+    **row_item**: VisRowItem
+
+    :html:`<a id=#displayrowitem-__str__><strong>__str__</strong></a>`\ () -> EscSegment | EscContainer :html:`<a href="./vtf-txb-display-items#user-content-#displayrowitem-__str__">¶</a>`
+    
+    
+
+*class* items.\ :html:`<a id=#rowframeitem><strong>RowFrameItem</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-display-items#user-content-#rowframeitem">¶</a>`
+
+    The first parameterization of a display row.
+
+    - `display_pointer`: ``int``: relative x position of the cursor to the left display edge.
+    - `part_cursor`: ``int``: relative x position of the cursor to the left frame edge.
+    - `vis_slice`: ``tuple[int, int | None] | None``: visual slice for `_Row`_.
+    - `part_form`: ``EscSegment | None``: Frame format.
+    - `lr_prompt`: ``tuple[`` EscSegment_ ``|`` EscContainer_ ``, EscSegment | EscContainer ]``: left/right prompt.
+        
+
+    **display_pointer**: int
+
+    **lr_prompt**: Sequence[EscSegment | EscContainer, EscSegment | EscContainer] = ('', '')
+
+    **part_cursor**: int
+
+    **part_form**: EscSegment | None = None
+
+    **vis_slice**: tuple[int, int | None] | None
+
+
+
+*class* items.\ :html:`<a id=#visrowitem><strong>VisRowItem</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-display-items#user-content-#visrowitem">¶</a>`
+
+    Merging of RowFrameItem_ parameterization and coordinates about tabs,
+    marks (`_Marker`_) and anchors (`_GlobCursor`_).
+
+    - `row`: `_Row`_
+    - `tab_spaces`: ``tuple[int, ...]``
+    - `v_marks`: ``list[tuple[list[int, int], tuple[int | None, int | None, int]]]``:
+      [(<origin marking>, <inrow coordinates>), ...]
+    - `v_anchors`: ``list[tuple[tuple[int | str, int], int]]``:
+      [(<origin anchor>, <inrow coordinate>), ...]
+    - `row_frame`: ``RowFrameItem``
+        
+
+    **row**: _Row
+
+    **row_frame**: RowFrameItem
+
+    **tab_spaces**: tuple[int, ...]
+
+    **v_anchors**: list[tuple[tuple[int | str, int], int]]
+
+    **v_marks**: list[tuple[list[int, int], tuple[int | None, int | None, int]]]
+
+
+
+****
+
+:Date:              20 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _displays: ./vtf-txb-display-displays
+.. _\_Row: ./vtf-txb-_buffercomponents-row#user-content-#_row
+.. _\_GlobCursor: ./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor
+.. _\_Marker: ./vtf-txb-_buffercomponents-marker#user-content-#_marker
+.. _EscContainer: ./vtf-iodata-esccontainer#user-content-#esccontainer
+.. _EscSegment: ./vtf-iodata-esccontainer#user-content-#escsegment
+
+.. _DisplayRowItem: ./vtf-txb-display-items#user-content-#displayrowitem
+.. _RowFrameItem: ./vtf-txb-display-items#user-content-#rowframeitem
+.. _VisRowItem: ./vtf-txb-display-items#user-content-#visrowitem
