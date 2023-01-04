@@ -1,0 +1,275 @@
+
+.. role:: html(raw)
+   :format: html
+
+highlighters
+############
+
+
+The module contains the highlighter components of the displays_.
+These are created depending on the parameterization of the display types
+under the attribute ``__highlighter__``, and are reached via this attribute for the design.
+
+
+Module contents
+***************
+
+
+Objects
+=======
+
+
+*class* highlighters.\ :html:`<a id=#highlightadvanced><strong>HighlightAdvanced</strong></a>`\ (HighlighterBase_, `_HighlightTreeAdvanced`_) :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightadvanced">¶</a>`
+
+    This highlighter component allows a complex design of the highlighting through a syntax tree.
+
+    - Designing
+
+    The branches of the highlight syntax tree are defined by HighlighterBranch_ objects and are attached to
+    the main ``root`` branch; the start/node, termination, and leaves of a branch (incl. root branch) are created as
+    RegularExpression -- SGRWrap_-parameter pairs.
+
+    Leaves defined in ``globals`` (HighlighterGlobals_) apply independently of currently active branches.
+
+    .. code-block:: python
+
+        from re import compile
+        from vtframework.iodata.sgr import Fore
+        __highlighter__: HighlightAdvanced
+
+                             _ _ _ _ _ _ _ _
+                            |               |
+                            B - l - l - g - l ... E
+                           /
+         R - l - g - l - l ... i
+
+        B = HighlighterBranch(node_pattern=compile("\\("), stop_pattern=compile("\\)"))
+        B.adopt_self()
+
+        B.add_leaf(compile("regex"), Fore.red)
+        ...
+        __highlighter__.root.add_branch(B)
+
+        __highlighter__.globals.add(compile("regex"), Fore.green)
+
+        -------------------------------------------------------------------------------------------------------------
+
+        from re import compile
+        __highlighter__: HighlightAdvanced
+
+                              _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+                            |                                  |
+                            B1 - l - l - l - E                 |
+                           /                                  /
+         R - l - l - l - l - l - l ... i         B3 - l - l - l - l - l - E
+                                  \             /                 |
+                                   B2 - l - l - l ... E           |
+                                    \ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |
+
+
+        B1 = HighlighterBranch(node_pattern=compile('"'), stop_pattern=compile('"'))
+        B2 = HighlighterBranch(...
+        B3 = HighlighterBranch(...
+
+        __highlighter__.root.add_branch(B1)
+        __highlighter__.root.add_branch(B2)
+
+        B2.add_branch(B3)
+
+        B3.add_branch(B1)
+
+        B3.add_branch(B2)
+
+        B*.add_leaf(...
+        ...
+
+    Via the HighlighterBranch_ methods with ``adopt_*`` prefix definitions of branches and/or leaves can be
+    adopted from other branches.
+
+    .. code-block:: python
+
+        from re import compile
+        __highlighter__: HighlightAdvanced
+
+                            _ _ _ _ _ _ _[adopt_branches(root) **] _ _ _ _ _ _ _ _ _ _ _
+                           |     _ _ [adopt_branches(B1) + adopt_leafs(B1)] _ _ _ _ _   |
+                           |    |                                                    |  |
+                           |   B1 - l - l - l - E       B3 - l - l - l - l - l - E   |  |
+                           \ /      \                /                               |  |
+                            /        B2 - l - l - l ... E                            |  |
+                           /                                                         |  |
+         R - l - l - l - l - l - l ... i         B5 - l - l - l - l - l - E          |  |
+                                 /\             /                                    |  |
+                                /  B4 - l - l - l ... E                              |  |
+                               |_[**] _ _ /   |  \ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |  |
+                                              | _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |
+
+        B1 = HighlighterBranch(...
+        B2 = HighlighterBranch(...
+        B3 = HighlighterBranch(...
+        B4 = HighlighterBranch(...
+        B5 = HighlighterBranch(...
+
+        __highlighter__.root.add_branch(B1)
+
+        B1.add_branch(B2)
+        B2.add_branch(B3)
+
+        __highlighter__.root.add_branch(B4)
+
+        B4.add_branch(B5)
+
+        B4.adopt_branches(__highlighter__.root)
+
+        B4.adopt_branches(B1)
+
+        B*.add_leaf(...
+
+        B4.adopt_leafs(B1)
+        ...
+
+    - Parsing Process
+
+    When using the special characters of regular expressions that refer to the beginning or end of a string,
+    such as ``"^"`` or ``"\\Z"``, it must be noted that the row is sliced during parsing.
+    The following illustration sketches the parsing process.
+
+    .. code-block:: python
+
+        from re import compile
+
+        square_bracket_branch = HighlighterBranch(node_pattern=compile("\\[node]"), stop_pattern=compile("\\[end]"))
+        curly_bracket_branch = HighlighterBranch(node_pattern=compile("\\{node}"), stop_pattern=compile("\\{end}"))
+        square_bracket_branch.add_branch(curly_bracket_branch)
+
+            node_leaf      node_leaf          end_leaf              end_leaf
+             |    |  leafs  |    |    leafs    |   |     leafs       |   |
+             |    |[ - - - -|    |{ - - - - - }|   |- - - - - - - - ]|   |
+             |    |         |    |             |   |                 |   |
+        "... [node] foo bar {node} foo bar ... {end} ... foo bar ... [end] ..."
+
+        ...
+        "[node]"                                                    # node found
+        " foo bar {node} foo bar ... {end} ... foo bar ... [end]"   # search for a sub-node
+        "{node}"                                                    # sub-node found
+        " foo bar "                                                 # applying Leave configurations to the remaining string
+        " foo bar ... {end} ... foo bar ... [end]"                  # search for the end of a branch
+        "{end}"                                                     # end of a branch found
+        " foo bar ... "                                             # apply leave configurations to the remaining string
+        ...
+
+    Due to the high computational effort of highlighting, this object has a complex cache.
+    Methods in the TextBuffer_ and its components prepare the highlighter during processing
+    and communicate changes. The limit of stored rows is 1000 by default, the maximum number of
+    allowed segments in the row is set to 100 by default (read EscContainer_'s documentation
+    for more information).
+        
+
+    :html:`<a id=#highlightadvanced-purge_cache><strong>purge_cache</strong></a>`\ () -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightadvanced-purge_cache">¶</a>`
+
+        Clean the cache. The next highlighting of the display is determined from scratch.
+
+
+    *overload* :html:`<a id=#highlightadvanced-settings><strong>settings</strong></a>`\ (\*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *line_end_definition=...*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightadvanced-settings">¶</a>`
+
+    :html:`<a id=#highlightadvanced-settings><strong>settings</strong></a>`\ (\**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightadvanced-settings">¶</a>`
+    
+        Set an upper limit of cached rows over `highlighted_rows_cache_max` (default: 1000) and/or
+        the maximum number of segments per row over `highlighted_row_segments_max` (default: 100),
+        read EscContainer_'s documentation for more information.
+        Set the function which converts the relative tab range via `vis_tab` or convert to blanks when
+        ``None`` is passed.
+        Define the line-breaking ends of a `_Row`_ via `line_end_definition`; the definition is
+        evaluated in connection with the ``multiline`` parameterization of a HighlighterBranch_.
+
+    
+
+*class* highlighters.\ :html:`<a id=#highlightregex><strong>HighlightRegex</strong></a>`\ (HighlighterBase_, `_HighlightTreeRegex`_) :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightregex">¶</a>`
+
+    This Highlighter component enables the highlighting of individual patterns.
+
+    Highlighter definitions are added via the `globals` property (HighlighterGlobals_).
+
+    .. code-block:: python
+
+        # enable trailing spaces
+        from vtframework.iodata.sgr import Ground
+        __highlighter__: HighlightRegex
+        __highlighter__.globals.add(pattern=compile("\\s*$"), sgr_params=Ground.name("cyan"))
+
+    Due to the high computational effort of highlighting, this object has a complex cache.
+    Methods in the TextBuffer_ and its components prepare the highlighter during processing
+    and communicate changes. The limit of stored rows is 1000 by default, the maximum number of
+    allowed segments in the row is set to 100 by default (read EscContainer_'s documentation
+    for more information).
+        
+
+    :html:`<a id=#highlightregex-purge_cache><strong>purge_cache</strong></a>`\ () -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightregex-purge_cache">¶</a>`
+    
+        Clean the cache. The next highlighting of the display is determined from scratch.
+            
+
+    *overload* :html:`<a id=#highlightregex-settings><strong>settings</strong></a>`\ (\*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightregex-settings">¶</a>`
+
+    :html:`<a id=#highlightregex-settings><strong>settings</strong></a>`\ (\**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightregex-settings">¶</a>`
+    
+        Set an upper limit of cached rows over `highlighted_rows_cache_max` (default: 1000) and/or
+        the maximum number of segments per row over `highlighted_row_segments_max` (default: 100),
+        read EscContainer_'s documentation for more information.
+        Set the function which converts the relative tab range via `vis_tab` or convert to blanks when
+        ``None`` is passed.
+
+
+
+*class* highlighters.\ :html:`<a id=#highlighterbase><strong>HighlighterBase</strong></a>`\  :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlighterbase">¶</a>`
+
+    The most rudimentary highlighter component of a display, only the tab representations are implemented.
+        
+
+    :html:`<a id=#highlighterbase-__bool__><strong>__bool__</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlighterbase-__bool__">¶</a>`
+    
+        ``False``
+    
+
+    *overload* :html:`<a id=#highlighterbase-settings><strong>settings</strong></a>`\ (\*, *vis_tab=...*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlighterbase-settings">¶</a>`
+
+    :html:`<a id=#highlighterbase-settings><strong>settings</strong></a>`\ (\**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlighterbase-settings">¶</a>`
+    
+        Set the function to convert the relative tab range or convert to blanks when ``None`` is passed.
+
+
+    :html:`<a id=#highlighterbase-suit><strong>suit</strong></a>`\ (*mode*, *leave_active=False*) -> _Suit[HighlighterBase] | _Suit[HighlightRegex] | _Suit[HighlightAdvanced] :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlighterbase-suit">¶</a>`
+
+        Return a context manager, for a resource-saving preparation of the highlighter inside the `_Suit`_.
+        Leave an active suit when `leave_active` is ``True``.
+
+        (Methods within the TextBuffer_ and its components
+        prepare the Highlighter and communicate relevant changes to the data)
+
+        Modes:
+            - ``"sum"``:
+                Record changes in a rough way and apply the changes only when exiting.
+            - ``"null"``:
+                Do not record any changes and recalculate the highlighting based on the total data.
+            
+
+****
+
+:Date:              20 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _EscContainer: ./vtf-iodata-esccontainer#user-content-#esccontainer
+.. _\_Row: ./vtf-txb-_buffercomponents-row#user-content-#_row
+.. _TextBuffer: ./vtf-textbuffer-TextBuffer
+.. _\_Suit: ./vtf-txb-_buffercomponents-_suit#user-content-#_suit
+.. _\_HighlightTreeAdvanced: ./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced
+.. _\_HighlightTreeRegex: ./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex
+.. _HighlighterBranch: ./vtf-txb-display-highlightertree#user-content-#highlighterbranch
+.. _HighlighterGlobals: ./vtf-txb-display-highlightertree#user-content-#highlighterglobals
+.. _displays: ./vtf-txb-display-displays
+.. _SGRWrap: ./vtf-iodata-sgr#user-content-#sgrwrap
+
+.. _HighlighterBase: ./vtf-txb-display-highlighters#user-content-#highlighterbase
