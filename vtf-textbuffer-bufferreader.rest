@@ -1,0 +1,228 @@
+
+.. role:: html(raw)
+   :format: html
+
+bufferreader
+############
+
+
+*class* bufferreader.\ :html:`<a id=#reader><strong>Reader</strong></a>`\ (IO) :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader">¶</a>`
+
+    Independent io object to read from a TextBuffer_.
+
+    ``Reader`` has, apart from the known reading methods, methods to read lines by a number, a number of rows or
+    specific data ranges.
+    A line is defined as the content between two line breaks + final line break, a row corresponds to one
+    `_Row`_ in the ``TextBuffer``.
+
+    To assign different endings to the rows during reading, a dictionary can be passed via the `endings` parameter,
+    which contains the different replacements. The keys can be selected from ``None`` (no ending),
+    ``"\n"`` (newline) and ``""`` (unbroken newline) and the value can be assigned as bytes.
+
+    To create ``Reader`` as a binary read object, an encoding or ``True`` (UTF8) can be specified by the parameter
+    `bin_mode`.
+
+    Set `tabs_to_blanks` to a tab size or to ``True`` (same size as in ``TextBuffer``) to convert tab shifts to blanks
+    when reading or replace the tab characters via `replace_tabs`, the replacement is specified as bytes.
+
+    Define `progress` to set an approximate starting point (starts at the beginning of the applicable row) or
+    define the data ranges to be read with `dat_ranges` as a sorted list ``[ [<start>, <stop>], ... ]``.
+    The ``progress`` attribute is NOT updated during reading.
+        
+    :html:`<a id=#reader-attributes href="./vtf-textbuffer-bufferreader#user-content-#reader-attributes">_¶</a>`
+
+    **buffer**: AnyStr
+
+    **progress**: int
+
+
+    :html:`<a id=#reader-__enter__><strong>__enter__</strong></a>`\ () -> Reader :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-__enter__">¶</a>`
+    
+        ``Reader``
+    
+
+    :html:`<a id=#reader-__exit__><strong>__exit__</strong></a>`\ (*exc_type*, *exc_val*, *exc_tb*) -> None :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-__exit__">¶</a>`
+    
+        Execute the ``close`` method of ``Reader``
+    
+
+    :html:`<a id=#reader-__init__><strong>__init__</strong></a>`\ (*__buffer__*, \*, *bin_mode=False*, *endings=None*, *tabs_to_blanks=False*, *replace_tabs=None*, *progress=0*, *dat_ranges=None*) :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-__init__">¶</a>`
+
+
+    :html:`<a id=#reader-__iter__><strong>__iter__</strong></a>`\ () -> Iterator[str] :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-__iter__">¶</a>`
+    
+        row iterator
+    
+
+    :html:`<a id=#reader-__next__><strong>__next__</strong></a>`\ () -> str :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-__next__">¶</a>`
+    
+        next row
+    
+
+    :html:`<a id=#reader-close><strong>close</strong></a>`\ () -> None :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-close">¶</a>`
+
+        Delete the internal buffer attributes of ``Reader`` and thus free memory
+        (subsequent read processes will raise ``AttributeError``).
+            
+
+    | *@property*
+    | :html:`<a id=#reader-closed><strong>closed</strong></a>`\ () -> bool :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-closed">¶</a>`
+    
+        Whether the reader buffer is deleted.
+    
+
+    | *@property*
+    | :html:`<a id=#reader-encoding><strong>encoding</strong></a>`\ () -> str :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-encoding">¶</a>`
+    
+
+    | *@property*
+    | :html:`<a id=#reader-eof><strong>eof</strong></a>`\ () -> bool :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-eof">¶</a>`
+    
+        Whether the end of the data has been reached.
+    
+
+    :html:`<a id=#reader-fileno><strong>fileno</strong></a>`\ () -> int :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-fileno">¶</a>`
+    
+        ``pass``
+    
+
+    :html:`<a id=#reader-flush><strong>flush</strong></a>`\ () -> None :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-flush">¶</a>`
+    
+        ``pass``
+    
+
+    :html:`<a id=#reader-isatty><strong>isatty</strong></a>`\ () -> bool :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-isatty">¶</a>`
+    
+        ``False``
+    
+
+    | *@property*
+    | :html:`<a id=#reader-mode><strong>mode</strong></a>`\ () -> str :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-mode">¶</a>`
+    
+        ``"r"`` | ``"rb"``
+    
+
+    | *@property*
+    | :html:`<a id=#reader-name><strong>name</strong></a>`\ () -> str :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-name">¶</a>`
+    
+        ``""``
+    
+
+    :html:`<a id=#reader-read><strong>read</strong></a>`\ (*__lim=None*) -> AnyStr :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-read">¶</a>`
+    
+        Read all data in ``TextBuffer`` or until a character limit is reached.
+
+        :raises:
+            - EOFError: End of data reached.
+            
+
+    :html:`<a id=#reader-readable><strong>readable</strong></a>`\ () -> bool :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-readable">¶</a>`
+    
+        ``True``
+    
+
+    :html:`<a id=#reader-readiteration><strong>readiteration</strong></a>`\ (*__lim=None*) -> AnyStr :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-readiteration">¶</a>`
+
+        Read the next iteration (the next data range if configured, otherwise the next row)
+        completely or until a character limit is reached.
+
+        :raises:
+            - EOFError: End of data reached.
+            
+
+    :html:`<a id=#reader-readiterations><strong>readiterations</strong></a>`\ (*__n*, *__hint=None*) -> list[AnyStr] :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-readiterations">¶</a>`
+
+        Read a number of iterations (data ranges if configured, otherwise the rows)
+        or until the iterations read include the character hint.
+
+        :raises:
+            - EOFError: End of data reached.
+            
+    
+    :html:`<a id=#reader-readline><strong>readline</strong></a>`\ (*__lim=None*) -> AnyStr :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-readline">¶</a>`
+
+        Read until the next real line break or at most until the character limit is reached.
+
+        :raises:
+            - EOFError: End of data reached.
+            
+
+    :html:`<a id=#reader-readlines><strong>readlines</strong></a>`\ (*__hint=None*) -> list[AnyStr] :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-readlines">¶</a>`
+    
+        Read all lines in the ``TextBuffer`` or until the lines read include the character hint and keep ``"\n"``.
+    
+        :raises:
+            - EOFError: End of data reached.
+            
+
+    :html:`<a id=#reader-readnlines><strong>readnlines</strong></a>`\ (*__n*, *__hint=None*) -> list[AnyStr] :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-readnlines">¶</a>`
+    
+        Read a number of lines or until the lines read include the character hint and keep ``"\n"``.
+    
+        :raises:
+            - EOFError: End of data reached.
+            
+
+    :html:`<a id=#reader-readrow><strong>readrow</strong></a>`\ (*__lim=None*) -> AnyStr :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-readrow">¶</a>`
+
+        Read the next row into the reader buffer if it is empty and return the entire buffer or up to the character
+        limit (corresponds to the remaining characters or an entire row).
+
+        :raises:
+            - EOFError: End of data reached.
+            
+
+    :html:`<a id=#reader-readrows><strong>readrows</strong></a>`\ (*__n*, *__hint=None*) -> list[AnyStr] :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-readrows">¶</a>`
+    
+        Read a number of rows or until the rows read include the character hint.
+
+        :raises:
+            - EOFError: End of data reached.
+
+
+    :html:`<a id=#reader-seek><strong>seek</strong></a>`\ (*__offset*, *__whence=...*) -> int :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-seek">¶</a>`
+    
+        Raises NotImplementedError.
+    
+
+    :html:`<a id=#reader-seekable><strong>seekable</strong></a>`\ () -> bool :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-seekable">¶</a>`
+    
+        ``False``
+    
+
+    :html:`<a id=#reader-tell><strong>tell</strong></a>`\ () -> int :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-tell">¶</a>`
+    
+        ``progress``
+    
+
+    :html:`<a id=#reader-truncate><strong>truncate</strong></a>`\ (*__size=...*) -> int :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-truncate">¶</a>`
+    
+        Raises NotImplementedError.
+    
+
+    :html:`<a id=#reader-writable><strong>writable</strong></a>`\ () -> bool :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-writable">¶</a>`
+    
+        ``False``
+    
+
+    :html:`<a id=#reader-write><strong>write</strong></a>`\ (*__s*) -> int :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-write">¶</a>`
+    
+        Raises UnsupportedOperation.
+    
+
+    :html:`<a id=#reader-writelines><strong>writelines</strong></a>`\ (*__lines*) -> None :html:`<a href="./vtf-textbuffer-bufferreader#user-content-#reader-writelines">¶</a>`
+    
+        Raises UnsupportedOperation.
+    
+
+
+****
+
+:Date:              21 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _\_Row: ./vtf-txb-_buffercomponents-row#user-content-#_row
+.. _TextBuffer: ./vtf-textbuffer-TextBuffer
