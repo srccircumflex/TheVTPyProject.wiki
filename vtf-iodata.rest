@@ -20,64 +20,64 @@ Structure of the data types
 |    **output basic type:**
 |
 |    *module* |modulesccontainer|_
-|        *class* EscSegment_
-|        *class* EscContainer_
+|    ├─ *class* EscSegment_
+|    └─ *class* EscContainer_
 |
 |    **primarily input:**
 |
 |    *module* chars_
-|        *class* Char_
-|        ├── *class* ASCII_
-|        │      └── *class* Space_
-|        ├── *class* UTF8_
-|        └── *class* Pasted_
+|    └─ *class* Char_
+|            ├─ *class* ASCII_
+|            │        └─ *class* Space_
+|            ├─ *class* UTF8_
+|            └─ *class* Pasted_
 |
 |    **primarily output but used exclusively as input type:**
 |
 |    *module* c1ctrl_
-|        *class* UnknownESC_
-|        *class* ManualESC_
+|    ├─ *class* UnknownESC_
+|    └─ *class* ManualESC_
 |
 |    **exclusively input:**
 |
 |    *module* keys_
-|        *class* Key_
-|        ├── *class* NavKey_
-|        ├── *class* ModKey_
-|        ├── *class* KeyPad_
-|        ├── *class* DelIns_
-|        ├── *class* FKey_
-|        ├── *class* EscEsc_
-|        ├── *class* Ctrl_
-|        └── *class* Meta_
+|    └─ *class* Key_
+|            ├── *class* NavKey_
+|            ├── *class* ModKey_
+|            ├── *class* KeyPad_
+|            ├── *class* DelIns_
+|            ├── *class* FKey_
+|            ├── *class* EscEsc_
+|            ├── *class* Ctrl_
+|            └── *class* Meta_
 |
 |    *module* |modulemouse|_
-|        *class* Mouse_
+|    └─ *class* Mouse_
 |
 |    *module* replies_
-|        *class* Reply_
-|        ├── *class* ReplyDA_
-|        ├── *class* ReplyTID_
-|        ├── *class* ReplyTIC_
-|        ├── *class* ReplyCP_
-|        ├── *class* ReplyCKS_
-|        ├── *class* ReplyDECPM_
-|        ├── *class* ReplyWindow_
-|        └── *class* ReplyOSColor_
+|    └─ *class* Reply_
+|            ├── *class* ReplyDA_
+|            ├── *class* ReplyTID_
+|            ├── *class* ReplyTIC_
+|            ├── *class* ReplyCP_
+|            ├── *class* ReplyCKS_
+|            ├── *class* ReplyDECPM_
+|            ├── *class* ReplyWindow_
+|            └── *class* ReplyOSColor_
 |
 |    **primarily output:**
 |
 |    *module* c1ctrl_
-|        *class* FsFpnF_
-|        *class* Fe_
-|        ├── *class* CSI_
-|        │      ├── *class* SGRSeqs_    [w]_
-|        │      ├── *class* SGRReset_   [w]_
-|        │      └── *class* SGRWrap_    [w]_
-|        ├── *class* SS3_
-|        ├── *class* DCS_
-|        ├── *class* OSC_
-|        └── *class* APP_
+|    ├─ *class* FsFpnF_
+|    └─ *class* Fe_
+|            ├── *class* CSI_
+|            │      ├── *class* SGRSeqs_    [w]_
+|            │      ├── *class* SGRReset_   [w]_
+|            │      └── *class* SGRWrap_    [w]_
+|            ├── *class* SS3_
+|            ├── *class* DCS_
+|            ├── *class* OSC_
+|            └── *class* APP_
 
 
 The creation of other output types is implemented via static factory methods in categorized modules and classes.
@@ -85,112 +85,112 @@ The creation of other output types is implemented via static factory methods in 
 |    **Output escape sequences factories:**
 |
 |    *module* cursor_
-|        *class* CursorSave_          [w]_
-|            save
-|            restore
-|        *class* CursorStyle_         [u]_
-|            blinking_block
-|            default
-|            steady_block
-|            blinking_underline
-|            steady_underline
-|            blinking_bar
-|            steady_bar
-|        *class* CursorNavigate_      [w]_
-|            up
-|            down
-|            forward
-|            back
-|            nextline
-|            preline
-|            column
-|            position
-|            tab_stop_set
-|            tab_column_clear
-|            tab_all_clear
-|            tab_forward
-|            tab_back
-|            line_absolute
-|            line_relative
-|            positionf
-|            reverse_index
-|            next_index
-|        *class* Scroll_              [w]_
-|            up
-|            down
-|            set_region
+|    ├─ *class* CursorSave_          [w]_
+|    │       ├── save
+|    │       └── restore
+|    ├─ *class* CursorStyle_         [u]_
+|    │       ├── blinking_block
+|    │       ├── default
+|    │       ├── steady_block
+|    │       ├── blinking_underline
+|    │       ├── steady_underline
+|    │       ├── blinking_bar
+|    │       └── steady_bar
+|    ├─ *class* CursorNavigate_      [w]_
+|    │       ├── up
+|    │       ├── down
+|    │       ├── forward
+|    │       ├── back
+|    │       ├── nextline
+|    │       ├── preline
+|    │       ├── column
+|    │       ├── position
+|    │       ├── tab_stop_set
+|    │       ├── tab_column_clear
+|    │       ├── tab_all_clear
+|    │       ├── tab_forward
+|    │       ├── tab_back
+|    │       ├── line_absolute
+|    │       ├── line_relative
+|    │       ├── positionf
+|    │       ├── reverse_index
+|    │       └── next_index
+|    └─ *class* Scroll_              [w]_
+|            ├── up
+|            ├── down
+|            └── set_region
 |
 |    *module* decpm_
-|        *class* DECPrivateMode_      [d]_
-|            high
-|            low
+|    └─ *class* DECPrivateMode_      [d]_
+|            ├── high
+|            └── low
 |
 |    *module* os_
-|        *class* CtrlByteConversion_
-|            conversion
-|        *class* WindowManipulation_
-|            resize
-|            resizeln
-|            change_ico_n_title     [w]_
-|            change_title           [w]_
-|        *class* OSColorControl_      [u]_
-|            set_rel_color          [w]_
-|            reset_rel_color
-|            set_environment_color  [o]_
-|            reset_environment_color
-|            set_cursor_color       [o]_
-|            reset_cursor_color
-|            set_highlight_color
-|            reset_highlight_color
-|            set_pointer_color
-|            reset_pointer_color
+|    ├─ *class* CtrlByteConversion_
+|    │       └── conversion
+|    ├─ *class* WindowManipulation_
+|    │       ├── resize
+|    │       ├── resizeln
+|    │       ├── change_ico_n_title     [w]_
+|    │       └── change_title           [w]_
+|    └─ *class* OSColorControl_      [u]_
+|            ├── set_rel_color          [w]_
+|            ├── reset_rel_color
+|            ├── set_environment_color  [o]_
+|            ├── reset_environment_color
+|            ├── set_cursor_color       [o]_
+|            ├── reset_cursor_color
+|            ├── set_highlight_color
+|            ├── reset_highlight_color
+|            ├── set_pointer_color
+|            └── reset_pointer_color
 |
 |    *module* requests_
-|        *class* RequestDevice_       [u]_
-|            termattr_DA            [w]_
-|            termid_TIC
-|            termuid_TID
-|            checksum_CKS
-|        *class* RequestGeo_          [u]_
-|            cursorpos_CP           [w]_
-|            window
-|        *class* RequestDECPM_        [u]_
-|            privmode_DECPM
-|        *class* RequestOSColor_      [u]_
-|            rel
-|            environment
-|            cursor
-|            highlight
-|            pointer
+|    ├─ *class* RequestDevice_       [u]_
+|    │       ├── termattr_DA            [w]_
+|    │       ├── termid_TIC
+|    │       ├── termuid_TID
+|    │       └── checksum_CKS
+|    ├─ *class* RequestGeo_          [u]_
+|    │       ├── cursorpos_CP           [w]_
+|    │       └── window
+|    ├─ *class* RequestDECPM_        [u]_
+|    │       └── privmode_DECPM
+|    └─ *class* RequestOSColor_      [u]_
+|            ├── rel
+|            ├── environment
+|            ├── cursor
+|            ├── highlight
+|            └── pointer
 |
 |    *module* textctrl_
-|        *class* Erase_               [w]_
-|            display_below
-|            display_above
-|            display
-|            display_lines
-|            line_right
-|            line_left
-|            line
-|            terminal
-|        *class* TextModification_    [u]_
-|            chr_pos_rel
-|            chr_pos_abs
-|            ins_chr                [w]_
-|            del_chr                [w]_
-|            erase_chr              [w]_
-|            ins_ln                 [w]_
-|            del_ln                 [w]_
-|        *class* CharSet_             [u]_ [c]_
-|            invoke
-|            select
-|            designateG0_VT100
-|            designateG1_VT100
-|            designateG2_VT220
-|            designateG3_VT220
-|            designateG1_VT300
-|            designateG2_VT300
-|            designateG3_VT300
+|    ├─ *class* Erase_               [w]_
+|    │       ├── display_below
+|    │       ├── display_above
+|    │       ├── display
+|    │       ├── display_lines
+|    │       ├── line_right
+|    │       ├── line_left
+|    │       ├── line
+|    │       └── terminal
+|    ├─ *class* TextModification_    [u]_
+|    │       ├── chr_pos_rel
+|    │       ├── chr_pos_abs
+|    │       ├── ins_chr                [w]_
+|    │       ├── del_chr                [w]_
+|    │       ├── erase_chr              [w]_
+|    │       ├── ins_ln                 [w]_
+|    │       └── del_ln                 [w]_
+|    └─ *class* CharSet_             [u]_ [c]_
+|            ├── invoke
+|            ├── select
+|            ├── designateG0_VT100
+|            ├── designateG1_VT100
+|            ├── designateG2_VT220
+|            ├── designateG3_VT220
+|            ├── designateG1_VT300
+|            ├── designateG2_VT300
+|            └── designateG3_VT300
 
 
 Further Information
