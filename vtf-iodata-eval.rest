@@ -1,0 +1,29 @@
+
+.. role:: html(raw)
+   :format: html
+
+eval
+####
+
+
+eval.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Char | Key | Mouse | Reply | Type[Char | Key | Mouse | Reply] :html:`<a href="./vtf-iodata-eval#user-content-#eval">¶</a>`
+
+    The central Eval function.
+    Returns the input type or the object from a representational string.
+
+    :raises:
+        - ValueError if the repr-string cannot be associated.
+    
+
+
+*class* eval.\ :html:`<a id=#basickeycomp><strong>BasicKeyComp</strong></a>` :html:`<a href="./vtf-iodata-eval#user-content-#basickeycomp">¶</a>`
+
+    *class* eval.\ :html:`<a id=#basickeycomp-navkeys><strong>NavKeys</strong></a>` :html:`<a href="./vtf-iodata-eval#user-content-#basickeycomp-navkeys">¶</a>`
+
+
+****
+
+:Date:              07 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
