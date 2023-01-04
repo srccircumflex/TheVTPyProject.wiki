@@ -1,0 +1,332 @@
+
+.. role:: html(raw)
+   :format: html
+
+|textbuffermodule|
+##################
+
+This package contains all modules and objects for dynamic processing of text data,
+their visual representation and framing to further implement text input widgets.
+
+The modules and objects for processing the data and displaying them are separated.
+The main object for saving and editing is the TextBuffer_.
+For framing and creating the visual representation, a display component from the display_ module can be used.
+
+
+Table of Contents and Quick Documentation
+*****************************************
+
+======================================================= =============================================================================================================================================================== =======================================
+ name                                                    declaration
+======================================================= =============================================================================================================================================================== =======================================
+``buffer``                                                                     `module // buffer`                                                                                                                                                 TextBuffer objects.
+├─ `ChunkBuffer`_                                                           `object // buffer // swap data util`                                                                                                                               A restricted editable TextBuffer object from a swap chunk in memory.
+└─ `TextBuffer`_                                                            `object // buffer`                                                                                                                                                 The main object for data storage and processing.
+`bufferreader`_\  ─ ``BufferReader``                                     `moduleobject // io`                                                                                                                                               A Independent io object to read from a TextBuffer.
+`chunkiter`_\  ─ ``ChunkIter``                                           `moduleobject // buffer // iterator // swap data util`                                                                                                             An object to iterate through defined areas of the buffer across the boundaries to the swap.
+exceptions_                                                                    `module // exceptions`                                                                                                                                             Module-specific exceptions.
+├─ `ConfigurationError`_                                                    `object // exception`                                                                                                                                              Incorrect configuration of the TextBuffer or its components.
+├─ `ConfigurationWarning`_                                                  `object // exception`                                                                                                                                              Non-conforming configuration of the TextBuffer or its components.
+├─ `CursorChunkLoadError`_                                                  `object // exception`                                                                                                                                              Cursor movement error.
+├─ `CursorChunkMetaError`_                                                  `object // exception`                                                                                                                                              Cursor movement error.
+├─ `CursorError`_                                                           `object // exception`                                                                                                                                              Main cursor movement error.
+├─ `CursorNegativeIndexingError`_                                           `object // exception`                                                                                                                                              Cursor movement error.
+├─ `CursorPlacingError`_                                                    `object // exception`                                                                                                                                              Cursor movement error.
+├─ `DatabaseCorruptedError`_                                                `object // exception`                                                                                                                                              Database error.
+├─ `DatabaseFilesError`_                                                    `object // exception`                                                                                                                                              Database error.
+├─ `DatabaseInitError`_                                                     `object // exception`                                                                                                                                              Database error.
+└─ `DatabaseTableError`_                                                    `object // exception`                                                                                                                                              Database error.
+display_                                                                       `packet // visualization`                                                                                                                                          Objects for creating visual representations of TextBuffer data.
+├─ `displays`_                                                              `module // visualization // main objects`                                                                                                                          Main display type objects.
+│    ├─ `_DisplayBase`_                                         `object // visualization // unfinished basic display`                                                                                                              Parent display class.
+│    ├─ `DisplayBrowsable`_                                     `object // visualization // finished display`                                                                                                                      Display type for browsable display of TextBuffer data.
+│    ├─ `DisplayScrollable`_                                    `object // visualization // finished display`                                                                                                                      The display as scrolling text.
+│    └─ `DisplayStatic`_                                        `object // visualization // finished display`                                                                                                                      Restricted bounding display of TextBuffer data.
+├─ `highlighters`_                                                          `module // visualization // display components // highlighters`                                                                                                    Highlighter components of the displays.
+│    ├─ `HighlighterBase`_                                      `object // visualization // display component // highlighter // minimum requirement`                                                                               Rudimentary highlighter component.
+│    ├─ `HighlightAdvanced`_                                    `object // visualization // display component // highlighter // extended features`                                                                                 Complex design of the highlighting.
+│    └─ `HighlightRegex`_                                       `object // visualization // display component // highlighter // extended features`                                                                                 Highlighting of individual patterns.
+├─ `highlightertree`_                                                       `module // visualization // highlighter elements // parser derivatives`                                                                                            Derivatives of the syntaxtree for the highlighters.
+│    ├─ `_HighlightTreeAdvanced`_                               `object // visualization // highlighter elements // highlighter parent`                                                                                            Derivative of the SyntaxTree.
+│    ├─ `_HighlightTreeRegex`_                                  `object // visualization // highlighter elements // highlighter parent`                                                                                            Derivative of the SyntaxTree.
+│    ├─ `HighlighterBranch`_                                    `object // visualization // highlighter elements // highlighter syntax tree element`                                                                               Syntax branch of the highlighting.
+│    ├─ `HighlighterGlobals`_                                   `object // visualization // highlighter elements // highlighter syntax tree element`                                                                               Container for branch-independent highlight definitions.
+│    └─ `HighlighterLeaf`_                                      `object // visualization // highlighter elements // highlighter syntax tree element`                                                                               Syntax leaf object as the result of a parse.
+├─ |ditems|_                                                                `module // visualization // data management`                                                                                                                       Display data management.
+│    ├─ `DisplayItem`_                                          `object // visualization // data management`                                                                                                                       The display rows.
+│    ├─ `DisplayRowItem`_                                       `object // visualization // data management`                                                                                                                       Display row.
+│    ├─ `RowFrameItem`_                                         `object // visualization // data management`                                                                                                                       First framing parameterization.
+│    └─ `VisRowItem`_                                           `object // visualization // data management`                                                                                                                       Frame parameterization and coordinates.
+└─ |syntaxtreemodule|_                                                      `module // visualization // parent syntax tree`                                                                                                                    Basic objects for the design of an abstract syntax tree (AST).
+.      ├─ `SyntaxTree`_                                         `object // visualization // parent syntax tree`                                                                                                                    Basic object for the design of an abstract syntax tree (AST).
+.      ├─ `SyntaxBranch`_                                       `object // visualization // parent syntax tree`                                                                                                                    Basic object for the design of an abstract syntax tree (AST).
+.      └─ `SyntaxGlobals`_                                      `object // visualization // parent syntax tree`                                                                                                                    Basic object for the design of an abstract syntax tree (AST).
+`_buffercomponents`_                                                           `packet // buffer components and utils`                                                                                                                            Optional components for the TextBuffer, data types and members of the TextBuffer.
+├─ `_sql`_                                                                  `module // buffer components and utils // sql utils`                                                                                                               SQL utils.
+│    ├─ `DATABASE_FILES_ERROR_SUIT`_                            `constant // buffer components and utils // sql util // global constant contextmanager`                                                                            A global and constant suit that is applied when creating database files.
+│    ├─ `DATABASE_TABLE_ERROR_SUIT`_                            `constant // buffer components and utils // sql util // global constant contextmanager`                                                                            A global and constant suit that is applied when creating database tables.
+│    ├─ `path_from_uri`_                                        `function // buffer components and utils // sql util // parser`                                                                                                    A parser for the path defined via a URI.
+│    ├─ `_DBInitSuit`_                                          `object // buffer components and utils // sql util // contextmanager`                                                                                              Contextmanager object for sql operations.
+│    └─ `SQLTSCursor`_                                          `object // buffer components and utils // sql util // sql cursor`                                                                                                  A thread safe database cursor object.
+├─ `_suit`_\  ─ ``_Suit``                                             `moduleobject // buffer components and utils // contextmanager`                                                                                                    A rudimentary context manager that is defined and used internally for special operations. Can also be obtained via methods.
+├─ `eofmetas`_\  ─ ``_EOFMetas``                                      `moduleobject // buffer components and utils // data calculation`                                                                                                  Storage, calculation and management of data endpoints.
+├─ `globcursor`_\  ─ ``_GlobCursor``                                  `moduleobject // buffer components and utils // cursor memory`                                                                                                     Storage and management of cursor position data.
+├─ |bitems|_                                                                `module // buffer components and utils // data management`                                                                                                         TextBuffer data management.
+│    ├─ `ChunkData`_                                            `object // buffer components and utils // data management`                                                                                                         Data package from the swap.
+│    ├─ `ChunkLoad`_                                            `object // buffer components and utils // data management`                                                                                                         Return value as information about the work on the swap.
+│    ├─ `ChunkMetaItem`_                                        `object // buffer components and utils // data management`                                                                                                         Item for indexing metadata of the swap chunks.
+│    ├─ `DumpData`_                                             `object // buffer components and utils // data management`                                                                                                         Data that will be transferred to the database.
+│    ├─ `HistoryItem`_                                          `object // buffer components and utils // data management`                                                                                                         Item for storing and processing chronological progress.
+│    └─ `WriteItem`_                                            `object // buffer components and utils // data management`                                                                                                         Return value for writing actions to the buffer with information about the processed data.
+├─ `localhistory`_\  ─ ``_LocalHistory``                              `moduleobject // buffer components and utils // chronology memory and processing`                                                                                  Optional component for storing and processing chronological progress.
+├─ `marker`_                                                                `module // buffer components and utils // data marking storage and processing`                                                                                     Optional component for creation and processing of marked data areas.
+│    ├─ `_Marker`_                                              `object // buffer components and utils // data marking storage and processing // main object`                                                                      Object for creation and processing of marked data areas.
+│    └─ `_Marking`_                                             `object // buffer components and utils // data marking storage and processing // data type`                                                                        Marking object.
+├─ `nullcomponent`_\  ─ ``_NullComponent``                            `moduleobject // buffer components and utils // default component`                                                                                                 Default object for unselected components.
+├─ `row`_                                                                   `module // buffer components and utils // row data storage and processing`                                                                                         Row object for storing and processing data in the buffer.
+│    ├─ `_Row`_                                                 `object // buffer components and utils // row data storage and processing // main object`                                                                          The main row object.
+│    ├─ `_CursorCache`_                                         `object // buffer components and utils // row data storage and processing // row component // cursor component`                                                    LRU component of the cursor of a row.
+│    ├─ `_Cursors`_                                             `object // buffer components and utils // row data storage and processing // row component // cursor`                                                              The cursor object of a row.
+│    └─ `_DataCache`_                                           `object // buffer components and utils // row data storage and processing // row component // data cache`                                                          Data storage of a row.
+├─ |swapmodule|_                                                            `module // buffer components and utils // swap data storage and processing`                                                                                        Optional component for swapping out data packets from the buffer.
+│    ├─ `_Swap`_                                                `object // buffer components and utils // swap data storage and processing // main object`                                                                         Object for swapping data packets out of the buffer.
+│    └─ `_MetaIndex`_                                           `object // buffer components and utils // swap data storage and processing // swap component // metadata storage and processing`                                   Object for storing and processing metadata of chunks in the swap.
+└─ `trimmer`_\  ─ ``_Trimmer``                                        `moduleobject // buffer components and utils // data size management`                                                                                              Optional component for limiting the number of rows stored in the TextBuffer. Created with swap, among other things.
+======================================================= =============================================================================================================================================================== =======================================
+
+
+
+Glossary
+********
+
+[+]
+    Indicates some internal correlations to components.
+
+
+alternate linebreak
+    An alternate line break, also called non-breaking linebreak, is stored in the `_Row`_ objects of the buffer
+    as ``""`` under the ``end`` attribute.
+
+buffer rows
+    Rows that are currently stored in the buffer are kept as `_Row`_ objects in a list of ``rows``.
+
+chunk position
+    Swapped out data packets are stored under slot numbers in the database; the processing, storage and adjustment of
+    the positions of the packets in the data is kept separately in the memory.
+    If a chunk is " shifted to the side " from the buffer this package gets a position identifier increased by 1
+    depending on the side. The topmost/first data packet in the swap always carries the position number ``-1``,
+    the lowest ``1`` -- if present.
+
+chunk slot
+    The actual slot number of a data packet is assigned by an associative dictionary (positions id to slot).
+    Under these numbers the chunks are stored in the swap.
+
+content
+    All characters except line breaks ( ``"\n"`` nor ``""`` ).
+
+content point
+    Data point of the content characters.
+
+    .. code-block::
+
+        "foo bar\n x"
+
+        x = content point 8
+
+current buffer
+    Row data that actually exists in the TextBuffer_ object and is not swapped out.
+
+current chunk position
+    The chunk position numbers adjacent to the TextBuffer_ object are stored in a list with two fields
+    (above, below). If there are no chunks in one direction, this is indicated as ``0`` in the list.
+    If data is related to the current buffer, the key ``None`` is used.
+
+current marking
+    If a marking of data areas is started, a `_Marking`_ object is attached to a list in `_Marker`_ and held at
+    position -1 until the marking is finished, then it is sorted into the list.
+    The finish of a marking can be communicated by a method or with omission by parameter in some other methods.
+
+cursor
+    Each `_Row`_ contains its own cursor object (`_Cursors`_).
+    The current main cursor position is composed of the row defined as current in the buffer object and
+    the cursor position in this row.
+
+cursors
+    The cursor position of a `_Row`_ is stored and processed via the `_Cursors`_ object, which contains the cursor
+    position in relation to the data, the content and the tab raster.
+
+data
+    All characters including line breaks (non-breaking and real).
+
+data point
+    Data point considering all characters.
+
+eof
+    "End of File" means the end of the entirety of the data stored in the current buffer and swap.
+
+global cursor
+    A stored cursor position on the x-axis, this is adjusted when the cursor is moved on the x-axis
+    and tried to apply to other rows when the cursor is moved on the y-axis.
+
+inplace of chunk slot
+    A direct editing of the data of a chunk under the slot number.
+
+line
+    A line, unlike a row, is interpreted up to the next linebreak (non-breaking and real) and can span several rows.
+
+line point
+    The specification of a data point by a line number.
+
+linebreak
+    A linebreak, also called a real linebreak, is stored in the `_Row`_ objects of the buffer
+    as ``"\n"`` under the ``end`` attribute.
+
+non-breaking linebreak
+    An alternate line break, also called non-breaking linebreak, is stored in the `_Row`_ objects of the buffer
+    as ``""`` under the ``end`` attribute.
+
+null object
+    An object from which any attribute can be retrieved, executed or assigned without effect.
+
+real linebreak
+    A linebreak, explicitly real linebreak, is stored under the attributes ``end`` in the `_Row`_ as ``"\n"``.
+
+row
+    A row describes the data of a `_Row`_, and unlike a line, can end without a line break.
+
+row cursors
+    The cursor position on the x-axis is defined individually in each `_Row`_ via its `_Cursors`_ object.
+    The main cursor in the TextBuffer_ is composed of the row defined as the current one and its cursor memory.
+
+row end
+    The end attributes of a line is by default ``None``, positive values are stored as a string and can be
+    ``""`` for an alternate linebreak or ``"\n"`` for a real linebreak.
+
+row index
+    `_Row`_\ s in the current buffer are stored in a list of ``rows``, the index of a row describes the position
+    in this list and is not directly related to the totality of the data.
+
+row number
+    A row number describes the position of the `_Row`_ in relation to the totality of the data.
+
+row point
+    A row point describes a coordinate for a `_Row`_ over its number in the totality of rows.
+
+sql cursor
+    A sql cursor is an abstract object of the `sqlite3`_ module and is used for queries to a database.
+
+tab raster
+    The visual spacing between tab-delimited strings is determined by the defined tab size and the length of the
+    string before a tab, resulting in a raster that determines the positions of characters after a tab at the tab stop.
+
+    .. code-block::
+
+        tab_size = 8
+
+        |       |       |       |       |       |
+        Anything that can go\t   foo will go \t bar.
+
+tab representation
+    The visual representation of data containing tab characters includes the relative spacing by tabs.
+
+visual length
+    The visual length/size of a string includes the relative spacing through the tabs and
+    excludes non-printable characters and sequences.
+
+visual size
+    The visual length/size of a string includes the relative spacing through the tabs and
+    excludes non-printable characters and sequences.
+
+
+****
+
+:Date:              21 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+
+.. |textbuffermodule| replace:: textbuffer
+
+.. |swapmodule| replace:: swap
+.. _swapmodule: ./vtf-txb-_buffercomponents-swap
+
+.. |ditems| replace:: items
+.. _ditems: ./vtf-txb-display-items
+
+.. |bitems| replace:: items
+.. _bitems: ./vtf-txb-_buffercomponents-items
+
+.. |syntaxtreemodule| replace:: syntaxtree
+.. _syntaxtreemodule: ./vtf-txb-display-syntaxtree
+
+.. _bufferreader: ./vtf-textbuffer-bufferreader
+.. _ChunkBuffer: ./vtf-textbuffer-ChunkBuffer
+.. _TextBuffer: ./vtf-textbuffer-TextBuffer
+.. _chunkiter: ./vtf-textbuffer-chunkiter
+.. _exceptions: ./vtf-textbuffer-exceptions
+.. _ConfigurationError: ./vtf-textbuffer-exceptions#user-content-#configurationerror
+.. _ConfigurationWarning: ./vtf-textbuffer-exceptions#user-content-#configurationwarning
+.. _CursorChunkLoadError: ./vtf-textbuffer-exceptions#user-content-#cursorchunkloaderror
+.. _CursorChunkMetaError: ./vtf-textbuffer-exceptions#user-content-#cursorchunkmetaerror
+.. _CursorError: ./vtf-textbuffer-exceptions#user-content-#cursorerror
+.. _CursorNegativeIndexingError: ./vtf-textbuffer-exceptions#user-content-#cursornegativeindexingerror
+.. _CursorPlacingError: ./vtf-textbuffer-exceptions#user-content-#cursorplacingerror
+.. _DatabaseCorruptedError: ./vtf-textbuffer-exceptions#user-content-#databasecorruptederror
+.. _DatabaseFilesError: ./vtf-textbuffer-exceptions#user-content-#databasefileserror
+.. _DatabaseInitError: ./vtf-textbuffer-exceptions#user-content-#databaseiniterror
+.. _DatabaseTableError: ./vtf-textbuffer-exceptions#user-content-#databasetableerror
+.. _display: ./vtf-txb-display
+.. _displays: ./vtf-txb-display-displays
+.. _`_DisplayBase`: ./vtf-txb-display-displays#user-content-#_displaybase
+.. _DisplayBrowsable: ./vtf-txb-display-displays#user-content-#_displaybrowsable
+.. _DisplayScrollable: ./vtf-txb-display-displays#user-content-#_displayscrollable
+.. _DisplayStatic: ./vtf-txb-display-displays#user-content-#_displaystatic
+.. _highlighters: ./vtf-txb-display-highlighters
+.. _HighlighterBase: ./vtf-txb-display-highlighters#user-content-#highlighterbase
+.. _HighlightAdvanced: ./vtf-txb-display-highlighters#user-content-#highlightadvanced
+.. _HighlightRegex: ./vtf-txb-display-highlighters#user-content-#highlightregex
+.. _highlightertree: ./vtf-txb-display-highlightertree
+.. _`_HighlightTreeAdvanced`: ./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced
+.. _`_HighlightTreeRegex`: ./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex
+.. _HighlighterBranch: ./vtf-txb-display-highlightertree#user-content-#highlighterbranch
+.. _HighlighterGlobals: ./vtf-txb-display-highlightertree#user-content-#highlighterglobals
+.. _HighlighterLeaf: ./vtf-txb-display-highlightertree#user-content-#highlighterleaf
+.. _DisplayItem: ./vtf-txb-display-items#user-content-#displayitem
+.. _DisplayRowItem: ./vtf-txb-display-items#user-content-#displayrowitem
+.. _RowFrameItem: ./vtf-txb-display-items#user-content-#rowframeitem
+.. _VisRowItem: ./vtf-txb-display-items#user-content-#visrowitem
+.. _SyntaxTree: ./vtf-txb-display-syntaxtree
+.. _SyntaxBranch: ./vtf-txb-display-syntaxtree#user-content-#syntaxbranch
+.. _SyntaxGlobals: ./vtf-txb-display-syntaxtree#user-content-#syntaxglobals
+.. _`_buffercomponents`: ./vtf-txb-_buffercomponents
+.. _`_sql`: ./vtf-txb-_buffercomponents-_sql
+.. _DATABASE_FILES_ERROR_SUIT: ./vtf-txb-_buffercomponents-_sql#user-content-#database_files_error_suit
+.. _DATABASE_TABLE_ERROR_SUIT: ./vtf-txb-_buffercomponents-_sql#user-content-#database_table_error_suit
+.. _path_from_uri: ./vtf-txb-_buffercomponents-_sql#user-content-#path_from_uri
+.. _`_DBInitSuit`: ./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit
+.. _SQLTSCursor: ./vtf-txb-_buffercomponents-_sql#user-content-#sqltscursor
+.. _`_suit`: ./vtf-txb-_buffercomponents-_suit
+.. _eofmetas: ./vtf-txb-_buffercomponents-eofmetas
+.. _globcursor: ./vtf-txb-_buffercomponents-globcursor
+.. _items: ./vtf-txb-_buffercomponents-items
+.. _ChunkData: ./vtf-txb-_buffercomponents-items#user-content-#chunkdata
+.. _ChunkLoad: ./vtf-txb-_buffercomponents-items#user-content-#chunkload
+.. _ChunkMetaItem: ./vtf-txb-_buffercomponents-items#user-content-#chunkmetaitem
+.. _DumpData: ./vtf-txb-_buffercomponents-items#user-content-#dumpdata
+.. _HistoryItem: ./vtf-txb-_buffercomponents-items#user-content-#historyitem
+.. _WriteItem: ./vtf-txb-_buffercomponents-items#user-content-#writeitem
+.. _localhistory: ./vtf-txb-_buffercomponents-localhistory
+.. _marker: ./vtf-txb-_buffercomponents-marker
+.. _`_Marker`: ./vtf-txb-_buffercomponents-marker#user-content-#_marker
+.. _`_Marking`: ./vtf-txb-_buffercomponents-marker#user-content-#_marking
+.. _nullcomponent: ./vtf-txb-_buffercomponents-nullcomponent
+.. _row: ./vtf-txb-_buffercomponents-row
+.. _`_Row`: ./vtf-txb-_buffercomponents-row#user-content-#_row
+.. _`_CursorCache`: ./vtf-txb-_buffercomponents-row#user-content-#_cursorcache
+.. _`_Cursors`: ./vtf-txb-_buffercomponents-row#user-content-#_cursors
+.. _`_DataCache`: ./vtf-txb-_buffercomponents-row#user-content-#_datacache
+.. _swap: ./vtf-txb-_buffercomponents-swap
+.. _`_Swap`: ./vtf-txb-_buffercomponents-swap#user-content-#_swap
+.. _`_MetaIndex`: ./vtf-txb-_buffercomponents-swap#user-content-#_metaindex
+.. _trimmer: ./vtf-txb-_buffercomponents-trimmer
+
+.. _sqlite3: https://docs.python.org/3/library/sqlite3.html#module-sqlite3
