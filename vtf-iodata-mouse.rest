@@ -1,0 +1,263 @@
+
+.. role:: html(raw)
+   :format: html
+
+|mousemodule|
+#############
+
+
+The module contains the type for inputs via the mouse, Mouse_.
+
+By default, the processing of mouse inputs by the emulator is disabled, but can be switched on
+gradually by a DECPrivateMode_. Mouse_ supports any input form.
+
+Activated by one of:
+    - DECPM ``9``:    Send Mouse X & Y on button press. (X10 xterm mouse protocol)
+    - DECPM ``1000``: Send Mouse X & Y on button press and release. See the section `xterm/Mouse-Tracking`_. This is the X11 xterm mouse protocol.
+    - DECPM ``1002``: Use Highlight Mouse Tracking, xterm.  (eq. to 1000)
+    - DECPM ``1003``: Use Cell Motion Mouse Tracking, xterm.
+
+Modified by one of:
+    - DECPM ``1006``: Enable SGR Mouse Mode, xterm.
+    - DECPM ``1016``: Enable SGR Mouse PixelMode, xterm.
+
+These type are created by the vtiinterpreter_ from the stdin stream.
+
+The type are also used as reference object for a comparison with ``__eq__()`` ( ``==`` )
+and can be created defined in detail. The constants are containers for the button and modification values
+-- there are also available in the class as class variables under
+``B`` (button values) and ``M`` (modification values).
+The value of the button and the modification are assigned to the attributes ``BUTTON`` and ``MOD``.
+When the active mode sends position data of the pointer, they are stored in ``POS``.
+
+
+Module contents
+***************
+
+
+Constants
+=========
+
+
+Containers
+----------
+
+
+:html:`<a id=#button_values><strong>BUTTON_VALUES</strong></a>`  =  _BUTTONS() :html:`<a href="./vtf-iodata-mouse#user-content-#button_values">¶</a>`
+
+    - ``L_*`` : Left-
+    - ``M_*`` : Middle-
+    - ``R_*`` : Right-
+    - ``U_*`` / ``D_*`` : Up / Down
+
+    **D_WHEEL** = 65
+
+    **L_MOVE** = 32
+
+    **L_PRESS** = 0
+
+    **MOVE** = 35
+
+    **M_MOVE** = 33
+
+    **M_PRESS** = 1
+
+    **RELEASE** = 3
+
+    **R_MOVE** = 34
+
+    **R_PRESS** = 2
+
+    **U_WHEEL** = 64
+
+
+:html:`<a id=#mod_values><strong>MOD_VALUES</strong></a>`  =  _MODI() :html:`<a href="./vtf-iodata-mouse#user-content-#mod_values">¶</a>`
+
+    Mouse Modification values.
+
+    |   {
+    |   4: (4, 12, 20, 28),
+    |   8: (8, 12, 24, 28),
+    |   16: (16, 20, 24, 28)
+    |   }
+
+    Supports the ``&`` operator to present combined keystrokes.
+
+    **ALT** = _MOD(8)
+
+    **CTRL** = _MOD(16)
+
+    **META** = _MOD(8)
+
+    **SHIFT** = _MOD(4)
+
+
+Functions
+=========
+
+mouse.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Mouse | Type[Mouse] :html:`<a href="./vtf-iodata-mouse#user-content-#eval">¶</a>`
+
+    Return a Mouse_ object or type from a representative sting.
+
+    :raises:
+        - ValueError(exception) on errors with the original exception as argument.
+
+
+Objects
+=======
+
+
+Datatypes
+---------
+
+
+*class* mouse.\ :html:`<a id=#mouse><strong>Mouse</strong></a>`\  :html:`<a href="./vtf-iodata-mouse#user-content-#mouse">¶</a>`
+
+    Mouse Tracking Object
+
+    Values:
+
+    - `BUTTON`: int
+        Values for comparison in `B`:
+            - L_PRESS = 0
+            - M_PRESS = 1
+            - R_PRESS = 2
+            - RELEASE = 3
+            - L_MOVE = 32
+            - M_MOVE = 33
+            - R_MOVE = 34
+            - MOVE = 35
+            - U_WHEEL = 64
+            - D_WHEEL = 65
+
+            ## `Other buttons`_ (gt. 6) are initiated with the real value
+            (button value + sum(modifications)) and `MOD` becomes -1. ##
+
+    - `MOD`: int
+        Values for comparison in `M`:
+            - SHIFT = 4
+            - ALT = 8
+            - META = 8
+            - CTRL = 16
+        Comparisons:
+            >>> Mouse.M.SHIFT  in  Mouse(key)
+            >>> (Mouse.M.SHIFT, Mouse.M.CTRL)  in  Mouse(key)  # Combined modifications
+            >>> Mouse.M.SHIFT & Mouse.M.CTRL  in  Mouse(key)  # Combined modifications
+
+    - `POS`: tuple
+        - ``POS[0]``: int = Pointer position on the x-axis
+        - ``POS[1]``: int = Pointer position on the y-axis
+
+        ## When `Highlight tracking`_ is enabled and x != y :  **## untested ##**
+
+        - ``POS[0]``: tuple = (start-x, end-x, mouse-x)
+        - ``POS[1]``: tuple = (start-y, end-y, mouse-y)
+
+
+    **B** = BUTTON_VALUES_
+
+    **BUTTON**: int
+
+    **M** = MOD_VALUES_
+
+    **MOD**: _MOD
+
+    **POS**: tuple | None
+
+
+    :html:`<a id=#mouse-__contains__><strong>__contains__</strong></a>`\ (*item*) :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__contains__">¶</a>`
+
+        Return if the modification matches. Multiple keystrokes are queried via a tuple.
+        Values should be chosen from `self.M`.
+
+        ============= ========== ============= ========== ==================
+         BUTTONS       SHIFT(4)   ALT/META(8)   CTRL(16)   [combined]
+        ============= ========== ============= ========== ==================
+         L_PRESS(0)       4           8           16       [12  20  24  28]
+         M_PRESS(1)       5           9           17       [13  21  25  29]
+         R_PRESS(2)       6          10           18       [14  22  26  30]
+         RELEASE(3)       7          11           19       [15  23  27  31]
+         L_MOVE(32)      36          40           48       [44  52  56  60]
+         M_MOVE(33)      37          41           49       [45  53  57  61]
+         R_MOVE(34)      38          42           50       [46  54  58  62]
+         MOVE(35)        39          43           51       [47  55  59  63]
+         U_WHEEL(64)     68          72           80       [76  84  88  92]
+         D_WHEEL(65)     67          73           81       [77  85  89  93]
+        ============= ========== ============= ========== ==================
+
+
+    :html:`<a id=#mouse-__eq__><strong>__eq__</strong></a>`\ (*other*) :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__eq__">¶</a>`
+    
+        Return whether `other` is the same kind of instance and the defined parameters of the
+        reference object correlate with those of the `other` one.
+    
+
+    :html:`<a id=#mouse-__hash__><strong>__hash__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__hash__">¶</a>`
+
+        hash of ``repr(self)``
+
+
+    :html:`<a id=#mouse-__init__><strong>__init__</strong></a>`\ (*button=None*, *mod=0*, *x=None*, *y=None*) :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__init__">¶</a>`
+
+        Create a new reference object.
+
+        A parameterization with ``None`` means that this value is to be skipped during the comparison.
+
+        >>> Mouse(mod=None) == Mouse(<Any>)
+
+        Otherwise, `button` should be selected from `Mouse.B` and `mod` from `Mouse.M`.
+        If `mod` is ``0``, no modification is explicitly expected.
+        Combined modifications can be represented by ``&`` operator.
+
+        >>> Mouse(1, Mouse.M.SHIFT & Mouse.M.CTRL)
+
+        The position parameters for a reference object can be defined as an explicit coordinate ``<int>``
+        or as a range ``(<start>, <stop>)``.
+
+        The rules of parameterization of coordinates are also valid for the threefold tuple
+        ``(start-x, end-x, mouse-x)`` if the untested
+        Highlight mode is active; Example: ``(<int>, (<start>, <stop>), None)``.
+
+
+    :html:`<a id=#mouse-__int__><strong>__int__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__int__">¶</a>`
+    
+        ``BUTTON``
+    
+
+    :html:`<a id=#mouse-__iter__><strong>__iter__</strong></a>`\ () -> Generator[int] :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__iter__">¶</a>`
+    
+        ``POS``
+    
+
+    :html:`<a id=#mouse-__repr__><strong>__repr__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__repr__">¶</a>`
+    
+        special
+    
+
+    *staticmethod* :html:`<a id=#mouse-eval><strong>eval</strong></a>`\ (*x*) -> Mouse :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-eval">¶</a>`
+    
+        Create a ``Mouse`` object from a representative sting of a ``Mouse`` object.
+    
+        :raises:
+            - ValueError(exception) on errors with the original exception as argument.
+
+
+****
+
+:Date:              07 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+.. |mousemodule| replace:: mouse
+
+.. _`Other buttons`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Other-buttons
+.. _`Highlight tracking`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Highlight-tracking
+.. _`xterm/Mouse-Tracking`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h2-Mouse-Tracking
+
+.. _DECPrivateMode: ./vtf-iodata-decpm#user-content-#decprivatemode
+.. _vtiinterpreter: ./vtf-iosys-vtiinterpreter
+
+.. _MOD_VALUES: ./vtf-iodata-mouse#user-content-#mod_values
+.. _BUTTON_VALUES: ./vtf-iodata-mouse#user-content-#button_values
+.. _Mouse: ./vtf-iodata-mouse#user-content-#mouse
