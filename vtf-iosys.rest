@@ -1,0 +1,23 @@
+
+.. role:: html(raw)
+   :format: html
+
+iosys
+#####
+
+
+The module includes an interface for the emulator configuration (vtermios_), an interpreter of stdin inputs
+(vtiinterpreter_) and, for the possibility of centralized control of some sequences of the framework, the
+decorators ``__DECPM_GATE__`` and ``__STYLE_GATE__`` in gates_.
+
+
+****
+
+:Date:              11 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+
+
+.. _vtermios: ./vtf-iosys-vtermios
+.. _vtiinterpreter: ./vtf-iosys-vtiinterpreter
+.. _gates: ./vtf-iosys-gates
