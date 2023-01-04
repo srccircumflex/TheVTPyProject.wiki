@@ -1,0 +1,39 @@
+
+.. role:: html(raw)
+   :format: html
+
+display
+#######
+
+
+The package contains the objects for creating visual representations of TextBuffer_ data.
+
+Use the display types from module displays_ and, when using the advanced highlighter,
+the elements of the Highlight-Syntax-Tree from module highlightertree_.
+
+Index:
+
+    ================== =========================
+    displays_          Display types.
+    highlighters_      Highlighter components.
+    highlightertree_   Objects for designing the Highlight-Syntax-Tree.
+    items_             Data management.
+    syntaxtree_        Basic syntax tree objects.
+    ================== =========================
+
+
+
+****
+
+:Date:              21 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _TextBuffer: ./vtf-textbuffer-TextBuffer
+.. _items: ./vtf-txb-display-items
+.. _displays: ./vtf-txb-display-displays
+.. _syntaxtree: ./vtf-txb-display-syntaxtree
+.. _highlighters: ./vtf-txb-display-highlighters
+.. _highlightertree: ./vtf-txb-display-highlightertree
