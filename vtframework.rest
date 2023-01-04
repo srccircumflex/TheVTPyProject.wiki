@@ -1,0 +1,26 @@
+
+.. role:: html(raw)
+   :format: html
+
+vtframework
+###########
+
+
+Framework root.
+
+
+Table of Contents
+-----------------
+
+================== =================================================================
+io_                Processing and handling of input types.
+iodata_            Input and output data types.
+iosys_             Emulator modification, framework system and stream interpreter.
+textbuffer_        Widget framework for dynamic processing of text inputs.
+================== =================================================================
+
+
+.. _io: ./vtf-io
+.. _iodata: ./vtf-iodata
+.. _iosys: ./vtf-iosys
+.. _textbuffer: ./vtf-textbuffer
