@@ -1,0 +1,34 @@
+
+.. role:: html(raw)
+   :format: html
+
+_suit
+#####
+
+
+*class* _suit.\ :html:`<a id=#_suit><strong>_Suit</strong></a>`\ (ContextManager, Generic[_T]) :html:`<a href="./vtf-txb-_buffercomponents-_suit#user-content-#_suit">¶</a>`
+
+    Contextmanager for special operations on the TextBuffer_.
+    Created and used internally.
+
+
+    **_enter_**: Callable[ [_Suit], _T]
+
+    **_exit_**: Callable[ [Any, Any, Any], Any]
+
+    :html:`<a id=#_suit-__enter__><strong>__enter__</strong></a>`\ () -> _T :html:`<a href="./vtf-txb-_buffercomponents-_suit#user-content-#_suit-__enter__">¶</a>`
+
+    :html:`<a id=#_suit-__exit__><strong>__exit__</strong></a>`\ (*exc_type*, *exc_val*, *exc_tb*) -> None :html:`<a href="./vtf-txb-_buffercomponents-_suit#user-content-#_suit-__exit__">¶</a>`
+    
+    :html:`<a id=#_suit-__init__><strong>__init__</strong></a>`\ (*enter*, *exit_*) :html:`<a href="./vtf-txb-_buffercomponents-_suit#user-content-#_suit-__init__">¶</a>`
+
+
+****
+
+:Date:              20 Dec 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _TextBuffer: ./vtf-textbuffer-TextBuffer
