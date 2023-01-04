@@ -1,0 +1,376 @@
+
+.. role:: html(raw)
+   :format: html
+
+|bindermodule|
+##############
+
+
+The objects of the module offer a handling of the input dependent execution of functions, over references which
+can be defined as types/classes or as instances/objects. The objects in the module iodata_ are worked out accordingly
+for this.
+
+The main object Binder_ uses internally the Binding_ class as memory and handle for bound functions to a reference.
+
+    ``Binder[ Binding ] -> BindItem``
+
+Different modes can be specified for the binding to define how or at which position the function is to be stored in
+the binding. In addition, each binding also contains a protected memory, this cannot be modified by BindItem_'s.
+The dynamics through BindItem's can be waived with the initialization of the Binder.
+
+
+Module contents
+***************
+
+
+Objects
+=======
+
+
+*class* binder.\ :html:`<a id=#binder><strong>Binder</strong></a>`\  :html:`<a href="./vtf-io-binder#user-content-#binder">¶</a>`
+
+    A manager to bind functions to reference objects and types.
+    Consists of two caches, one for bindings to instances and one for bindings to types.
+
+    If `alter_bindings` is ``True``, Binder uses the alternative resources-saving version BindingT_ instead of
+    Binding_; in this mode NO BindItem_'s are returned when binding, these are for the unbinding
+    and rebinding of a function.
+
+    If a Binding_ to a reference already exists, it is extended.
+    When executing the functions found then, the following one always receives the applicable input and the
+    return value of the previously executed function; for the function that is executed first, this is always
+    the input and ``None``.
+
+    The bindings are kept in tuples, so they are ordered and are queried one after the other when searching.
+    By default, the search process in a cache type is stopped at the first match.
+
+
+    **classcache**: tuple[Binding] | tuple
+
+    **instancecache**: dict[int, tuple[Binding]]
+
+
+    :html:`<a id=#binder-__call__><strong>__call__</strong></a>`\ (*__input*) -> bool :html:`<a href="./vtf-io-binder#user-content-#binder-__call__">¶</a>`
+    
+        The gate for the execution of the functions bound to `__input`.
+        For optimization, it uses `get_match` with the lru_cache(20) to get the bound functions.
+        Returns whether something was executed.
+    
+
+    :html:`<a id=#binder-__getitem__><strong>__getitem__</strong></a>`\ (*class_or_instance*) -> Binding :html:`<a href="./vtf-io-binder#user-content-#binder-__getitem__">¶</a>`
+    
+        Returns Binding_ to `class_or_instance`.
+
+        :raises:
+            - KeyError: If `class_or_instance` does not match.
+            
+
+    :html:`<a id=#binder-__init__><strong>__init__</strong></a>`\ (*find_all_matches=False*, *find_instance_match_only=False*, *find_class_match_first=False*, *alter_bindings=False*) :html:`<a href="./vtf-io-binder#user-content-#binder-__init__">¶</a>`
+
+        If all matching bindings are to be found on an input, `find_all_matches` must be ``True``. The search process
+        is then aborted on the occurrence of each of a class and instance match. If `find_instance_match_only` is
+        set to ``True``, the search process for types is not executed when an instance hit occurs.
+        `find_class_match_first` defines the order in which the hits are to be ordered and thus executed.
+        As described above, the resource-saving type BindingT_ can be used instead of the dynamic Binding_ via
+        `alter_bindings`.
+
+
+    :html:`<a id=#binder-bind><strong>bind</strong></a>`\ (*class_or_instance*, *func*, *mode="x"*, *_index=0*) -> BindItem | None :html:`<a href="./vtf-io-binder#user-content-#binder-bind">¶</a>`
+
+        Bind the execution of `func` to the Binding_ / BindingT_, in `mode`:
+            - ``"a"`` (append):
+                Append func to the execution order.
+            - ``"i"`` (insert):
+                Insert func into the `_index` location in the execution order.
+            - ``"r"`` (replace):
+                Place func in the `_index` location in the execution order.
+            - ``"x"`` (exclusive)
+                Assign func exclusive, except of the protected bindings.
+            - ``"~a"`` (append to the protected bindings)
+            - ``"~i"`` (insert into the protected bindings)
+            - ``"~r"`` (replace a protected binding)
+
+        `func` gets the applicable object and the return value of a previously executed function in the binding.
+
+        Returns:
+            - BindItem_ or
+            - ``None`` in ``"~"`` mode or if the alternate Bindings are in use.
+
+
+    :html:`<a id=#binder-bindchain><strong>bindchain</strong></a>`\ (*class_or_instance*, \*\ *funcs*, *mode="x"*, *_index=0*) -> BindChainItem | None :html:`<a href="./vtf-io-binder#user-content-#binder-bindchain">¶</a>`
+
+        Bind the execution of the chain `funcs` to the Binding_ / BindingT_, in `mode`:
+            - ``"a"`` (append):
+                Append the chain to the execution order.
+            - ``"i"`` (insert):
+                Insert the chain into the `_index` location in the execution order.
+            - ``"r"`` (replace):
+                Start at the `_index` location to insert the functions in the chain into the execution order.
+            - ``"x"`` (exclusive)
+                Assign the function chain exclusive, except of the protected bindings.
+            - ``"~a"`` (append to the protected bindings)
+            - ``"~i"`` (insert into the protected bindings)
+            - ``"~r"`` (replace protected bindings)
+
+        Each `func` in `funcs` gets the applicable object and the return value of a previously executed function in the
+        binding.
+
+        Returns:
+            - BindChainItem_ or
+            - ``None`` in ``"~"`` mode or if the alternate Bindings are in use.
+            
+
+    :html:`<a id=#binder-get_binding><strong>get_binding</strong></a>`\ (*class_or_instance*) -> Binding | None :html:`<a href="./vtf-io-binder#user-content-#binder-get_binding">¶</a>`
+
+        Returns the Binding_ to `class_or_instance` or None.
+    
+
+    | *@lru_cache(20)*
+    | :html:`<a id=#binder-get_match><strong>get_match</strong></a>`\ (*item*) -> tuple[list[Binding], list[Binding]] | tuple[list[Binding]] | None :html:`<a href="./vtf-io-binder#user-content-#binder-get_match">¶</a>`
+    
+        Return the bindings for `item` or None.
+        Positive result can be a one-tuple or double-tuple;
+        the order of the double-tuple depends on the parameter `find_class_match_first`.
+
+
+    :html:`<a id=#binder-init_binder><strong>init_binder</strong></a>`\ () -> None :html:`<a href="./vtf-io-binder#user-content-#binder-init_binder">¶</a>`
+    
+        Initializes the Binder.
+    
+
+    :html:`<a id=#binder-send><strong>send</strong></a>`\ (*__input*) -> bool :html:`<a href="./vtf-io-binder#user-content-#binder-send">¶</a>`
+
+        The gate for the execution of the functions bound to `__input`.
+        For optimization, it uses `get_match` with the lru_cache(20) to get the bound functions.
+        Returns whether something was executed.
+
+
+Handler
+-------
+
+
+*class* binder.\ :html:`<a id=#binding><strong>Binding</strong></a>` :html:`<a href="./vtf-io-binder#user-content-#binding">¶</a>`
+
+    A manager for functions bound to `class_or_instance`.
+    Consists of two memories for functions, one for dynamic operations (functions can be unbound and rebound via
+    the BindItem_ (returned on binding), or assigned exclusively) and a protected one which is independent
+    of the dynamic one and can only be extended or initiated. The functions of the protected memory are executed
+    before the functions in the dynamic cache when called.
+
+
+    **bindings**: dict[int, Callable[ [Key | Mouse | Reply | Char | EscSegment, Any], Any]]
+
+    **call_order**: list[int]
+
+    **pb**: tuple[Callable[ [Key | Mouse | Reply | Char | EscSegment, Any], Any]] | tuple
+
+    **reference**: type | object
+
+
+    :html:`<a id=#binder-__call__><strong>__call__</strong></a>`\ (*other*, *prev_rval*, \*, *_comp=True*) -> tuple[bool, Any] :html:`<a href="./vtf-io-binder#user-content-#binder-__call__">¶</a>`
+
+        Compare `other` with the reference item of the binding if `_comp` is True,
+        then execute the bound functions if the comparison is positive.
+
+        Returns the comparison result and the function return value.
+
+
+    :html:`<a id=#binder-__eq__><strong>__eq__</strong></a>`\ (*other*) :html:`<a href="./vtf-io-binder#user-content-#binder-__eq__">¶</a>`
+
+
+    :html:`<a id=#binder-__init__><strong>__init__</strong></a>`\ (*class_or_instance*) :html:`<a href="./vtf-io-binder#user-content-#binder-__init__">¶</a>`
+
+        Create a binding to the type (``Type[Key | Mouse | Reply | Char | EscSegment]``)
+        or object (``Key | Mouse | Reply | Char | EscSegment``).
+
+
+    :html:`<a id=#binder-__len__><strong>__len__</strong></a>`\ () :html:`<a href="./vtf-io-binder#user-content-#binder-__len__">¶</a>`
+
+        Number of bound functions, excl. protected.
+
+
+    :html:`<a id=#binder-bind><strong>bind</strong></a>`\ (*__f*, *mode="x"*, *_index=0*) -> BindItem | None :html:`<a href="./vtf-io-binder#user-content-#binder-bind">¶</a>`
+
+        Bind the execution of `func` to the Binding_ / BindingT_, in `mode`:
+            - ``"a"`` (append):
+                Append func to the execution order.
+            - ``"i"`` (insert):
+                Insert func into the `_index` location in the execution order.
+            - ``"r"`` (replace):
+                Place func in the `_index` location in the execution order.
+            - ``"x"`` (exclusive)
+                Assign func exclusive, except of the protected bindings.
+            - ``"~a"`` (append to the protected bindings)
+            - ``"~i"`` (insert into the protected bindings)
+            - ``"~r"`` (replace a protected binding)
+
+        `func` gets the applicable object and the return value of a previously executed function in the binding.
+
+        Returns:
+            - BindItem_ or
+            - ``None`` in ``"~"`` mode or if the alternate Bindings are in use.
+
+
+    :html:`<a id=#binder-init_binding><strong>init_binding</strong></a>`\ () -> None :html:`<a href="./vtf-io-binder#user-content-#binder-init_binding">¶</a>`
+
+        Initializes the Binding.
+
+
+    :html:`<a id=#binder-init_protected><strong>init_protected</strong></a>`\ () -> None :html:`<a href="./vtf-io-binder#user-content-#binder-init_protected">¶</a>`
+
+        Initialize the memory for protected bindings.
+
+
+
+
+*class* binder.\ :html:`<a id=#bindingt><strong>BindingT</strong></a>`\ (Binding) :html:`<a href="./vtf-io-binder#user-content-#bindingt">¶</a>`
+
+    A more resource efficient version of Binding_.
+    Replaces the handling of bound functions with a dictionary and order-list with a tuple.
+    At the cost of dynamic; bindings generally do not return BindItem_.
+
+
+    **bindings**: tuple[Callable[ [Key | Mouse | Reply | Char | EscSegment, Any], Any]] | tuple
+
+    **call_order** = None
+
+
+    :html:`<a id=#bindingt-__call__><strong>__call__</strong></a>`\ (*other*, *prev_rval*, \*, *_comp=True*) -> tuple[bool, Any] :html:`<a href="./vtf-io-binder#user-content-#bindingt-__call__">¶</a>`
+
+        Compare `other` with the reference item of the binding if `_comp` is True,
+        then execute the bound functions if the comparison is positive.
+
+        Returns the comparison result and the function return value.
+
+
+    :html:`<a id=#bindingt-__init__><strong>__init__</strong></a>`\ (*class_or_instance*) :html:`<a href="./vtf-io-binder#user-content-#bindingt-__init__">¶</a>`
+
+        Create a binding to the type (``Type[Key | Mouse | Reply | Char | EscSegment]``)
+        or object (``Key | Mouse | Reply | Char | EscSegment``).
+
+
+    :html:`<a id=#bindingt-bind><strong>bind</strong></a>`\ (*__f*, *mode="x"*, *_index=0*) -> None :html:`<a href="./vtf-io-binder#user-content-#bindingt-bind">¶</a>`
+
+        Bind the execution of `func` to the Binding_ / BindingT_, in `mode`:
+            - ``"a"`` (append):
+                Append func to the execution order.
+            - ``"i"`` (insert):
+                Insert func into the `_index` location in the execution order.
+            - ``"r"`` (replace):
+                Place func in the `_index` location in the execution order.
+            - ``"x"`` (exclusive)
+                Assign func exclusive, except of the protected bindings.
+            - ``"~a"`` (append to the protected bindings)
+            - ``"~i"`` (insert into the protected bindings)
+            - ``"~r"`` (replace a protected binding)
+
+        `func` gets the applicable object and the return value of a previously executed function in the binding.
+
+        Returns:
+            - BindItem_ or
+            - ``None`` in ``"~"`` mode or if the alternate Bindings are in use.
+
+
+    :html:`<a id=#bindingt-init_binding><strong>init_binding</strong></a>`\ () -> None :html:`<a href="./vtf-io-binder#user-content-#bindingt-init_binding">¶</a>`
+
+        Initializes the Binding.
+
+
+Items
+"""""
+
+
+*class* binder.\ :html:`<a id=#bindchainitem><strong>BindChainItem</strong></a>`\ (tuple[BindItem]) :html:`<a href="./vtf-io-binder#user-content-#bindchainitem">¶</a>`
+
+    A container and manager for multiple BindItem_'s. Returned by `Binder.bindchain()`_.
+
+
+    :html:`<a id=#bindchainitem-purge_binding><strong>purge_binding</strong></a>`\ () -> None :html:`<a href="./vtf-io-binder#user-content-#bindchainitem-purge_binding">¶</a>`
+
+        Initialize the binding. (ALL bound functions are removed from the binding, except the protected).
+
+
+    :html:`<a id=#bindchainitem-range><strong>range</strong></a>`\ () -> tuple[int, int] :html:`<a href="./vtf-io-binder#user-content-#bindchainitem-range">¶</a>`
+
+        Returns the position range of the chain in the execution order.
+
+
+    :html:`<a id=#bindchainitem-rebind><strong>rebind</strong></a>`\ (*mode="x"*, *_index=0*) -> None :html:`<a href="./vtf-io-binder#user-content-#bindchainitem-rebind">¶</a>`
+
+        Rebind the execution of the functions in the chain to the Binding_; in `mode`:
+            - ``"a"`` (append):
+                Append the chain to the execution order.
+            - ``"i"`` (insert):
+                Insert the chain into the `_index` location in the execution order.
+            - ``"r"`` (replace):
+                Start at the `_index` location to insert the functions in the chain into the execution order.
+            - ``"x"`` (exclusive)
+                Assign the function chain exclusive, except of the protected bindings.
+
+
+    :html:`<a id=#bindchainitem-unbind><strong>unbind</strong></a>`\ () -> None :html:`<a href="./vtf-io-binder#user-content-#bindchainitem-unbind">¶</a>`
+
+        Unbind all functions in the chain.
+
+
+
+*class* binder.\ :html:`<a id=#binditem><strong>BindItem</strong></a>`\  :html:`<a href="./vtf-io-binder#user-content-#binditem">¶</a>`
+
+    An item for handling a bound function. This can be used to unbind or rebind the function.
+
+
+    **__binding__**: Binding_
+
+    **func**: Callable[ [Key | Mouse | Reply | Char | EscSegment, Any], Any]
+
+    **id**: int
+
+
+    :html:`<a id=#binditem-__init__><strong>__init__</strong></a>`\ (*__binding__*, *__f*, *_id*) :html:`<a href="./vtf-io-binder#user-content-#binditem-__init__">¶</a>`
+
+
+    :html:`<a id=#binditem-index><strong>index</strong></a>`\ () -> int :html:`<a href="./vtf-io-binder#user-content-#binditem-index">¶</a>`
+
+        Returns the position in the execution order.
+
+
+    :html:`<a id=#binditem-purge_binding><strong>purge_binding</strong></a>`\ () -> None :html:`<a href="./vtf-io-binder#user-content-#binditem-purge_binding">¶</a>`
+
+        Initialize the binding. (ALL bound functions are removed from the binding, except the protected).
+
+
+    :html:`<a id=#binditem-rebind><strong>rebind</strong></a>`\ (*mode="x"*, *_index=0*) -> None :html:`<a href="./vtf-io-binder#user-content-#binditem-rebind">¶</a>`
+
+        Rebind the execution of `__f` to the Binding_; in `mode`:
+            - ``"a"`` (append):
+                Append func to the execution order.
+            - ``"i"`` (insert):
+                Insert func into the `_index` location in the execution order.
+            - ``"r"`` (replace):
+                Place func in the `_index` location in the execution order.
+            - ``"x"`` (exclusive)
+                Assign func exclusive, except of the protected bindings.
+
+
+    :html:`<a id=#binditem-unbind><strong>unbind</strong></a>`\ () -> None :html:`<a href="./vtf-io-binder#user-content-#binditem-unbind">¶</a>`
+
+        Unbind the function.
+
+
+****
+
+:Date:              15 Nov 2022
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. |bindermodule| replace:: binder
+
+.. _iodata: ./vtf-iodata
+.. _BindChainItem: ./vtf-io-binder#user-content-#bindchainitem
+.. _Binder.bindchain(): ./vtf-io-binder#user-content-#binder-bindchain
+.. _Binder: ./vtf-io-binder#user-content-#binder
+.. _Binding: ./vtf-io-binder#user-content-#binding
+.. _BindingT: ./vtf-io-binder#user-content-#bindingt
+.. _BindItem: ./vtf-io-binder#user-content-#binditem
