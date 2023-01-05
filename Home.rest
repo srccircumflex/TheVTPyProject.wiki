@@ -1,6 +1,6 @@
 
 .. .. image:: https://github.com/srccircumflex/TheVTPyProject/blob/main/_doc/pics/building_side.png
-    :width: 120
+    :width: 121
     :alt: building_side.png
 
 Getting started with the VT-Python
