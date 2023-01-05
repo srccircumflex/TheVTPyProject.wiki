@@ -42,8 +42,8 @@ Wrap string components and join them together:
 >>> seq += " chars written: "
 <EscContainer: [<SGRWrap ('\x1b[31m':'< ':'\x1b[m') l/el=2:8>, <SGRWrap ('\x1b[38;2;0;0;255;48;2;255;206;81m':'VT':'\x1b[m') l/el=2:34>, <EscSegment ('':'-':'') l/el=1:0>, <SGRWrap ('\x1b[38;2;152;251;152;48;2;0;0;255;1m':'Python':'\x1b[m') l/el=6:37>, <SGRWrap ('\x1b[31m':' > ':'\x1b[m') l/el=3:8>, <EscSegment ('':' chars written: ':'') l/el=16:0>]>
 
->>> from sys import stdin
->>> stdin.write(seq)
+>>> from sys import stdout
+>>> stdout.write(seq)
 
 .. image:: https://github.com/srccircumflex/TheVTPyProject/blob/main/_doc/pics/printed_sgr1.png
     :alt: printed_sgr1.png
@@ -54,7 +54,7 @@ Wrap string components and join them together:
 Slice and modify the styled string:
 
 >>> seq = seq[:3] + "ideo" + seq[3:4] + "erminal" + seq[4:]
->>> stdin.write(seq)
+>>> stdout.write(seq)
 
 .. image:: https://github.com/srccircumflex/TheVTPyProject/blob/main/_doc/pics/printed_sgr2.png
     :alt: printed_sgr2.png
@@ -68,7 +68,7 @@ Framing:
 132
 >>> isinstance(seq, (EscSegment, EscContainer))
 False
->>> stdin.write(seq)
+>>> stdout.write(seq)
 
 
 .. image:: https://github.com/srccircumflex/TheVTPyProject/blob/main/_doc/pics/printed_sgr3.png
