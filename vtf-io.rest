@@ -1,6 +1,10 @@
 .. role:: html(raw)
    :format: html
 
+`↑ vtframework`_
+
+.. _↑ vtframework: ./vtframework
+
 io
 ####
 
