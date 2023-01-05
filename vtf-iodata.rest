@@ -310,7 +310,7 @@ UTF-8 Table
     <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>Title</title>
+        <title></title>
     </head>
     <body>
     <table class="wikitable nounderlines nowrap" border="1" style="border-collapse:collapse;text-align:center;background:#5B5B5B;font-size:large">

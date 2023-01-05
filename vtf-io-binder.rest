@@ -71,9 +71,10 @@ Objects
 
     :html:`<a id=#binder-__init__><strong>__init__</strong></a>`\ (*find_all_matches=False*, *find_instance_match_only=False*, *find_class_match_first=False*, *alter_bindings=False*) :html:`<a href="./vtf-io-binder#user-content-#binder-__init__">¶</a>`
 
-        If all matching bindings are to be found on an input, `find_all_matches` must be ``True``. The search process
-        is then aborted on the occurrence of each of a class and instance match. If `find_instance_match_only` is
-        set to ``True``, the search process for types is not executed when an instance hit occurs.
+        If all matching bindings are to be found on an input, `find_all_matches` must be ``True``. Otherwise the
+        search process will be aborted on the occurrence of the first class and/or instance match.
+        If `find_instance_match_only` is set to ``True``, the search process for types is not executed when an
+        instance hit occurs.
         `find_class_match_first` defines the order in which the hits are to be ordered and thus executed.
         As described above, the resource-saving type BindingT_ can be used instead of the dynamic Binding_ via
         `alter_bindings`.

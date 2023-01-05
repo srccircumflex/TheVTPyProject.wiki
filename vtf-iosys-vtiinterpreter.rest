@@ -275,6 +275,7 @@ The Sub-Interpreters
         - MouseInterpreter_
         - FsFpnFInterpreter_
         - Utf8Interpreter_
+        - BrPasteMInterpreter_
 
 
 *class* vtiinterpreter.\ :html:`<a id=#appinterpreter><strong>AppInterpreter</strong></a>`\ (BaseInterpreterFinalST) :html:`<a href="./vtf-iosys-vtiinterpreter#user-content-#appinterpreter">¶</a>`
