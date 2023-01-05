@@ -62,7 +62,7 @@ Objects
         ``bool(self.state)``
     
 
-    :html:`<a id=#gate-__call__><strong>__call__</strong></a>`\ (*alt=lambda cls, \*\ args, \*\*\ kwargs: str()) -> Callable[ [...], ...] :html:`<a href="./vtf-iosys-gates#user-content-#gate-__call__">¶</a>`
+    :html:`<a id=#gate-__call__><strong>__call__</strong></a>`\ (*alt=lambda cls, \*\ args, \*\*\ kwargs: str()*) -> Callable[ [...], ...] :html:`<a href="./vtf-iosys-gates#user-content-#gate-__call__">¶</a>`
 
         The wrapper function.
     
@@ -84,7 +84,7 @@ Objects
         Return whether the gate is not permanently disabled.
 
 
-    :html:`<a id=#gate-wrapper><strong>wrapper</strong></a>`\ (*alt=lambda cls, \*\ args, \*\*\ kwargs: str()) -> Callable[ [...], ...] :html:`<a href="./vtf-iosys-gates#user-content-#gate-wrapper">¶</a>`
+    :html:`<a id=#gate-wrapper><strong>wrapper</strong></a>`\ (*alt=lambda cls, \*\ args, \*\*\ kwargs: str()*) -> Callable[ [...], ...] :html:`<a href="./vtf-iosys-gates#user-content-#gate-wrapper">¶</a>`
     
         The wrapper function.
 
