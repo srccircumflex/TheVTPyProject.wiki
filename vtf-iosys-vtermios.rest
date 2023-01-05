@@ -2,6 +2,10 @@
 .. role:: html(raw)
    :format: html
 
+`↑ vtf-iosys`_
+
+.. _↑ vtf-iosys: ./vtf-iosys
+
 vtermios
 ########
 

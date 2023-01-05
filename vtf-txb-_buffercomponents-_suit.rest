@@ -2,6 +2,10 @@
 .. role:: html(raw)
    :format: html
 
+`↑ vtf-txb-_buffercomponents`_
+
+.. _↑ vtf-txb-_buffercomponents: ./vtf-txb-_buffercomponents
+
 _suit
 #####
 

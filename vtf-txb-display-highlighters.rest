@@ -2,6 +2,10 @@
 .. role:: html(raw)
    :format: html
 
+`↑ vtf-txb-display`_
+
+.. _↑ vtf-txb-display: ./vtf-txb-display
+
 highlighters
 ############
 

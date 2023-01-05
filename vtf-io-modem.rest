@@ -2,6 +2,10 @@
 .. role:: html(raw)
    :format: html
 
+`↑ vtf-io`_
+
+.. _↑ vtf-io: ./vtf-io
+
 modem
 #####
 

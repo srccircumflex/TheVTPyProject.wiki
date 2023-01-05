@@ -2,6 +2,10 @@
 .. role:: html(raw)
    :format: html
 
+`↑ vtf-iodata`_
+
+.. _↑ vtf-iodata: ./vtf-iodata
+
 c1ctrl
 ######
 

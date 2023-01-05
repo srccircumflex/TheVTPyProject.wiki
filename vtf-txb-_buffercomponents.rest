@@ -2,6 +2,10 @@
 .. role:: html(raw)
    :format: html
 
+`↑ vtf-textbuffer`_
+
+.. _↑ vtf-textbuffer: ./vtf-textbuffer
+
 _buffercomponents
 #################
 
