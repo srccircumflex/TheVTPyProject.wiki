@@ -53,8 +53,7 @@ Wrap string components and join them together:
 
 Slice and modify the styled string:
 
->>> seq = seq[:3] + "ideo" + seq[3:4] + "erminal" + seq[4:]
->>> stdout.write(seq)
+>>> stdout.write(seq[:3] + "ideo" + seq[3:4] + "erminal" + seq[4:])
 
 .. image:: https://github.com/srccircumflex/TheVTPyProject/blob/main/_doc/pics/printed_sgr2.png
     :alt: printed_sgr2.png
