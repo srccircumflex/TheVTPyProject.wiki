@@ -31,7 +31,7 @@ Objects
 =======
 
 
-*class* binder.\ :html:`<a id=#binder><strong>Binder</strong></a>`\  :html:`<a href="./vtf-io-binder#user-content-#binder">¶</a>`
+*class* binder.\ **Binder**  :html:`<a id=#binder href="./vtf-io-binder#user-content-#binder">¶</a>`
 
     A manager to bind functions to reference objects and types.
     Consists of two caches, one for bindings to instances and one for bindings to types.
