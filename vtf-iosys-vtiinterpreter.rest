@@ -136,6 +136,7 @@ The MainInterpreter
         - MouseInterpreter_
         - FsFpnFInterpreter_
         - Utf8Interpreter_
+        - BrPasteMInterpreter_
 
         For binding to all types, ``"any"`` can be specified.
 
