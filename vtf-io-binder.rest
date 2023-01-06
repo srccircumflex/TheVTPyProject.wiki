@@ -54,13 +54,15 @@ Objects
     **instancecache**: dict[int, tuple[Binding]]
 
 
-    **__call__**\ (*__input*) -> bool       :html:`<a id=#binder-__call__ href="./vtf-io-binder#user-content-#binder-__call__">¶</a>`    
+    **__call__**\ (*__input*) -> bool       :html:`<a id=#binder-__call__ href="./vtf-io-binder#user-content-#binder-__call__">¶</a>`
+    
         The gate for the execution of the functions bound to `__input`.
         For optimization, it uses `get_match` with the lru_cache(20) to get the bound functions.
         Returns whether something was executed.
     
 
-    **__getitem__**\ (*class_or_instance*) -> Binding       :html:`<a id=#binder-__getitem__ href="./vtf-io-binder#user-content-#binder-__getitem__">¶</a>`    
+    **__getitem__**\ (*class_or_instance*) -> Binding       :html:`<a id=#binder-__getitem__ href="./vtf-io-binder#user-content-#binder-__getitem__">¶</a>`
+    
         Returns Binding_ to `class_or_instance`.
 
         :raises:
@@ -68,6 +70,7 @@ Objects
             
 
     **__init__**\ (*find_all_matches=False*, *find_instance_match_only=False*, *find_class_match_first=False*, *alter_bindings=False*)       :html:`<a id=#binder-__init__ href="./vtf-io-binder#user-content-#binder-__init__">¶</a>`
+
         If all matching bindings are to be found on an input, `find_all_matches` must be ``True``. Otherwise the
         search process will be aborted on the occurrence of the first class and/or instance match.
         If `find_instance_match_only` is set to ``True``, the search process for types is not executed when an
@@ -78,6 +81,7 @@ Objects
 
 
     **bind**\ (*class_or_instance*, *func*, *mode="x"*, *_index=0*) -> BindItem | None       :html:`<a id=#binder-bind href="./vtf-io-binder#user-content-#binder-bind">¶</a>`
+
         Bind the execution of `func` to the Binding_ / BindingT_, in `mode`:
             - ``"a"`` (append):
                 Append func to the execution order.
@@ -99,6 +103,7 @@ Objects
 
 
     **bindchain**\ (*class_or_instance*, \*\ *funcs*, *mode="x"*, *_index=0*) -> BindChainItem | None       :html:`<a id=#binder-bindchain href="./vtf-io-binder#user-content-#binder-bindchain">¶</a>`
+
         Bind the execution of the chain `funcs` to the Binding_ / BindingT_, in `mode`:
             - ``"a"`` (append):
                 Append the chain to the execution order.
@@ -121,21 +126,25 @@ Objects
             
 
     **get_binding**\ (*class_or_instance*) -> Binding | None       :html:`<a id=#binder-get_binding href="./vtf-io-binder#user-content-#binder-get_binding">¶</a>`
+
         Returns the Binding_ to `class_or_instance` or None.
     
 
     | *@lru_cache(20)*
-    | **get_match**\ (*item*) -> tuple[list[Binding], list[Binding]] | tuple[list[Binding]] | None       :html:`<a id=#binder-get_match href="./vtf-io-binder#user-content-#binder-get_match">¶</a>`    
+    | **get_match**\ (*item*) -> tuple[list[Binding], list[Binding]] | tuple[list[Binding]] | None       :html:`<a id=#binder-get_match href="./vtf-io-binder#user-content-#binder-get_match">¶</a>`
+    
         Return the bindings for `item` or None.
         Positive result can be a one-tuple or double-tuple;
         the order of the double-tuple depends on the parameter `find_class_match_first`.
 
 
-    **init_binder**\ () -> None       :html:`<a id=#binder-init_binder href="./vtf-io-binder#user-content-#binder-init_binder">¶</a>`    
+    **init_binder**\ () -> None       :html:`<a id=#binder-init_binder href="./vtf-io-binder#user-content-#binder-init_binder">¶</a>`
+    
         Initializes the Binder.
     
 
     **send**\ (*__input*) -> bool       :html:`<a id=#binder-send href="./vtf-io-binder#user-content-#binder-send">¶</a>`
+
         The gate for the execution of the functions bound to `__input`.
         For optimization, it uses `get_match` with the lru_cache(20) to get the bound functions.
         Returns whether something was executed.
@@ -146,6 +155,7 @@ Handler
 
 
 *class* binder.\ **Binding**       :html:`<a id=#binding href="./vtf-io-binder#user-content-#binding">¶</a>`
+
     A manager for functions bound to `class_or_instance`.
     Consists of two memories for functions, one for dynamic operations (functions can be unbound and rebound via
     the BindItem_ (returned on binding), or assigned exclusively) and a protected one which is independent
@@ -163,6 +173,7 @@ Handler
 
 
     **__call__**\ (*other*, *prev_rval*, \*, *_comp=True*) -> tuple[bool, Any]       :html:`<a id=#binder-__call__ href="./vtf-io-binder#user-content-#binder-__call__">¶</a>`
+
         Compare `other` with the reference item of the binding if `_comp` is True,
         then execute the bound functions if the comparison is positive.
 
@@ -171,16 +182,20 @@ Handler
 
     **__eq__**\ (*other*)       :html:`<a id=#binder-__eq__ href="./vtf-io-binder#user-content-#binder-__eq__">¶</a>`
 
+
     **__init__**\ (*class_or_instance*)       :html:`<a id=#binder-__init__ href="./vtf-io-binder#user-content-#binder-__init__">¶</a>`
+
         Create a binding to the type (``Type[Key | Mouse | Reply | Char | EscSegment]``)
         or object (``Key | Mouse | Reply | Char | EscSegment``).
 
 
     **__len__**\ ()       :html:`<a id=#binder-__len__ href="./vtf-io-binder#user-content-#binder-__len__">¶</a>`
+
         Number of bound functions, excl. protected.
 
 
     **bind**\ (*__f*, *mode="x"*, *_index=0*) -> BindItem | None       :html:`<a id=#binder-bind href="./vtf-io-binder#user-content-#binder-bind">¶</a>`
+
         Bind the execution of `func` to the Binding_ / BindingT_, in `mode`:
             - ``"a"`` (append):
                 Append func to the execution order.
@@ -202,16 +217,19 @@ Handler
 
 
     **init_binding**\ () -> None       :html:`<a id=#binder-init_binding href="./vtf-io-binder#user-content-#binder-init_binding">¶</a>`
+
         Initializes the Binding.
 
 
     **init_protected**\ () -> None       :html:`<a id=#binder-init_protected href="./vtf-io-binder#user-content-#binder-init_protected">¶</a>`
+
         Initialize the memory for protected bindings.
 
 
 
 
 *class* binder.\ **BindingT**\ (Binding)       :html:`<a id=#bindingt href="./vtf-io-binder#user-content-#bindingt">¶</a>`
+
     A more resource efficient version of Binding_.
     Replaces the handling of bound functions with a dictionary and order-list with a tuple.
     At the cost of dynamic; bindings generally do not return BindItem_.
@@ -223,6 +241,7 @@ Handler
 
 
     **__call__**\ (*other*, *prev_rval*, \*, *_comp=True*) -> tuple[bool, Any]       :html:`<a id=#bindingt-__call__ href="./vtf-io-binder#user-content-#bindingt-__call__">¶</a>`
+
         Compare `other` with the reference item of the binding if `_comp` is True,
         then execute the bound functions if the comparison is positive.
 
@@ -230,11 +249,13 @@ Handler
 
 
     **__init__**\ (*class_or_instance*)       :html:`<a id=#bindingt-__init__ href="./vtf-io-binder#user-content-#bindingt-__init__">¶</a>`
+
         Create a binding to the type (``Type[Key | Mouse | Reply | Char | EscSegment]``)
         or object (``Key | Mouse | Reply | Char | EscSegment``).
 
 
     **bind**\ (*__f*, *mode="x"*, *_index=0*) -> None       :html:`<a id=#bindingt-bind href="./vtf-io-binder#user-content-#bindingt-bind">¶</a>`
+
         Bind the execution of `func` to the Binding_ / BindingT_, in `mode`:
             - ``"a"`` (append):
                 Append func to the execution order.
@@ -256,6 +277,7 @@ Handler
 
 
     **init_binding**\ () -> None       :html:`<a id=#bindingt-init_binding href="./vtf-io-binder#user-content-#bindingt-init_binding">¶</a>`
+
         Initializes the Binding.
 
 
@@ -264,18 +286,22 @@ Items
 
 
 *class* binder.\ **BindChainItem**\ (tuple[BindItem])       :html:`<a id=#bindchainitem href="./vtf-io-binder#user-content-#bindchainitem">¶</a>`
+
     A container and manager for multiple BindItem_'s. Returned by `Binder.bindchain()`_.
 
 
     **purge_binding**\ () -> None       :html:`<a id=#bindchainitem-purge_binding href="./vtf-io-binder#user-content-#bindchainitem-purge_binding">¶</a>`
+
         Initialize the binding. (ALL bound functions are removed from the binding, except the protected).
 
 
     **range**\ () -> tuple[int, int]       :html:`<a id=#bindchainitem-range href="./vtf-io-binder#user-content-#bindchainitem-range">¶</a>`
+
         Returns the position range of the chain in the execution order.
 
 
     **rebind**\ (*mode="x"*, *_index=0*) -> None       :html:`<a id=#bindchainitem-rebind href="./vtf-io-binder#user-content-#bindchainitem-rebind">¶</a>`
+
         Rebind the execution of the functions in the chain to the Binding_; in `mode`:
             - ``"a"`` (append):
                 Append the chain to the execution order.
@@ -288,11 +314,13 @@ Items
 
 
     **unbind**\ () -> None       :html:`<a id=#bindchainitem-unbind href="./vtf-io-binder#user-content-#bindchainitem-unbind">¶</a>`
+
         Unbind all functions in the chain.
 
 
 
 *class* binder.\ **BindItem**\        :html:`<a id=#binditem href="./vtf-io-binder#user-content-#binditem">¶</a>`
+
     An item for handling a bound function. This can be used to unbind or rebind the function.
 
 
@@ -305,15 +333,19 @@ Items
 
     **__init__**\ (*__binding__*, *__f*, *_id*)       :html:`<a id=#binditem-__init__ href="./vtf-io-binder#user-content-#binditem-__init__">¶</a>`
 
+
     **index**\ () -> int       :html:`<a id=#binditem-index href="./vtf-io-binder#user-content-#binditem-index">¶</a>`
+
         Returns the position in the execution order.
 
 
     **purge_binding**\ () -> None       :html:`<a id=#binditem-purge_binding href="./vtf-io-binder#user-content-#binditem-purge_binding">¶</a>`
+
         Initialize the binding. (ALL bound functions are removed from the binding, except the protected).
 
 
     **rebind**\ (*mode="x"*, *_index=0*) -> None       :html:`<a id=#binditem-rebind href="./vtf-io-binder#user-content-#binditem-rebind">¶</a>`
+
         Rebind the execution of `__f` to the Binding_; in `mode`:
             - ``"a"`` (append):
                 Append func to the execution order.
@@ -326,6 +358,7 @@ Items
 
 
     **unbind**\ () -> None       :html:`<a id=#binditem-unbind href="./vtf-io-binder#user-content-#binditem-unbind">¶</a>`
+
         Unbind the function.
 
 
