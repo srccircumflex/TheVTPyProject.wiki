@@ -35,36 +35,36 @@ Constants
 =========
 
 
-:html:`<a id=#enable_virtual_terminal_build_required><strong>ENABLE_VIRTUAL_TERMINAL_BUILD_REQUIRED</strong></a>`\   =  16257 :html:`<a href="./vtf-iosys-vtermios#user-content-#enable_virtual_terminal_build_required">¶</a>`
+**ENABLE_VIRTUAL_TERMINAL_BUILD_REQUIRED**\   =  16257       :html:`<a id=#enable_virtual_terminal_build_required href="./vtf-iosys-vtermios#user-content-#enable_virtual_terminal_build_required">¶</a>`
 
     The Windows cmd build should be greater than or equal to 16257_ for comprehensive support
     (Current build as of 06/27/2022 is 21364).
 
     *Only available under Windows*
 
-:html:`<a id=#inappropriate_device_value><strong>INAPPROPRIATE_DEVICE_VALUE</strong></a>`\ :  int :html:`<a href="./vtf-iosys-vtermios#user-content-#inappropriate_device_value">¶</a>`
+**INAPPROPRIATE_DEVICE_VALUE**\ :  int       :html:`<a id=#inappropriate_device_value href="./vtf-iosys-vtermios#user-content-#inappropriate_device_value">¶</a>`
 
     The platform-dependent os error number for inappropriate devices. Is 25 under Linux and 6 under Windows.
 
-:html:`<a id=#invalid_handle_value><strong>INVALID_HANDLE_VALUE</strong></a>`\   =  -1 :html:`<a href="./vtf-iosys-vtermios#user-content-#invalid_handle_value">¶</a>`
+**INVALID_HANDLE_VALUE**\   =  -1       :html:`<a id=#invalid_handle_value href="./vtf-iosys-vtermios#user-content-#invalid_handle_value">¶</a>`
 
     Returned by ``kernel32.GetStdHandle()`` as an invalid value.
 
     *Only available under Windows*
 
-:html:`<a id=#stdin_fileno><strong>STDIN_FILENO</strong></a>`\ :  int :html:`<a href="./vtf-iosys-vtermios#user-content-#stdin_fileno">¶</a>`
+**STDIN_FILENO**\ :  int       :html:`<a id=#stdin_fileno href="./vtf-iosys-vtermios#user-content-#stdin_fileno">¶</a>`
 
     Is the value from ``sys.stdin.fileno()`` on Linux, always -10 on Windows.
 
-:html:`<a id=#stdin_stream><strong>STDIN_STREAM</strong></a>`\ :  TextIO :html:`<a href="./vtf-iosys-vtermios#user-content-#stdin_stream">¶</a>`
+**STDIN_STREAM**\ :  TextIO       :html:`<a id=#stdin_stream href="./vtf-iosys-vtermios#user-content-#stdin_stream">¶</a>`
 
     ``sys.stdin``
 
-:html:`<a id=#stdout_fileno><strong>STDOUT_FILENO</strong></a>`\ :  int :html:`<a href="./vtf-iosys-vtermios#user-content-#stdout_fileno">¶</a>`
+**STDOUT_FILENO**\ :  int       :html:`<a id=#stdout_fileno href="./vtf-iosys-vtermios#user-content-#stdout_fileno">¶</a>`
 
     Is rhe value from ``sys.stdout.fileno()`` on Linux, always -11 on Windows.
 
-:html:`<a id=#stdout_stream><strong>STDOUT_STREAM</strong></a>`\ :  TextIO :html:`<a href="./vtf-iosys-vtermios#user-content-#stdout_stream">¶</a>`
+**STDOUT_STREAM**\ :  TextIO       :html:`<a id=#stdout_stream href="./vtf-iosys-vtermios#user-content-#stdout_stream">¶</a>`
 
     ``sys.stdout``
 
@@ -82,25 +82,25 @@ Microsoft Windows cmd input flags
 
 *Only available under Windows*
 
-:html:`<a id=#cmd_enable_auto_position><strong>CMD_ENABLE_AUTO_POSITION</strong></a>`\   =  0x0100 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_auto_position">¶</a>`
+**CMD_ENABLE_AUTO_POSITION**\   =  0x0100       :html:`<a id=#cmd_enable_auto_position href="./vtf-iosys-vtermios#user-content-#cmd_enable_auto_position">¶</a>`
 
-:html:`<a id=#cmd_enable_echo_input><strong>CMD_ENABLE_ECHO_INPUT</strong></a>`\   =  0x0004 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_echo_input">¶</a>`
+**CMD_ENABLE_ECHO_INPUT**\   =  0x0004       :html:`<a id=#cmd_enable_echo_input href="./vtf-iosys-vtermios#user-content-#cmd_enable_echo_input">¶</a>`
 
-:html:`<a id=#cmd_enable_extended_flags><strong>CMD_ENABLE_EXTENDED_FLAGS</strong></a>`\   =  0x0080 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_extended_flags">¶</a>`
+**CMD_ENABLE_EXTENDED_FLAGS**\   =  0x0080       :html:`<a id=#cmd_enable_extended_flags href="./vtf-iosys-vtermios#user-content-#cmd_enable_extended_flags">¶</a>`
 
-:html:`<a id=#cmd_enable_insert_mode><strong>CMD_ENABLE_INSERT_MODE</strong></a>`\   =  0x0020 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_insert_mode">¶</a>`
+**CMD_ENABLE_INSERT_MODE**\   =  0x0020       :html:`<a id=#cmd_enable_insert_mode href="./vtf-iosys-vtermios#user-content-#cmd_enable_insert_mode">¶</a>`
 
-:html:`<a id=#cmd_enable_line_input><strong>CMD_ENABLE_LINE_INPUT</strong></a>`\   =  0x0002 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_line_input">¶</a>`
+**CMD_ENABLE_LINE_INPUT**\   =  0x0002       :html:`<a id=#cmd_enable_line_input href="./vtf-iosys-vtermios#user-content-#cmd_enable_line_input">¶</a>`
 
-:html:`<a id=#cmd_enable_mouse_input><strong>CMD_ENABLE_MOUSE_INPUT</strong></a>`\   =  0x0010 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_mouse_input">¶</a>`
+**CMD_ENABLE_MOUSE_INPUT**\   =  0x0010       :html:`<a id=#cmd_enable_mouse_input href="./vtf-iosys-vtermios#user-content-#cmd_enable_mouse_input">¶</a>`
 
-:html:`<a id=#cmd_enable_processed_input><strong>CMD_ENABLE_PROCESSED_INPUT</strong></a>`\   =  0x0001 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_processed_input">¶</a>`
+**CMD_ENABLE_PROCESSED_INPUT**\   =  0x0001       :html:`<a id=#cmd_enable_processed_input href="./vtf-iosys-vtermios#user-content-#cmd_enable_processed_input">¶</a>`
 
-:html:`<a id=#cmd_enable_quick_edit_mode><strong>CMD_ENABLE_QUICK_EDIT_MODE</strong></a>`\   =  0x0040 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_quick_edit_mode">¶</a>`
+**CMD_ENABLE_QUICK_EDIT_MODE**\   =  0x0040       :html:`<a id=#cmd_enable_quick_edit_mode href="./vtf-iosys-vtermios#user-content-#cmd_enable_quick_edit_mode">¶</a>`
 
-:html:`<a id=#cmd_enable_virtual_terminal_input><strong>CMD_ENABLE_VIRTUAL_TERMINAL_INPUT</strong></a>`\   =  0x0200 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_virtual_terminal_input">¶</a>`
+**CMD_ENABLE_VIRTUAL_TERMINAL_INPUT**\   =  0x0200       :html:`<a id=#cmd_enable_virtual_terminal_input href="./vtf-iosys-vtermios#user-content-#cmd_enable_virtual_terminal_input">¶</a>`
 
-:html:`<a id=#cmd_enable_window_input><strong>CMD_ENABLE_WINDOW_INPUT</strong></a>`\   =  0x0008 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_window_input">¶</a>`
+**CMD_ENABLE_WINDOW_INPUT**\   =  0x0008       :html:`<a id=#cmd_enable_window_input href="./vtf-iosys-vtermios#user-content-#cmd_enable_window_input">¶</a>`
 
 
 
@@ -109,15 +109,15 @@ Microsoft Windows cmd output flags
 
 *Only available under Windows*
 
-:html:`<a id=#cmd_enable_lvb_grid_worldwide><strong>CMD_ENABLE_LVB_GRID_WORLDWIDE</strong></a>`\   =  0x0010 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_lvb_grid_worldwide">¶</a>`
+**CMD_ENABLE_LVB_GRID_WORLDWIDE**\   =  0x0010       :html:`<a id=#cmd_enable_lvb_grid_worldwide href="./vtf-iosys-vtermios#user-content-#cmd_enable_lvb_grid_worldwide">¶</a>`
 
-:html:`<a id=#cmd_disable_newline_auto_return><strong>CMD_DISABLE_NEWLINE_AUTO_RETURN</strong></a>`\   =  0x0008 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_disable_newline_auto_return">¶</a>`
+**CMD_DISABLE_NEWLINE_AUTO_RETURN**\   =  0x0008       :html:`<a id=#cmd_disable_newline_auto_return href="./vtf-iosys-vtermios#user-content-#cmd_disable_newline_auto_return">¶</a>`
 
-:html:`<a id=#cmd_enable_virtual_terminal_processing><strong>CMD_ENABLE_VIRTUAL_TERMINAL_PROCESSING</strong></a>`\   =  0x0004 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_virtual_terminal_processing">¶</a>`
+**CMD_ENABLE_VIRTUAL_TERMINAL_PROCESSING**\   =  0x0004       :html:`<a id=#cmd_enable_virtual_terminal_processing href="./vtf-iosys-vtermios#user-content-#cmd_enable_virtual_terminal_processing">¶</a>`
 
-:html:`<a id=#cmd_enable_wrap_at_eol_output><strong>CMD_ENABLE_WRAP_AT_EOL_OUTPUT</strong></a>`\   =  0x0002 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_wrap_at_eol_output">¶</a>`
+**CMD_ENABLE_WRAP_AT_EOL_OUTPUT**\   =  0x0002       :html:`<a id=#cmd_enable_wrap_at_eol_output href="./vtf-iosys-vtermios#user-content-#cmd_enable_wrap_at_eol_output">¶</a>`
 
-:html:`<a id=#cmd_enable_processed_output><strong>CMD_ENABLE_PROCESSED_OUTPUT</strong></a>`\   =  0x0001 :html:`<a href="./vtf-iosys-vtermios#user-content-#cmd_enable_processed_output">¶</a>`
+**CMD_ENABLE_PROCESSED_OUTPUT**\   =  0x0001       :html:`<a id=#cmd_enable_processed_output href="./vtf-iosys-vtermios#user-content-#cmd_enable_processed_output">¶</a>`
 
 
 
@@ -126,13 +126,13 @@ Global Caches
 -------------
 
 
-:html:`<a id=#__moditemscache__><strong>__ModItemsCache__</strong></a>`\ :  list[ModItem] :html:`<a href="./vtf-iosys-vtermios#user-content-#__moditemscache__">¶</a>`
+**__ModItemsCache__**\ :  list[ModItem]       :html:`<a id=#__moditemscache__ href="./vtf-iosys-vtermios#user-content-#__moditemscache__">¶</a>`
 
     A global list of the ModItem_\ 's, this is extended with every creation of a ModItem.
     To prevent repeated creation/modification, this memory is queried when the items are initialized.
 
 
-:html:`<a id=#__origin_flags__><strong>__ORIGIN_FLAGS__</strong></a>`\ :  dict[int, list[int, int, int, int, int, int, list[bytes]] | int] :html:`<a href="./vtf-iosys-vtermios#user-content-#__origin_flags__">¶</a>`
+**__ORIGIN_FLAGS__**\ :  dict[int, list[int, int, int, int, int, int, list[bytes]] | int]       :html:`<a id=#__origin_flags__ href="./vtf-iosys-vtermios#user-content-#__origin_flags__">¶</a>`
 
     A global cache for the original terminal attributes, according to the file descriptors of
     stdin and stdout.
@@ -145,9 +145,9 @@ Functions
 =========
 
 
-vtermios.\ *overload* :html:`<a id=#__add_flag><strong>__add_flag</strong></a>`\ (*__add*, *flags*) -> int :html:`<a href="./vtf-iosys-vtermios#user-content-#__add_flag">¶</a>`
+vtermios.\ *overload* **__add_flag**\ (*__add*, *flags*) -> int       :html:`<a id=#__add_flag href="./vtf-iosys-vtermios#user-content-#__add_flag">¶</a>`
 
-vtermios.\ :html:`<a id=#__add_flag><strong>__add_flag</strong></a>`\ (*__add*, *flags*, *on*) -> list[int, int, int, int, int, int, list[bytes]] :html:`<a href="./vtf-iosys-vtermios#user-content-#__add_flag">¶</a>`
+vtermios.\ **__add_flag**\ (*__add*, *flags*, *on*) -> list[int, int, int, int, int, int, list[bytes]]       :html:`<a id=#__add_flag href="./vtf-iosys-vtermios#user-content-#__add_flag">¶</a>`
 
     Add a constant and return the new configuration.
 
@@ -165,9 +165,9 @@ vtermios.\ :html:`<a id=#__add_flag><strong>__add_flag</strong></a>`\ (*__add*, 
             The constant. Should be chosen from this module. (``CMD_`` prefix)
     
 
-vtermios.\ *overload* :html:`<a id=#__enable_flags><strong>__enable_flags</strong></a>`\ (*handle*, *flags*) -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#__enable_flags">¶</a>`
+vtermios.\ *overload* **__enable_flags**\ (*handle*, *flags*) -> None       :html:`<a id=#__enable_flags href="./vtf-iosys-vtermios#user-content-#__enable_flags">¶</a>`
 
-vtermios.\ :html:`<a id=#__enable_flags><strong>__enable_flags</strong></a>`\ (*handle*, *flags*, *when*) -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#__enable_flags">¶</a>`
+vtermios.\ **__enable_flags**\ (*handle*, *flags*, *when*) -> None       :html:`<a id=#__enable_flags href="./vtf-iosys-vtermios#user-content-#__enable_flags">¶</a>`
 
     Set the values of the emulator.
 
@@ -187,9 +187,9 @@ vtermios.\ :html:`<a id=#__enable_flags><strong>__enable_flags</strong></a>`\ (*
             - EnvironmentError(error of GetLastError): SetConsoleMode returns False.
     
 
-vtermios.\ *overload* :html:`<a id=#__get_flag><strong>__get_flag</strong></a>`\ (*flags*) -> int :html:`<a href="./vtf-iosys-vtermios#user-content-#__get_flag">¶</a>`
+vtermios.\ *overload* **__get_flag**\ (*flags*) -> int       :html:`<a id=#__get_flag href="./vtf-iosys-vtermios#user-content-#__get_flag">¶</a>`
 
-vtermios.\ :html:`<a id=#__get_flag><strong>__get_flag</strong></a>`\ (*flags*, *on*) -> int :html:`<a href="./vtf-iosys-vtermios#user-content-#__get_flag">¶</a>`
+vtermios.\ **__get_flag**\ (*flags*, *on*) -> int       :html:`<a id=#__get_flag href="./vtf-iosys-vtermios#user-content-#__get_flag">¶</a>`
 
     Get the termios flag value from index `on`.
 
@@ -201,9 +201,9 @@ vtermios.\ :html:`<a id=#__get_flag><strong>__get_flag</strong></a>`\ (*flags*, 
     **pseudo function under Windows**.
     
 
-vtermios.\ *overload* :html:`<a id=#__get_flags><strong>__get_flags</strong></a>`\ (*handle*) -> int :html:`<a href="./vtf-iosys-vtermios#user-content-#__get_flags">¶</a>`
+vtermios.\ *overload* **__get_flags**\ (*handle*) -> int       :html:`<a id=#__get_flags href="./vtf-iosys-vtermios#user-content-#__get_flags">¶</a>`
 
-vtermios.\ :html:`<a id=#__get_flags><strong>__get_flags</strong></a>`\ (*handle*) -> list[int, int, int, int, int, int, list[bytes]] :html:`<a href="./vtf-iosys-vtermios#user-content-#__get_flags">¶</a>`
+vtermios.\ **__get_flags**\ (*handle*) -> list[int, int, int, int, int, int, list[bytes]]       :html:`<a id=#__get_flags href="./vtf-iosys-vtermios#user-content-#__get_flags">¶</a>`
 
     Return the current values of the emulator.
 
@@ -222,7 +222,7 @@ vtermios.\ :html:`<a id=#__get_flags><strong>__get_flags</strong></a>`\ (*handle
             - EnvironmentError(error of GetLastError): GetConsoleMode returns False.
     
 
-vtermios.\ :html:`<a id=#__get_handle><strong>__get_handle</strong></a>`\ (*fileno*) -> int :html:`<a href="./vtf-iosys-vtermios#user-content-#__get_handle">¶</a>`
+vtermios.\ **__get_handle**\ (*fileno*) -> int       :html:`<a id=#__get_handle href="./vtf-iosys-vtermios#user-content-#__get_handle">¶</a>`
 
     Return the handle for a stream by `fileno`.
 
@@ -232,11 +232,11 @@ vtermios.\ :html:`<a id=#__get_handle><strong>__get_handle</strong></a>`\ (*file
         - EnvironmentError(error of GetLastError): GetStdHandle has returned -1.
     
 
-vtermios.\ *overload* :html:`<a id=#__is_set><strong>__is_set</strong></a>`\ (*__val*, *flags*) -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#__is_set">¶</a>`
+vtermios.\ *overload* **__is_set**\ (*__val*, *flags*) -> bool       :html:`<a id=#__is_set href="./vtf-iosys-vtermios#user-content-#__is_set">¶</a>`
 
-vtermios.\ *overload* :html:`<a id=#__is_set><strong>__is_set</strong></a>`\ (*__val*, *flags*, *on*) -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#__is_set">¶</a>`
+vtermios.\ *overload* **__is_set**\ (*__val*, *flags*, *on*) -> bool       :html:`<a id=#__is_set href="./vtf-iosys-vtermios#user-content-#__is_set">¶</a>`
 
-vtermios.\ :html:`<a id=#__is_set><strong>__is_set</strong></a>`\ (*__val*, *flags*, *on*) -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#__is_set">¶</a>`
+vtermios.\ **__is_set**\ (*__val*, *flags*, *on*) -> bool       :html:`<a id=#__is_set href="./vtf-iosys-vtermios#user-content-#__is_set">¶</a>`
 
     Return whether the emulator flags contain the modification value.
 
@@ -260,9 +260,9 @@ vtermios.\ :html:`<a id=#__is_set><strong>__is_set</strong></a>`\ (*__val*, *fla
             The constant. Should be chosen from this module. (``CMD_`` prefix)
 
 
-vtermios.\ *overload* :html:`<a id=#__set_cc><strong>__set_cc</strong></a>`\ () -> int :html:`<a href="./vtf-iosys-vtermios#user-content-#__set_cc">¶</a>`
+vtermios.\ *overload* **__set_cc**\ () -> int       :html:`<a id=#__set_cc href="./vtf-iosys-vtermios#user-content-#__set_cc">¶</a>`
 
-vtermios.\ :html:`<a id=#__set_cc><strong>__set_cc</strong></a>`\ (*__chr*, *flags*, *on*) -> list[int, int, int, int, int, int, list[bytes]] :html:`<a href="./vtf-iosys-vtermios#user-content-#__set_cc">¶</a>`
+vtermios.\ **__set_cc**\ (*__chr*, *flags*, *on*) -> list[int, int, int, int, int, int, list[bytes]]       :html:`<a id=#__set_cc href="./vtf-iosys-vtermios#user-content-#__set_cc">¶</a>`
 
     Assign `__chr` to the control characters in `flags` on index `on` and return the modified attribute list.
     This is an **pseudo function under Windows**.
@@ -275,9 +275,9 @@ vtermios.\ :html:`<a id=#__set_cc><strong>__set_cc</strong></a>`\ (*__chr*, *fla
     ``"ctrl+C"``, ``"ctrl+Q"``, ``"ctrl+S"`` or ``"ctrl+\"``.
 
 
-vtermios.\ *overload* :html:`<a id=#__sub_flag><strong>__sub_flag</strong></a>`\ (*__rm*, *flags*) -> int :html:`<a href="./vtf-iosys-vtermios#user-content-#__sub_flag">¶</a>`
+vtermios.\ *overload* **__sub_flag**\ (*__rm*, *flags*) -> int       :html:`<a id=#__sub_flag href="./vtf-iosys-vtermios#user-content-#__sub_flag">¶</a>`
 
-vtermios.\ :html:`<a id=#__sub_flag><strong>__sub_flag</strong></a>`\ (*__rm*, *flags*, *on*) -> list[int, int, int, int, int, int, list[bytes]] :html:`<a href="./vtf-iosys-vtermios#user-content-#__sub_flag">¶</a>`
+vtermios.\ **__sub_flag**\ (*__rm*, *flags*, *on*) -> list[int, int, int, int, int, int, list[bytes]]       :html:`<a id=#__sub_flag href="./vtf-iosys-vtermios#user-content-#__sub_flag">¶</a>`
 
     Remove a constant and return the new configuration.
 
@@ -295,11 +295,11 @@ vtermios.\ :html:`<a id=#__sub_flag><strong>__sub_flag</strong></a>`\ (*__rm*, *
             The constant. Should be chosen from this module. (``CMD_`` prefix)
 
 
-vtermios.\ *overload* :html:`<a id=#add_flag><strong>add_flag</strong></a>`\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
+vtermios.\ *overload* **add_flag**\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#add_flag href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
 
-vtermios.\ *overload* :html:`<a id=#add_flag><strong>add_flag</strong></a>`\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
+vtermios.\ *overload* **add_flag**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#add_flag href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
 
-vtermios.\ :html:`<a id=#add_flag><strong>add_flag</strong></a>`\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
+vtermios.\ **add_flag**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#add_flag href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
 
     Modify the emulator parameterization and return a ModItem_.
 
@@ -339,15 +339,15 @@ vtermios.\ :html:`<a id=#add_flag><strong>add_flag</strong></a>`\ (*fileno*, *mo
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
     
 
-vtermios.\ :html:`<a id=#cache_purge><strong>cache_purge</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#cache_purge">¶</a>`
+vtermios.\ **cache_purge**\ () -> None       :html:`<a id=#cache_purge href="./vtf-iosys-vtermios#user-content-#cache_purge">¶</a>`
 
     Perform `purge` of each item in the ``__ModItemsCache__``, which will
     resets all modifications of them and clears the ``__ModItemsCache__``.
 
 
-vtermios.\ *overload* :html:`<a id=#check_build><strong>check_build</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#check_build">¶</a>`
+vtermios.\ *overload* **check_build**\ () -> None       :html:`<a id=#check_build href="./vtf-iosys-vtermios#user-content-#check_build">¶</a>`
 
-vtermios.\ :html:`<a id=#check_build><strong>check_build</strong></a>`\ (*__build*) -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#check_build">¶</a>`
+vtermios.\ **check_build**\ (*__build*) -> None       :html:`<a id=#check_build href="./vtf-iosys-vtermios#user-content-#check_build">¶</a>`
 
     - @ **UNIX** :
         Do nothing.
@@ -358,7 +358,7 @@ vtermios.\ :html:`<a id=#check_build><strong>check_build</strong></a>`\ (*__buil
         ``ENABLE_VIRTUAL_TERMINAL_BUILD_REQUIRED``.
 
 
-vtermios.\ :html:`<a id=#mod_ansiin><strong>mod_ansiin</strong></a>`\ () -> ModDummy | ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#mod_ansiin">¶</a>`
+vtermios.\ **mod_ansiin**\ () -> ModDummy | ModItem       :html:`<a id=#mod_ansiin href="./vtf-iosys-vtermios#user-content-#mod_ansiin">¶</a>`
 
 
     - @ **UNIX** :
@@ -372,7 +372,7 @@ vtermios.\ :html:`<a id=#mod_ansiin><strong>mod_ansiin</strong></a>`\ () -> ModD
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
     
 
-vtermios.\ :html:`<a id=#mod_ansiout><strong>mod_ansiout</strong></a>`\ () -> ModDummy | ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#mod_ansiout">¶</a>`
+vtermios.\ **mod_ansiout**\ () -> ModDummy | ModItem       :html:`<a id=#mod_ansiout href="./vtf-iosys-vtermios#user-content-#mod_ansiout">¶</a>`
 
     - @ **UNIX** :
         Do nothing and return ModDummy_.
@@ -385,7 +385,7 @@ vtermios.\ :html:`<a id=#mod_ansiout><strong>mod_ansiout</strong></a>`\ () -> Mo
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
     
 
-vtermios.\ :html:`<a id=#mod_nonblock><strong>mod_nonblock</strong></a>`\ () -> ModItemsHandle | ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#mod_nonblock">¶</a>`
+vtermios.\ **mod_nonblock**\ () -> ModItemsHandle | ModItem       :html:`<a id=#mod_nonblock href="./vtf-iosys-vtermios#user-content-#mod_nonblock">¶</a>`
 
     Enable non-blocked reading from stdin.
 
@@ -402,7 +402,7 @@ vtermios.\ :html:`<a id=#mod_nonblock><strong>mod_nonblock</strong></a>`\ () -> 
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
     
 
-vtermios.\ :html:`<a id=#mod_nonecho><strong>mod_nonecho</strong></a>`\ () -> ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#mod_nonecho">¶</a>`
+vtermios.\ **mod_nonecho**\ () -> ModItem       :html:`<a id=#mod_nonecho href="./vtf-iosys-vtermios#user-content-#mod_nonecho">¶</a>`
 
     Disable the echo on user input.
     Return the ModItem_ -- on recursion error from ``__ModItemsCache__``.
@@ -411,7 +411,7 @@ vtermios.\ :html:`<a id=#mod_nonecho><strong>mod_nonecho</strong></a>`\ () -> Mo
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
     
 
-vtermios.\ :html:`<a id=#mod_nonimpldef><strong>mod_nonimpldef</strong></a>`\ () -> ModItemsHandle :html:`<a href="./vtf-iosys-vtermios#user-content-#mod_nonimpldef">¶</a>`
+vtermios.\ **mod_nonimpldef**\ () -> ModItemsHandle       :html:`<a id=#mod_nonimpldef href="./vtf-iosys-vtermios#user-content-#mod_nonimpldef">¶</a>`
 
     - @ **UNIX** :
         Disable implementation-defined input/output processing.
@@ -429,7 +429,7 @@ vtermios.\ :html:`<a id=#mod_nonimpldef><strong>mod_nonimpldef</strong></a>`\ ()
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
 
 
-vtermios.\ :html:`<a id=#mod_nonprocess><strong>mod_nonprocess</strong></a>`\ () -> ModItemsHandle | ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#mod_nonprocess">¶</a>`
+vtermios.\ **mod_nonprocess**\ () -> ModItemsHandle | ModItem       :html:`<a id=#mod_nonprocess href="./vtf-iosys-vtermios#user-content-#mod_nonprocess">¶</a>`
 
     Disable the processing of control characters by the terminal.
 
@@ -455,14 +455,14 @@ vtermios.\ :html:`<a id=#mod_nonprocess><strong>mod_nonprocess</strong></a>`\ ()
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
     
 
-vtermios.\ :html:`<a id=#regedit_permanent_virtual_terminal_level_syscommand><strong>regedit_permanent_virtual_terminal_level_syscommand</strong></a>`\ (*value*) -> str :html:`<a href="./vtf-iosys-vtermios#user-content-#regedit_permanent_virtual_terminal_level_syscommand">¶</a>`
+vtermios.\ **regedit_permanent_virtual_terminal_level_syscommand**\ (*value*) -> str       :html:`<a id=#regedit_permanent_virtual_terminal_level_syscommand href="./vtf-iosys-vtermios#user-content-#regedit_permanent_virtual_terminal_level_syscommand">¶</a>`
 
 
-vtermios.\ *overload* :html:`<a id=#request><strong>request</strong></a>`\ (*fileno*, *mod_value*) -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#request">¶</a>`
+vtermios.\ *overload* **request**\ (*fileno*, *mod_value*) -> bool       :html:`<a id=#request href="./vtf-iosys-vtermios#user-content-#request">¶</a>`
 
-vtermios.\ *overload* :html:`<a id=#request><strong>request</strong></a>`\ (*fileno*, *mod_value*, *mod_targ*) -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#request">¶</a>`
+vtermios.\ *overload* **request**\ (*fileno*, *mod_value*, *mod_targ*) -> bool       :html:`<a id=#request href="./vtf-iosys-vtermios#user-content-#request">¶</a>`
 
-vtermios.\ :html:`<a id=#request><strong>request</strong></a>`\ (*fileno*, *mod_value*, *mod_targ*) -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#request">¶</a>`
+vtermios.\ **request**\ (*fileno*, *mod_value*, *mod_targ*) -> bool       :html:`<a id=#request href="./vtf-iosys-vtermios#user-content-#request">¶</a>`
 
     Return whether the emulator flags contain the modification value.
 
@@ -493,9 +493,9 @@ vtermios.\ :html:`<a id=#request><strong>request</strong></a>`\ (*fileno*, *mod_
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the request.
 
 
-vtermios.\ *overload* :html:`<a id=#sub_flag><strong>sub_flag</strong></a>`\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#sub_flag">¶</a>`
+vtermios.\ *overload* **sub_flag**\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#sub_flag href="./vtf-iosys-vtermios#user-content-#sub_flag">¶</a>`
 
-vtermios.\ :html:`<a id=#sub_flag><strong>sub_flag</strong></a>`\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#sub_flag">¶</a>`
+vtermios.\ **sub_flag**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#sub_flag href="./vtf-iosys-vtermios#user-content-#sub_flag">¶</a>`
 
     Modify the emulator parameterization and return a ModItem_.
 
@@ -543,22 +543,22 @@ Items
 
 
 
-*class* vtermios.\ :html:`<a id=#moddummy><strong>ModDummy</strong></a>`\  :html:`<a href="./vtf-iosys-vtermios#user-content-#moddummy">¶</a>`
+*class* vtermios.\ **ModDummy**\        :html:`<a id=#moddummy href="./vtf-iosys-vtermios#user-content-#moddummy">¶</a>`
 
     A null/pseudo object for modifications that are not applied depending on the operating system.
 
 
-    :html:`<a id=#moddummy-__bool__><strong>__bool__</strong></a>`\ () -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#moddummy-__bool__">¶</a>`
+    **__bool__**\ () -> bool       :html:`<a id=#moddummy-__bool__ href="./vtf-iosys-vtermios#user-content-#moddummy-__bool__">¶</a>`
     
         ``False``
 
-    :html:`<a id=#moddummy-__len__><strong>__len__</strong></a>`\ () -> int :html:`<a href="./vtf-iosys-vtermios#user-content-#moddummy-__len__">¶</a>`
+    **__len__**\ () -> int       :html:`<a id=#moddummy-__len__ href="./vtf-iosys-vtermios#user-content-#moddummy-__len__">¶</a>`
 
         ``0``
 
 
 
-*class* vtermios.\ :html:`<a id=#moditem><strong>ModItem</strong></a>`\  :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem">¶</a>`
+*class* vtermios.\ **ModItem**\        :html:`<a id=#moditem href="./vtf-iosys-vtermios#user-content-#moditem">¶</a>`
 
     An item to handling modifications on the emulator.
 
@@ -578,21 +578,21 @@ Items
     **reset_atexit**: bool
 
 
-    :html:`<a id=#moditem-__eq__><strong>__eq__</strong></a>`\ (*other*) -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-__eq__">¶</a>`
+    **__eq__**\ (*other*) -> bool       :html:`<a id=#moditem-__eq__ href="./vtf-iosys-vtermios#user-content-#moditem-__eq__">¶</a>`
     
         ``hash == hash``
     
 
-    :html:`<a id=#moditem-__hash__><strong>__hash__</strong></a>`\ () -> int :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-__hash__">¶</a>`
+    **__hash__**\ () -> int       :html:`<a id=#moditem-__hash__ href="./vtf-iosys-vtermios#user-content-#moditem-__hash__">¶</a>`
     
         Composed of `(fileno, mod_value, mod_targ)`
     
 
-    *overload* :html:`<a id=#moditem-__init__><strong>__init__</strong></a>`\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-__init__">¶</a>`
+    *overload* **__init__**\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> None       :html:`<a id=#moditem-__init__ href="./vtf-iosys-vtermios#user-content-#moditem-__init__">¶</a>`
     
-    *overload* :html:`<a id=#moditem-__init__><strong>__init__</strong></a>`\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-__init__">¶</a>`
+    *overload* **__init__**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> None       :html:`<a id=#moditem-__init__ href="./vtf-iosys-vtermios#user-content-#moditem-__init__">¶</a>`
     
-    :html:`<a id=#moditem-__init__><strong>__init__</strong></a>`\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-__init__">¶</a>`
+    **__init__**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> None       :html:`<a id=#moditem-__init__ href="./vtf-iosys-vtermios#user-content-#moditem-__init__">¶</a>`
 
         - @ **UNIX** :
             `fileno` :
@@ -629,100 +629,100 @@ Items
             - RecursionError(msg, index): if an item of the same modification is already in ``__ModItemsCache__``. Decisive attributes: `fileno`, `mod_value` and `mod_targ`.
 
 
-    :html:`<a id=#moditem-__int__><strong>__int__</strong></a>`\ () -> int :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-__int__">¶</a>`
+    **__int__**\ () -> int       :html:`<a id=#moditem-__int__ href="./vtf-iosys-vtermios#user-content-#moditem-__int__">¶</a>`
     
         `mod_value`
     
 
-    :html:`<a id=#moditem-add_before_reset_atexit><strong>add_before_reset_atexit</strong></a>`\ (*func*) -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-add_before_reset_atexit">¶</a>`
+    **add_before_reset_atexit**\ (*func*) -> None       :html:`<a id=#moditem-add_before_reset_atexit href="./vtf-iosys-vtermios#user-content-#moditem-add_before_reset_atexit">¶</a>`
     
         Add a function to the additional exit functions, these will be executed in lifo order when exiting the
         interpreter, before resetting the modification. Or when the `purge` method is executed.
     
 
-    :html:`<a id=#moditem-add_flag><strong>add_flag</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-add_flag">¶</a>`
+    **add_flag**\ () -> None       :html:`<a id=#moditem-add_flag href="./vtf-iosys-vtermios#user-content-#moditem-add_flag">¶</a>`
     
         Add the modification value to the emulator flags.
     
 
-    *staticmethod* :html:`<a id=#moditem-from_recursion><strong>from_recursion</strong></a>`\ (*e*) -> ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-from_recursion">¶</a>`
+    *staticmethod* **from_recursion**\ (*e*) -> ModItem       :html:`<a id=#moditem-from_recursion href="./vtf-iosys-vtermios#user-content-#moditem-from_recursion">¶</a>`
     
         Return the item from the ``__ModItemsCache__`` by the error raised from init.
     
 
     | *@overload*
-    | *classmethod* :html:`<a id=#moditem-instance><strong>instance</strong></a>`\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
+    | *classmethod* **instance**\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#moditem-instance href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
 
     | *@overload*
-    | *classmethod* :html:`<a id=#moditem-instance><strong>instance</strong></a>`\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
+    | *classmethod* **instance**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#moditem-instance href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
 
-    *classmethod* :html:`<a id=#moditem-instance><strong>instance</strong></a>`\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
+    *classmethod* **instance**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#moditem-instance href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
 
         Try to create the item; on recursion error return the item from ``__ModItemsCache__``.
     
 
-    :html:`<a id=#moditem-origin><strong>origin</strong></a>`\ () -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-origin">¶</a>`
+    **origin**\ () -> bool       :html:`<a id=#moditem-origin href="./vtf-iosys-vtermios#user-content-#moditem-origin">¶</a>`
 
         `origin_state`
 
         Whether the modification value was set in the emulator flags before modification.
     
 
-    :html:`<a id=#moditem-purge><strong>purge</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-purge">¶</a>`
+    **purge**\ () -> None       :html:`<a id=#moditem-purge href="./vtf-iosys-vtermios#user-content-#moditem-purge">¶</a>`
     
         Unregister the reset function at exit, execute the additional exit functions in lifo order then the reset_
         method and remove the item from ``__ModItemsCache__``.
     
 
-    :html:`<a id=#moditem-request><strong>request</strong></a>`\ () -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-request">¶</a>`
+    **request**\ () -> bool       :html:`<a id=#moditem-request href="./vtf-iosys-vtermios#user-content-#moditem-request">¶</a>`
     
         Whether the modification flag is currently set.
 
 
-    :html:`<a id=#moditem-reset><strong>reset</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-reset">¶</a>`
+    **reset**\ () -> None       :html:`<a id=#moditem-reset href="./vtf-iosys-vtermios#user-content-#moditem-reset">¶</a>`
     
         Resets the modification value to the initialization state.
 
 
-    :html:`<a id=#moditem-sub_flag><strong>sub_flag</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditem-sub_flag">¶</a>`
+    **sub_flag**\ () -> None       :html:`<a id=#moditem-sub_flag href="./vtf-iosys-vtermios#user-content-#moditem-sub_flag">¶</a>`
     
         Remove the modification value from the emulator flags.
     
 
 
-*class* vtermios.\ :html:`<a id=#moditemshandle><strong>ModItemsHandle</strong></a>`\ (tuple[ModItem]) :html:`<a href="./vtf-iosys-vtermios#user-content-#moditemshandle">¶</a>`
+*class* vtermios.\ **ModItemsHandle**\ (tuple[ModItem])       :html:`<a id=#moditemshandle href="./vtf-iosys-vtermios#user-content-#moditemshandle">¶</a>`
 
     A handler for modifications with multiple constants. Supports via iterations reset_ (lifo), sub_flag_ (lifo),
     add_flag_ (fifo), origin_ (fifo), request_ (fifo) and purge_ (lifo).
 
 
-    :html:`<a id=#moditemshandle-add_flag><strong>add_flag</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditemshandle-add_flag">¶</a>`
+    **add_flag**\ () -> None       :html:`<a id=#moditemshandle-add_flag href="./vtf-iosys-vtermios#user-content-#moditemshandle-add_flag">¶</a>`
     
         Add the modification values to the emulator flags.
     
 
-    :html:`<a id=#moditemshandle-origin><strong>origin</strong></a>`\ () -> tuple[bool, ...] :html:`<a href="./vtf-iosys-vtermios#user-content-#moditemshandle-origin">¶</a>`
+    **origin**\ () -> tuple[bool, ...]       :html:`<a id=#moditemshandle-origin href="./vtf-iosys-vtermios#user-content-#moditemshandle-origin">¶</a>`
     
         Whether the modification values was present in the emulator flags at initialization.
     
 
-    :html:`<a id=#moditemshandle-purge><strong>purge</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditemshandle-purge">¶</a>`
+    **purge**\ () -> None       :html:`<a id=#moditemshandle-purge href="./vtf-iosys-vtermios#user-content-#moditemshandle-purge">¶</a>`
     
         Unregister the reset functions at exit, execute the additional exit functions in lifo order then the reset_
         method and remove the item from ``__ModItemsCache__``.
     
 
-    :html:`<a id=#moditemshandle-request><strong>request</strong></a>`\ () -> tuple[bool, ...] :html:`<a href="./vtf-iosys-vtermios#user-content-#moditemshandle-request">¶</a>`
+    **request**\ () -> tuple[bool, ...]       :html:`<a id=#moditemshandle-request href="./vtf-iosys-vtermios#user-content-#moditemshandle-request">¶</a>`
     
         Whether the modification flags are currently set.
     
 
-    :html:`<a id=#moditemshandle-reset><strong>reset</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditemshandle-reset">¶</a>`
+    **reset**\ () -> None       :html:`<a id=#moditemshandle-reset href="./vtf-iosys-vtermios#user-content-#moditemshandle-reset">¶</a>`
     
         Resets the modification values to the initialization state.
     
 
-    :html:`<a id=#moditemshandle-sub_flag><strong>sub_flag</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#moditemshandle-sub_flag">¶</a>`
+    **sub_flag**\ () -> None       :html:`<a id=#moditemshandle-sub_flag href="./vtf-iosys-vtermios#user-content-#moditemshandle-sub_flag">¶</a>`
     
         Remove the modification values from the emulator flags.
     
@@ -731,7 +731,7 @@ Contextmanager
 """"""""""""""
 
 
-*class* vtermios.\ :html:`<a id=#inappropriatedevicehandler><strong>InappropriateDeviceHandler</strong></a>`\  :html:`<a href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler">¶</a>`
+*class* vtermios.\ **InappropriateDeviceHandler**\        :html:`<a id=#inappropriatedevicehandler href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler">¶</a>`
 
     A contextmanager/suit for the modification functions. Primarily for debugging.
     Allows explicit handling of Inappropriate Device Errors
@@ -757,13 +757,13 @@ Contextmanager
     **other_action**: Callable[ [Exception], Any]
 
 
-    :html:`<a id=#inappropriatedevicehandler-__enter__><strong>__enter__</strong></a>`\ () -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler-__enter__">¶</a>`
+    **__enter__**\ () -> None       :html:`<a id=#inappropriatedevicehandler-__enter__ href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler-__enter__">¶</a>`
 
 
-    :html:`<a id=#inappropriatedevicehandler-__exit__><strong>__exit__</strong></a>`\ (*exc_type*, *exc_val*, *exc_tb*) -> Any :html:`<a href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler-__exit__">¶</a>`
+    **__exit__**\ (*exc_type*, *exc_val*, *exc_tb*) -> Any       :html:`<a id=#inappropriatedevicehandler-__exit__ href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler-__exit__">¶</a>`
 
 
-    :html:`<a id=#inappropriatedevicehandler-__init__><strong>__init__</strong></a>`\ (*action=...*, *other_action=...*) -> None :html:`<a href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler-__init__">¶</a>`
+    **__init__**\ (*action=...*, *other_action=...*) -> None       :html:`<a id=#inappropriatedevicehandler-__init__ href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler-__init__">¶</a>`
 
         `action` will be executed when an Inappropriate Device Error (error number 6 under Windows, 25 under UNIX)
         is raised (default handling is raising).
@@ -773,12 +773,12 @@ Contextmanager
         The functions receive the error as parameter and the return value is returned from ``__exit__``.
 
 
-    :html:`<a id=#inappropriatedevicehandler-handle><strong>handle</strong></a>`\ (*exc*) -> Any :html:`<a href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler-handle">¶</a>`
+    **handle**\ (*exc*) -> Any       :html:`<a id=#inappropriatedevicehandler-handle href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler-handle">¶</a>`
 
         Perform the action for `exc`.
 
 
-    *staticmethod* :html:`<a id=#inappropriatedevicehandler-is_inappropriatedeverr><strong>is_inappropriatedeverr</strong></a>`\ (*exc*) -> bool :html:`<a href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler-is_inappropriatedeverr">¶</a>`
+    *staticmethod* **is_inappropriatedeverr**\ (*exc*) -> bool       :html:`<a id=#inappropriatedevicehandler-is_inappropriatedeverr href="./vtf-iosys-vtermios#user-content-#inappropriatedevicehandler-is_inappropriatedeverr">¶</a>`
 
         Return whether `exc` is an inappropriate device error.
 

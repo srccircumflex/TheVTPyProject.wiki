@@ -36,7 +36,7 @@ Functions
 =========
 
 
-_sql.\ :html:`<a id=#path_from_uri><strong>path_from_uri</strong></a>`\ (*uri*) -> tuple[str, bool] | None :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#path_from_uri">¶</a>`
+_sql.\ **path_from_uri**\ (*uri*) -> tuple[str, bool] | None       :html:`<a id=#path_from_uri href="./vtf-txb-_buffercomponents-_sql#user-content-#path_from_uri">¶</a>`
 
     Parse the file path from a `uri` or return ``None`` if the input is not a `uri`.
 
@@ -49,7 +49,7 @@ Objects
 =======
 
 
-*class* _sql.\ :html:`<a id=#_dbinitsuit><strong>_DBInitSuit</strong></a>`\ (ContextManager) :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit">¶</a>`
+*class* _sql.\ **_DBInitSuit**\ (ContextManager)       :html:`<a id=#_dbinitsuit href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit">¶</a>`
 
     A contextmanager/suit that is applied when a database is created.
 
@@ -61,17 +61,17 @@ Objects
     and ``DATABASE_TABLE_ERROR_SUIT`` of the module beforehand.
 
 
-    :html:`<a id=#_dbinitsuit-do_ignore><strong>do_ignore</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit-do_ignore">¶</a>`
+    **do_ignore**\ () -> None       :html:`<a id=#_dbinitsuit-do_ignore href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit-do_ignore">¶</a>`
 
         Enable ignoring of all errors.
 
 
-    :html:`<a id=#_dbinitsuit-do_raise><strong>do_raise</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit-do_raise">¶</a>`
+    **do_raise**\ () -> None       :html:`<a id=#_dbinitsuit-do_raise href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit-do_raise">¶</a>`
 
         Enable the raising of errors.
 
 
-    :html:`<a id=#_dbinitsuit-set_handler><strong>set_handler</strong></a>`\ (*handler*) -> None :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit-set_handler">¶</a>`
+    **set_handler**\ (*handler*) -> None       :html:`<a id=#_dbinitsuit-set_handler href="./vtf-txb-_buffercomponents-_sql#user-content-#_dbinitsuit-set_handler">¶</a>`
 
         Set a custom handler for exiting.
 
@@ -80,7 +80,7 @@ Objects
 
 
 
-*class* _sql.\ :html:`<a id=#sqltscursor><strong>SQLTSCursor</strong></a>`\ (Cursor) :html:`<a href="./vtf-txb-_buffercomponents-_sql#user-content-#sqltscursor">¶</a>`
+*class* _sql.\ **SQLTSCursor**\ (Cursor)       :html:`<a id=#sqltscursor href="./vtf-txb-_buffercomponents-_sql#user-content-#sqltscursor">¶</a>`
 
     A thread-safe `SQLite Cursor`_ object.
 

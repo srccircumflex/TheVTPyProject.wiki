@@ -30,7 +30,7 @@ Factory Classes
 ---------------
 
 
-*class* textctrl.\ :html:`<a id=#charset><strong>CharSet</strong></a>`\  :html:`<a href="./vtf-iodata-textctrl#user-content-#charset">¶</a>`
+*class* textctrl.\ **CharSet**\        :html:`<a id=#charset href="./vtf-iodata-textctrl#user-content-#charset">¶</a>`
 
     Select character set:  (.select)
         ESC ...
@@ -97,70 +97,70 @@ Factory Classes
      ; `xterm/Controls-beginning-with-ESC`_
 
 
-    *staticmethod* :html:`<a id=#charset-designateg0_vt100><strong>designateG0_VT100</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg0_vt100">¶</a>`
+    *staticmethod* **designateG0_VT100**\ (*param*) -> FsFpnF       :html:`<a id=#charset-designateg0_vt100 href="./vtf-iodata-textctrl#user-content-#charset-designateg0_vt100">¶</a>`
 
         ESC ( { param }
     
         Designate G0 Character Set (VT100).
 
 
-    *staticmethod* :html:`<a id=#charset-designateg1_vt100><strong>designateG1_VT100</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg1_vt100">¶</a>`
+    *staticmethod* **designateG1_VT100**\ (*param*) -> FsFpnF       :html:`<a id=#charset-designateg1_vt100 href="./vtf-iodata-textctrl#user-content-#charset-designateg1_vt100">¶</a>`
 
         ESC ) { param }
 
         Designate G1 Character Set (VT100).
 
 
-    *staticmethod* :html:`<a id=#charset-designateg1_vt300><strong>designateG1_VT300</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg1_vt300">¶</a>`
+    *staticmethod* **designateG1_VT300**\ (*param*) -> FsFpnF       :html:`<a id=#charset-designateg1_vt300 href="./vtf-iodata-textctrl#user-content-#charset-designateg1_vt300">¶</a>`
     
         ESC - { param }
     
         Designate G1 Character Set (VT300).
 
 
-    *staticmethod* :html:`<a id=#charset-designateg2_vt220><strong>designateG2_VT220</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg2_vt220">¶</a>`
+    *staticmethod* **designateG2_VT220**\ (*param*) -> FsFpnF       :html:`<a id=#charset-designateg2_vt220 href="./vtf-iodata-textctrl#user-content-#charset-designateg2_vt220">¶</a>`
     
         ESC * { param }
     
         Designate G2 Character Set (VT220).
 
 
-    *staticmethod* :html:`<a id=#charset-designateg2_vt300><strong>designateG2_VT300</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg2_vt300">¶</a>`
+    *staticmethod* **designateG2_VT300**\ (*param*) -> FsFpnF       :html:`<a id=#charset-designateg2_vt300 href="./vtf-iodata-textctrl#user-content-#charset-designateg2_vt300">¶</a>`
     
         ESC . { param }
     
         Designate G2 Character Set (VT300).
 
 
-    *staticmethod* :html:`<a id=#charset-designateg3_vt220><strong>designateG3_VT220</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg3_vt220">¶</a>`
+    *staticmethod* **designateG3_VT220**\ (*param*) -> FsFpnF       :html:`<a id=#charset-designateg3_vt220 href="./vtf-iodata-textctrl#user-content-#charset-designateg3_vt220">¶</a>`
     
         ESC + { param }
     
         Designate G3 Character Set (VT220).
 
 
-    *staticmethod* :html:`<a id=#charset-designateg3_vt300><strong>designateG3_VT300</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-designateg3_vt300">¶</a>`
+    *staticmethod* **designateG3_VT300**\ (*param*) -> FsFpnF       :html:`<a id=#charset-designateg3_vt300 href="./vtf-iodata-textctrl#user-content-#charset-designateg3_vt300">¶</a>`
     
         ESC \ { param }
     
         Designate G3 Character Set (VT300).
 
 
-    *staticmethod* :html:`<a id=#charset-invoke><strong>invoke</strong></a>`\ (*param*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-invoke">¶</a>`
+    *staticmethod* **invoke**\ (*param*) -> FsFpnF       :html:`<a id=#charset-invoke href="./vtf-iodata-textctrl#user-content-#charset-invoke">¶</a>`
     
         ESC { param }
     
         Invoke character set.
 
 
-    *staticmethod* :html:`<a id=#charset-select><strong>select</strong></a>`\ (*utf8=False*) -> FsFpnF :html:`<a href="./vtf-iodata-textctrl#user-content-#charset-select">¶</a>`
+    *staticmethod* **select**\ (*utf8=False*) -> FsFpnF       :html:`<a id=#charset-select href="./vtf-iodata-textctrl#user-content-#charset-select">¶</a>`
     
         ESC %G  (UTF8)  |  ESC %@  (ISO 8859-1, default)
             
         Select character set.
 
 
-*class* textctrl.\ :html:`<a id=#erase><strong>Erase</strong></a>`\  :html:`<a href="./vtf-iodata-textctrl#user-content-#erase">¶</a>`
+*class* textctrl.\ **Erase**\        :html:`<a id=#erase href="./vtf-iodata-textctrl#user-content-#erase">¶</a>`
 
     VT100:
         - [ED] CSI 0 J  (.display_below)  **[i] Windows / UNIX compatible**
@@ -192,28 +192,28 @@ Factory Classes
      ; `xterm/CSI`_
 
 
-    *staticmethod* :html:`<a id=#erase-display><strong>display</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-display">¶</a>`
+    *staticmethod* **display**\ (*vt100=True*) -> CSI       :html:`<a id=#erase-display href="./vtf-iodata-textctrl#user-content-#erase-display">¶</a>`
     
         CSI 2 J  (VT100, default)  |  CSI ? 2 J  (VT220)
 
         Erase all displayed lines.
 
 
-    *staticmethod* :html:`<a id=#erase-display_above><strong>display_above</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-display_above">¶</a>`
+    *staticmethod* **display_above**\ (*vt100=True*) -> CSI       :html:`<a id=#erase-display_above href="./vtf-iodata-textctrl#user-content-#erase-display_above">¶</a>`
     
         CSI 1 J  (VT100, default)  |  CSI ? 1 J  (VT220)
 
         Erase displayed lines above.
 
 
-    *staticmethod* :html:`<a id=#erase-display_below><strong>display_below</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-display_below">¶</a>`
+    *staticmethod* **display_below**\ (*vt100=True*) -> CSI       :html:`<a id=#erase-display_below href="./vtf-iodata-textctrl#user-content-#erase-display_below">¶</a>`
     
         CSI 0 J  (VT100, default)  |  CSI ? 0 J  (VT220)
             
         Erase displayed lines below.
 
 
-    *staticmethod* :html:`<a id=#erase-display_lines><strong>display_lines</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-display_lines">¶</a>`
+    *staticmethod* **display_lines**\ (*vt100=True*) -> CSI       :html:`<a id=#erase-display_lines href="./vtf-iodata-textctrl#user-content-#erase-display_lines">¶</a>`
     
         CSI 3 J  (VT100, default)  |  CSI ? 3 J  (VT220)
 
@@ -222,35 +222,35 @@ Factory Classes
         Term: xterm
     
 
-    *staticmethod* :html:`<a id=#erase-line><strong>line</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-line">¶</a>`
+    *staticmethod* **line**\ (*vt100=True*) -> CSI       :html:`<a id=#erase-line href="./vtf-iodata-textctrl#user-content-#erase-line">¶</a>`
     
         CSI 2 K  (VT100, default)  |  CSI ? 2 K  (VT220)
 
         Erase the whole line.
 
 
-    *staticmethod* :html:`<a id=#erase-line_left><strong>line_left</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-line_left">¶</a>`
+    *staticmethod* **line_left**\ (*vt100=True*) -> CSI       :html:`<a id=#erase-line_left href="./vtf-iodata-textctrl#user-content-#erase-line_left">¶</a>`
     
         CSI 1 K ( VT100, default)  |  CSI ? 1 K  (VT220)
 
         Erase the left side of the line.
 
 
-    *staticmethod* :html:`<a id=#erase-line_right><strong>line_right</strong></a>`\ (*vt100=True*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-line_right">¶</a>`
+    *staticmethod* **line_right**\ (*vt100=True*) -> CSI       :html:`<a id=#erase-line_right href="./vtf-iodata-textctrl#user-content-#erase-line_right">¶</a>`
     
         CSI 0 K  (VT100, default)  |  CSI ? 0 K  (VT220)
 
         Erase the right side of the line.
 
 
-    *staticmethod* :html:`<a id=#erase-terminal><strong>terminal</strong></a>`\ (*vt100=True*) -> FsFpnF | CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#erase-terminal">¶</a>`
+    *staticmethod* **terminal**\ (*vt100=True*) -> FsFpnF | CSI       :html:`<a id=#erase-terminal href="./vtf-iodata-textctrl#user-content-#erase-terminal">¶</a>`
     
         ESC c  (VT100, default)  |  CSI ! p  (VT220)
 
         Terminal reset.
     
 
-*class* textctrl.\ :html:`<a id=#textmodification><strong>TextModification</strong></a>`\  :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification">¶</a>`
+*class* textctrl.\ **TextModification**\        :html:`<a id=#textmodification href="./vtf-iodata-textctrl#user-content-#textmodification">¶</a>`
 
     Character positioning
 
@@ -267,49 +267,49 @@ Factory Classes
      ; `xterm/CSI`_
 
 
-    *staticmethod* :html:`<a id=#textmodification-chr_pos_abs><strong>chr_pos_abs</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-chr_pos_abs">¶</a>`
+    *staticmethod* **chr_pos_abs**\ (*n=1*) -> CSI       :html:`<a id=#textmodification-chr_pos_abs href="./vtf-iodata-textctrl#user-content-#textmodification-chr_pos_abs">¶</a>`
     
         CSI { n } \`
     
         Character to position n -- absolute (HPA).
             
 
-    *staticmethod* :html:`<a id=#textmodification-chr_pos_rel><strong>chr_pos_rel</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-chr_pos_rel">¶</a>`
+    *staticmethod* **chr_pos_rel**\ (*n=1*) -> CSI       :html:`<a id=#textmodification-chr_pos_rel href="./vtf-iodata-textctrl#user-content-#textmodification-chr_pos_rel">¶</a>`
     
         CSI { n } a
     
         Character to position n -- relative (HPR).
     
 
-    *staticmethod* :html:`<a id=#textmodification-del_chr><strong>del_chr</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-del_chr">¶</a>`
+    *staticmethod* **del_chr**\ (*n=1*) -> CSI       :html:`<a id=#textmodification-del_chr href="./vtf-iodata-textctrl#user-content-#textmodification-del_chr">¶</a>`
     
         CSI { n } P
     
         Delete n characters (DCH).
 
 
-    *staticmethod* :html:`<a id=#textmodification-del_ln><strong>del_ln</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-del_ln">¶</a>`
+    *staticmethod* **del_ln**\ (*n=1*) -> CSI       :html:`<a id=#textmodification-del_ln href="./vtf-iodata-textctrl#user-content-#textmodification-del_ln">¶</a>`
     
         CSI { n } M
     
         Delete n lines (DL).
 
 
-    *staticmethod* :html:`<a id=#textmodification-erase_chr><strong>erase_chr</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-erase_chr">¶</a>`
+    *staticmethod* **erase_chr**\ (*n=1*) -> CSI       :html:`<a id=#textmodification-erase_chr href="./vtf-iodata-textctrl#user-content-#textmodification-erase_chr">¶</a>`
     
         CSI { n } X
     
         Erase n characters (ECH).
 
 
-    *staticmethod* :html:`<a id=#textmodification-ins_chr><strong>ins_chr</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-ins_chr">¶</a>`
+    *staticmethod* **ins_chr**\ (*n=1*) -> CSI       :html:`<a id=#textmodification-ins_chr href="./vtf-iodata-textctrl#user-content-#textmodification-ins_chr">¶</a>`
     
         CSI { n } @
     
         Insert n blank characters (ICH).
 
 
-    *staticmethod* :html:`<a id=#textmodification-ins_ln><strong>ins_ln</strong></a>`\ (*n=1*) -> CSI :html:`<a href="./vtf-iodata-textctrl#user-content-#textmodification-ins_ln">¶</a>`
+    *staticmethod* **ins_ln**\ (*n=1*) -> CSI       :html:`<a id=#textmodification-ins_ln href="./vtf-iodata-textctrl#user-content-#textmodification-ins_ln">¶</a>`
     
         CSI { n } L
     

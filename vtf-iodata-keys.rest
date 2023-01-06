@@ -145,7 +145,7 @@ Functions
 =========
 
 
-keys.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Key | Type[Key] :html:`<a href="./vtf-iodata-keys#user-content-#eval">¶</a>`
+keys.\ **Eval**\ (*x*) -> Key | Type[Key]       :html:`<a id=#eval href="./vtf-iodata-keys#user-content-#eval">¶</a>`
 
     Return a Key_ object or type from a representative sting.
 
@@ -162,7 +162,7 @@ Datatypes
 
 
 
-*class* keys.\ :html:`<a id=#key><strong>Key</strong></a>`\  :html:`<a href="./vtf-iodata-keys#user-content-#key">¶</a>`
+*class* keys.\ **Key**\        :html:`<a id=#key href="./vtf-iodata-keys#user-content-#key">¶</a>`
 
     The base class for keys.
 
@@ -185,44 +185,44 @@ Datatypes
 
     **MOD**: _MOD
 
-    :html:`<a id=#key-__contains__><strong>__contains__</strong></a>`\ (*item*) -> bool :html:`<a href="./vtf-iodata-keys#user-content-#key-__contains__">¶</a>`
+    **__contains__**\ (*item*) -> bool       :html:`<a id=#key-__contains__ href="./vtf-iodata-keys#user-content-#key-__contains__">¶</a>`
 
         Return whether the modification matches. Multiple keystrokes are queried via a tuple.
         Values should be chosen from `self.M`.
 
 
-    :html:`<a id=#key-__eq__><strong>__eq__</strong></a>`\ (*other*) -> bool :html:`<a href="./vtf-iodata-keys#user-content-#key-__eq__">¶</a>`
+    **__eq__**\ (*other*) -> bool       :html:`<a id=#key-__eq__ href="./vtf-iodata-keys#user-content-#key-__eq__">¶</a>`
 
         Return whether `other` is the same kind of instance and the defined parameters of the
         reference object correlate with those of the `other` one.
 
 
-    :html:`<a id=#key-__hash__><strong>__hash__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-keys#user-content-#key-__hash__">¶</a>`
+    **__hash__**\ () -> int       :html:`<a id=#key-__hash__ href="./vtf-iodata-keys#user-content-#key-__hash__">¶</a>`
 
         hash of ``repr(self)``
 
 
-    :html:`<a id=#key-__init__><strong>__init__</strong></a>`\ (*key=None*, *mod=0*) :html:`<a href="./vtf-iodata-keys#user-content-#key-__init__">¶</a>`
+    **__init__**\ (*key=None*, *mod=0*)       :html:`<a id=#key-__init__ href="./vtf-iodata-keys#user-content-#key-__init__">¶</a>`
 
         Create a reference object over the parent class.
 
 
-    :html:`<a id=#key-__int__><strong>__int__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-keys#user-content-#key-__int__">¶</a>`
+    **__int__**\ () -> int       :html:`<a id=#key-__int__ href="./vtf-iodata-keys#user-content-#key-__int__">¶</a>`
 
         ``KEY``
 
 
-    :html:`<a id=#key-__iter__><strong>__iter__</strong></a>`\ () -> Iterable :html:`<a href="./vtf-iodata-keys#user-content-#key-__iter__">¶</a>`
+    **__iter__**\ () -> Iterable       :html:`<a id=#key-__iter__ href="./vtf-iodata-keys#user-content-#key-__iter__">¶</a>`
 
         (``KEY``, ``MOD``)
 
 
-    :html:`<a id=#key-__repr__><strong>__repr__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-keys#user-content-#key-__repr__">¶</a>`
+    **__repr__**\ () -> str       :html:`<a id=#key-__repr__ href="./vtf-iodata-keys#user-content-#key-__repr__">¶</a>`
 
         special
 
 
-    *staticmethod* :html:`<a id=#key-eval><strong>eval</strong></a>`\ (*x*) -> Key :html:`<a href="./vtf-iodata-keys#user-content-#key-eval">¶</a>`
+    *staticmethod* **eval**\ (*x*) -> Key       :html:`<a id=#key-eval href="./vtf-iodata-keys#user-content-#key-eval">¶</a>`
 
         Create a Key object from a representative sting of a Key object.
 
@@ -231,7 +231,7 @@ Datatypes
 
 
 
-*class* keys.\ :html:`<a id=#ctrl><strong>Ctrl</strong></a>`\ (Key) :html:`<a href="./vtf-iodata-keys#user-content-#ctrl">¶</a>`
+*class* keys.\ **Ctrl**\ (Key)       :html:`<a id=#ctrl href="./vtf-iodata-keys#user-content-#ctrl">¶</a>`
 
     ASCII Control Character
 
@@ -324,7 +324,7 @@ Datatypes
 
     **M**: = NONE_MOD_
 
-    :html:`<a id=#ctrl-__init__><strong>__init__</strong></a>`\ (*key=None*) :html:`<a href="./vtf-iodata-keys#user-content-#ctrl-__init__">¶</a>`
+    **__init__**\ (*key=None*)       :html:`<a id=#ctrl-__init__ href="./vtf-iodata-keys#user-content-#ctrl-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -338,7 +338,7 @@ Datatypes
 
 
 
-*class* keys.\ :html:`<a id=#delins><strong>DelIns</strong></a>`\ (Key) :html:`<a href="./vtf-iodata-keys#user-content-#delins">¶</a>`
+*class* keys.\ **DelIns**\ (Key)       :html:`<a id=#delins href="./vtf-iodata-keys#user-content-#delins">¶</a>`
 
     Delete, Insert and Backspace Object
 
@@ -367,7 +367,7 @@ Datatypes
 
     **K** = KEY_VALUES_.DelIns
 
-    :html:`<a id=#delins-__init__><strong>__init__</strong></a>`\ (*key=None*, *mod=0*) :html:`<a href="./vtf-iodata-keys#user-content-#delins-__init__">¶</a>`
+    **__init__**\ (*key=None*, *mod=0*)       :html:`<a id=#delins-__init__ href="./vtf-iodata-keys#user-content-#delins-__init__">¶</a>`
 
         Create a new reference object.
     
@@ -387,7 +387,7 @@ Datatypes
 
 
 
-*class* keys.\ :html:`<a id=#escesc><strong>EscEsc</strong></a>`\ (Key) :html:`<a href="./vtf-iodata-keys#user-content-#escesc">¶</a>`
+*class* keys.\ **EscEsc**\ (Key)       :html:`<a id=#escesc href="./vtf-iodata-keys#user-content-#escesc">¶</a>`
 
     ESC double
 
@@ -407,13 +407,13 @@ Datatypes
 
     **MOD**: int = 2727
 
-    :html:`<a id=#escesc-__init__><strong>__init__</strong></a>`\ () :html:`<a href="./vtf-iodata-keys#user-content-#escesc-__init__">¶</a>`
+    **__init__**\ ()       :html:`<a id=#escesc-__init__ href="./vtf-iodata-keys#user-content-#escesc-__init__">¶</a>`
 
         Takes no parameters.
 
 
 
-*class* keys.\ :html:`<a id=#fkey><strong>FKey</strong></a>`\ (Key) :html:`<a href="./vtf-iodata-keys#user-content-#fkey">¶</a>`
+*class* keys.\ **FKey**\ (Key)       :html:`<a id=#fkey href="./vtf-iodata-keys#user-content-#fkey">¶</a>`
 
     Function Key Object
 
@@ -435,7 +435,7 @@ Datatypes
      ; `xterm/PC-Style-Function-Keys`_ ff.
 
 
-    :html:`<a id=#fkey-__init__><strong>__init__</strong></a>`\ (*key=None*, *mod=0*) :html:`<a href="./vtf-iodata-keys#user-content-#fkey-__init__">¶</a>`
+    **__init__**\ (*key=None*, *mod=0*)       :html:`<a id=#fkey-__init__ href="./vtf-iodata-keys#user-content-#fkey-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -455,7 +455,7 @@ Datatypes
     
 
 
-*class* keys.\ :html:`<a id=#keypad><strong>KeyPad</strong></a>`\ (Key) :html:`<a href="./vtf-iodata-keys#user-content-#keypad">¶</a>`
+*class* keys.\ **KeyPad**\ (Key)       :html:`<a id=#keypad href="./vtf-iodata-keys#user-content-#keypad">¶</a>`
 
     Keypad Object  **## untested ##**
 
@@ -476,13 +476,13 @@ Datatypes
 
     **M** = NONE_MOD_
 
-    :html:`<a id=#keypad-__init__><strong>__init__</strong></a>`\ (*key=None*) :html:`<a href="./vtf-iodata-keys#user-content-#keypad-__init__">¶</a>`
+    **__init__**\ (*key=None*)       :html:`<a id=#keypad-__init__ href="./vtf-iodata-keys#user-content-#keypad-__init__">¶</a>`
     
         key: ``'+' '-' '*' '/' '=' '.' ',' -1(PF1) -2(PF2) -3(PF3) -4(PF4) 0-9(N)``
     
 
 
-*class* keys.\ :html:`<a id=#meta><strong>Meta</strong></a>`\ (Key) :html:`<a href="./vtf-iodata-keys#user-content-#meta">¶</a>`
+*class* keys.\ **Meta**\ (Key)       :html:`<a id=#meta href="./vtf-iodata-keys#user-content-#meta">¶</a>`
 
     Meta/Alt Character
 
@@ -507,7 +507,7 @@ Datatypes
 
     **M** = NONE_MOD_
 
-    :html:`<a id=#meta-__init__><strong>__init__</strong></a>`\ (*key=None*) :html:`<a href="./vtf-iodata-keys#user-content-#meta-__init__">¶</a>`
+    **__init__**\ (*key=None*)       :html:`<a id=#meta-__init__ href="./vtf-iodata-keys#user-content-#meta-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -526,7 +526,7 @@ Datatypes
 
 
 
-*class* keys.\ :html:`<a id=#modkey><strong>ModKey</strong></a>`\ (Key) :html:`<a href="./vtf-iodata-keys#user-content-#modkey">¶</a>`
+*class* keys.\ **ModKey**\ (Key)       :html:`<a id=#modkey href="./vtf-iodata-keys#user-content-#modkey">¶</a>`
 
     Modify Other Keys Object  **## untested ##**
 
@@ -548,7 +548,7 @@ Datatypes
     # Resources:
      ; `xterm/Alt-and-Meta-Keys`_
 
-    :html:`<a id=#modkey-__init__><strong>__init__</strong></a>`\ (*key=None*, *mod=0*) :html:`<a href="./vtf-iodata-keys#user-content-#modkey-__init__">¶</a>`
+    **__init__**\ (*key=None*, *mod=0*)       :html:`<a id=#modkey-__init__ href="./vtf-iodata-keys#user-content-#modkey-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -568,7 +568,7 @@ Datatypes
 
 
 
-*class* keys.\ :html:`<a id=#navkey><strong>NavKey</strong></a>`\ (Key) :html:`<a href="./vtf-iodata-keys#user-content-#navkey">¶</a>`
+*class* keys.\ **NavKey**\ (Key)       :html:`<a id=#navkey href="./vtf-iodata-keys#user-content-#navkey">¶</a>`
 
     Navigational Key Object
 
@@ -608,7 +608,7 @@ Datatypes
 
     **K** = KEY_VALUES_.NavKey
 
-    :html:`<a id=#navkey-__init__><strong>__init__</strong></a>`\ (*key=None*, *mod=0*) :html:`<a href="./vtf-iodata-keys#user-content-#navkey-__init__">¶</a>`
+    **__init__**\ (*key=None*, *mod=0*)       :html:`<a id=#navkey-__init__ href="./vtf-iodata-keys#user-content-#navkey-__init__">¶</a>`
 
         Create a new reference object.
 

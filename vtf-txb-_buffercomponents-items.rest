@@ -17,7 +17,7 @@ Objects
 =======
 
 
-*class* items.\ :html:`<a id=#chunkdata><strong>ChunkData</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-_buffercomponents-items#user-content-#chunkdata">¶</a>`
+*class* items.\ **ChunkData**\ (NamedTuple)       :html:`<a id=#chunkdata href="./vtf-txb-_buffercomponents-items#user-content-#chunkdata">¶</a>`
 
     A chunk data item created by the `_Swap`_ when querying a slot and contains the content and metadata of a
     chunk. Is used internally by the swap as parameterization for ``_load_chunk``.
@@ -48,7 +48,7 @@ Objects
 
 
 
-*class* items.\ :html:`<a id=#chunkload><strong>ChunkLoad</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-_buffercomponents-items#user-content-#chunkload">¶</a>`
+*class* items.\ **ChunkLoad**\ (NamedTuple)       :html:`<a id=#chunkload href="./vtf-txb-_buffercomponents-items#user-content-#chunkload">¶</a>`
 
     An object of information about the processing on the `_Swap`_.
     The general values `top_id` and `btm_id` are always set as integer when a swap is in use,
@@ -71,7 +71,7 @@ Objects
     
 
 
-*class* items.\ :html:`<a id=#chunkmetaitem><strong>ChunkMetaItem</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-items#user-content-#chunkmetaitem">¶</a>`
+*class* items.\ **ChunkMetaItem**\        :html:`<a id=#chunkmetaitem href="./vtf-txb-_buffercomponents-items#user-content-#chunkmetaitem">¶</a>`
 
     A memory unit for metadata of a chunk stored in `_Swap`_.
 
@@ -93,7 +93,7 @@ Objects
 
 
 
-*class* items.\ :html:`<a id=#dumpdata><strong>DumpData</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-_buffercomponents-items#user-content-#dumpdata">¶</a>`
+*class* items.\ **DumpData**\ (NamedTuple)       :html:`<a id=#dumpdata href="./vtf-txb-_buffercomponents-items#user-content-#dumpdata">¶</a>`
 
     An item for cut data from the buffer. Is created by the `_Trimmer`_ and can be processed by `_Swap`_.
     From which `side` the data was cut is defined as ``0`` (above the currently loaded data in the buffer) or ``1``
@@ -113,7 +113,7 @@ Objects
     **start_point_row**: int
 
 
-    :html:`<a id=#dumpdata-db_rows><strong>db_rows</strong></a>`\ () -> list[tuple[str, int]] :html:`<a href="./vtf-txb-_buffercomponents-items#user-content-#dumpdata-db_rows">¶</a>`
+    **db_rows**\ () -> list[tuple[str, int]]       :html:`<a id=#dumpdata-db_rows href="./vtf-txb-_buffercomponents-items#user-content-#dumpdata-db_rows">¶</a>`
 
         Converts the rows stored in the item for SQL parameterization.
 
@@ -121,7 +121,7 @@ Objects
         if the row has no line break, a line break or non-breaking line break is specified as ``1`` or ``2``.
             
 
-    *staticmethod* :html:`<a id=#dumpdata-rows_to_db_format><strong>rows_to_db_format</strong></a>`\ (*rows*) -> list[tuple[str, int]] :html:`<a href="./vtf-txb-_buffercomponents-items#user-content-#dumpdata-rows_to_db_format">¶</a>`
+    *staticmethod* **rows_to_db_format**\ (*rows*) -> list[tuple[str, int]]       :html:`<a id=#dumpdata-rows_to_db_format href="./vtf-txb-_buffercomponents-items#user-content-#dumpdata-rows_to_db_format">¶</a>`
 
         Converts `rows` for parameterization of SQL.
 
@@ -131,7 +131,7 @@ Objects
     
 
 
-*class* items.\ :html:`<a id=#historyitem><strong>HistoryItem</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-_buffercomponents-items#user-content-#historyitem">¶</a>`
+*class* items.\ **HistoryItem**\ (NamedTuple)       :html:`<a id=#historyitem href="./vtf-txb-_buffercomponents-items#user-content-#historyitem">¶</a>`
 
     An item to store a chronological progress, created by ``_add_*`` methods in `_LocalHistory`_.
     Is used internally by ``_LocalHistory`` as parameterization for ``_dump`` and ``_do``.
@@ -345,12 +345,12 @@ Objects
             **UNDO_REDO** = 126
 
 
-    *classmethod* :html:`<a id=#historyitem-from_db><strong>from_db</strong></a>`\ (*dbrow*) -> HistoryItem :html:`<a href="./vtf-txb-_buffercomponents-items#user-content-#historyitem-from_db">¶</a>`
+    *classmethod* **from_db**\ (*dbrow*) -> HistoryItem       :html:`<a id=#historyitem-from_db href="./vtf-txb-_buffercomponents-items#user-content-#historyitem-from_db">¶</a>`
 
         Create the item from a db row.
                 
 
-*class* items.\ :html:`<a id=#writeitem><strong>WriteItem</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-_buffercomponents-items#user-content-#writeitem">¶</a>`
+*class* items.\ **WriteItem**\ (NamedTuple)       :html:`<a id=#writeitem href="./vtf-txb-_buffercomponents-items#user-content-#writeitem">¶</a>`
 
     An object with information and follow-up parameterization for processing `_Row`_ data.
 

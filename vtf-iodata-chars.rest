@@ -27,7 +27,7 @@ Functions
 =========
 
 
-chars.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Char | Type[Char] :html:`<a href="./vtf-iodata-chars#user-content-#eval">¶</a>`
+chars.\ **Eval**\ (*x*) -> Char | Type[Char]       :html:`<a id=#eval href="./vtf-iodata-chars#user-content-#eval">¶</a>`
 
     Return a Char_ object or type from a representative sting.
 
@@ -43,7 +43,7 @@ Datatypes
 ---------
 
 
-*class* chars.\ :html:`<a id=#char><strong>Char</strong></a>`\ (str) :html:`<a href="./vtf-iodata-chars#user-content-#char">¶</a>`
+*class* chars.\ **Char**\ (str)       :html:`<a id=#char href="./vtf-iodata-chars#user-content-#char">¶</a>`
 
     The base class for characters.
 
@@ -53,12 +53,12 @@ Datatypes
         - Pasted_
 
 
-    :html:`<a id=#char-__repr__><strong>__repr__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-chars#user-content-#char-__repr__">¶</a>`
+    **__repr__**\ () -> str       :html:`<a id=#char-__repr__ href="./vtf-iodata-chars#user-content-#char-__repr__">¶</a>`
 
         special
 
 
-    *staticmethod* :html:`<a id=#char-eval><strong>eval</strong></a>`\ (*x*) -> Char :html:`<a href="./vtf-iodata-chars#user-content-#char-eval">¶</a>`
+    *staticmethod* **eval**\ (*x*) -> Char       :html:`<a id=#char-eval href="./vtf-iodata-chars#user-content-#char-eval">¶</a>`
 
         Create a `Char` object from a representative sting of a `Char` object.
 
@@ -66,7 +66,7 @@ Datatypes
             ValueError(exception) on errors with the original exception as argument.
 
 
-*class* chars.\ :html:`<a id=#ascii><strong>ASCII</strong></a>`\ (Char) :html:`<a href="./vtf-iodata-chars#user-content-#ascii">¶</a>`
+*class* chars.\ **ASCII**\ (Char)       :html:`<a id=#ascii href="./vtf-iodata-chars#user-content-#ascii">¶</a>`
 
     ASCII Character (Range 0x21 - 0x7e)
 
@@ -74,7 +74,7 @@ Datatypes
         - Space_
 
 
-*class* chars.\ :html:`<a id=#pasted><strong>Pasted</strong></a>`\ (Char) :html:`<a href="./vtf-iodata-chars#user-content-#pasted">¶</a>`
+*class* chars.\ **Pasted**\ (Char)       :html:`<a id=#pasted href="./vtf-iodata-chars#user-content-#pasted">¶</a>`
 
     Pasted content when bracketed paste mode is active.
 
@@ -86,7 +86,7 @@ Datatypes
      : `xterm/CSI/DECPM/Bracketed-Paste-Mode`_
 
 
-*class* chars.\ :html:`<a id=#space><strong>Space</strong></a>`\ (ASCII) :html:`<a href="./vtf-iodata-chars#user-content-#space">¶</a>`
+*class* chars.\ **Space**\ (ASCII)       :html:`<a id=#space href="./vtf-iodata-chars#user-content-#space">¶</a>`
 
         - ``0x09`` : Tab -> "\t"
         - ``0x0a`` : Linefeed -> "\n"
@@ -96,7 +96,7 @@ Datatypes
         Note: replaces "\r" to "\n"
 
 
-*class* chars.\ :html:`<a id=#utf8><strong>UTF8</strong></a>`\ (Char) :html:`<a href="./vtf-iodata-chars#user-content-#utf8">¶</a>`
+*class* chars.\ **UTF8**\ (Char)       :html:`<a id=#utf8 href="./vtf-iodata-chars#user-content-#utf8">¶</a>`
 
     UTF8 Sequence (Sequence start in range 0xc2 - 0xf4)
 

@@ -10,32 +10,32 @@ eofmetas
 ########
 
 
-*class* eofmetas.\ :html:`<a id=#_eofmetas><strong>_EOFMetas</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-eofmetas#user-content-#_eofmetas">¶</a>`
+*class* eofmetas.\ **_EOFMetas**\        :html:`<a id=#_eofmetas href="./vtf-txb-_buffercomponents-eofmetas#user-content-#_eofmetas">¶</a>`
 
     Buffer Component for metadata about the size of the data stored in the TextBuffer_.
     The calculations are performed only when retrieved.
 
 
     | *@property*
-    | :html:`<a id=#_eofmetas-eof_content><strong>eof_content</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-eofmetas#user-content-#_eofmetas-eof_content">¶</a>`
+    | **eof_content**\ () -> int       :html:`<a id=#_eofmetas-eof_content href="./vtf-txb-_buffercomponents-eofmetas#user-content-#_eofmetas-eof_content">¶</a>`
 
         The total number of data characters without line breaks.
     
 
     | *@property*
-    | :html:`<a id=#_eofmetas-eof_data><strong>eof_data</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-eofmetas#user-content-#_eofmetas-eof_data">¶</a>`
+    | **eof_data**\ () -> int       :html:`<a id=#_eofmetas-eof_data href="./vtf-txb-_buffercomponents-eofmetas#user-content-#_eofmetas-eof_data">¶</a>`
 
         The total number of data characters.
     
     
     | *@property*
-    | :html:`<a id=#_eofmetas-eof_line_num><strong>eof_line_num</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-eofmetas#user-content-#_eofmetas-eof_line_num">¶</a>`
+    | **eof_line_num**\ () -> int       :html:`<a id=#_eofmetas-eof_line_num href="./vtf-txb-_buffercomponents-eofmetas#user-content-#_eofmetas-eof_line_num">¶</a>`
 
         Total number of areas between line breaks.
     
     
     | *@property*
-    | :html:`<a id=#_eofmetas-eof_row_num><strong>eof_row_num</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-eofmetas#user-content-#_eofmetas-eof_row_num">¶</a>`
+    | **eof_row_num**\ () -> int       :html:`<a id=#_eofmetas-eof_row_num href="./vtf-txb-_buffercomponents-eofmetas#user-content-#_eofmetas-eof_row_num">¶</a>`
 
         The total number of rows.
     

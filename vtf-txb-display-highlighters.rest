@@ -23,7 +23,7 @@ Objects
 =======
 
 
-*class* highlighters.\ :html:`<a id=#highlightadvanced><strong>HighlightAdvanced</strong></a>`\ (HighlighterBase_, `_HighlightTreeAdvanced`_) :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightadvanced">¶</a>`
+*class* highlighters.\ **HighlightAdvanced**\ (HighlighterBase_, `_HighlightTreeAdvanced`_)       :html:`<a id=#highlightadvanced href="./vtf-txb-display-highlighters#user-content-#highlightadvanced">¶</a>`
 
     This highlighter component allows a complex design of the highlighting through a syntax tree.
 
@@ -169,14 +169,14 @@ Objects
     for more information).
         
 
-    :html:`<a id=#highlightadvanced-purge_cache><strong>purge_cache</strong></a>`\ () -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightadvanced-purge_cache">¶</a>`
+    **purge_cache**\ () -> None       :html:`<a id=#highlightadvanced-purge_cache href="./vtf-txb-display-highlighters#user-content-#highlightadvanced-purge_cache">¶</a>`
 
         Clean the cache. The next highlighting of the display is determined from scratch.
 
 
-    *overload* :html:`<a id=#highlightadvanced-settings><strong>settings</strong></a>`\ (\*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *line_end_definition=...*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightadvanced-settings">¶</a>`
+    *overload* **settings**\ (\*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *line_end_definition=...*) -> None       :html:`<a id=#highlightadvanced-settings href="./vtf-txb-display-highlighters#user-content-#highlightadvanced-settings">¶</a>`
 
-    :html:`<a id=#highlightadvanced-settings><strong>settings</strong></a>`\ (\**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightadvanced-settings">¶</a>`
+    **settings**\ (\**\ *kwargs*) -> None       :html:`<a id=#highlightadvanced-settings href="./vtf-txb-display-highlighters#user-content-#highlightadvanced-settings">¶</a>`
     
         Set an upper limit of cached rows over `highlighted_rows_cache_max` (default: 1000) and/or
         the maximum number of segments per row over `highlighted_row_segments_max` (default: 100),
@@ -188,7 +188,7 @@ Objects
 
     
 
-*class* highlighters.\ :html:`<a id=#highlightregex><strong>HighlightRegex</strong></a>`\ (HighlighterBase_, `_HighlightTreeRegex`_) :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightregex">¶</a>`
+*class* highlighters.\ **HighlightRegex**\ (HighlighterBase_, `_HighlightTreeRegex`_)       :html:`<a id=#highlightregex href="./vtf-txb-display-highlighters#user-content-#highlightregex">¶</a>`
 
     This Highlighter component enables the highlighting of individual patterns.
 
@@ -208,14 +208,14 @@ Objects
     for more information).
         
 
-    :html:`<a id=#highlightregex-purge_cache><strong>purge_cache</strong></a>`\ () -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightregex-purge_cache">¶</a>`
+    **purge_cache**\ () -> None       :html:`<a id=#highlightregex-purge_cache href="./vtf-txb-display-highlighters#user-content-#highlightregex-purge_cache">¶</a>`
     
         Clean the cache. The next highlighting of the display is determined from scratch.
             
 
-    *overload* :html:`<a id=#highlightregex-settings><strong>settings</strong></a>`\ (\*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightregex-settings">¶</a>`
+    *overload* **settings**\ (\*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*) -> None       :html:`<a id=#highlightregex-settings href="./vtf-txb-display-highlighters#user-content-#highlightregex-settings">¶</a>`
 
-    :html:`<a id=#highlightregex-settings><strong>settings</strong></a>`\ (\**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlightregex-settings">¶</a>`
+    **settings**\ (\**\ *kwargs*) -> None       :html:`<a id=#highlightregex-settings href="./vtf-txb-display-highlighters#user-content-#highlightregex-settings">¶</a>`
     
         Set an upper limit of cached rows over `highlighted_rows_cache_max` (default: 1000) and/or
         the maximum number of segments per row over `highlighted_row_segments_max` (default: 100),
@@ -225,24 +225,24 @@ Objects
 
 
 
-*class* highlighters.\ :html:`<a id=#highlighterbase><strong>HighlighterBase</strong></a>`\  :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlighterbase">¶</a>`
+*class* highlighters.\ **HighlighterBase**\        :html:`<a id=#highlighterbase href="./vtf-txb-display-highlighters#user-content-#highlighterbase">¶</a>`
 
     The most rudimentary highlighter component of a display, only the tab representations are implemented.
         
 
-    :html:`<a id=#highlighterbase-__bool__><strong>__bool__</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlighterbase-__bool__">¶</a>`
+    **__bool__**\ () -> bool       :html:`<a id=#highlighterbase-__bool__ href="./vtf-txb-display-highlighters#user-content-#highlighterbase-__bool__">¶</a>`
     
         ``False``
     
 
-    *overload* :html:`<a id=#highlighterbase-settings><strong>settings</strong></a>`\ (\*, *vis_tab=...*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlighterbase-settings">¶</a>`
+    *overload* **settings**\ (\*, *vis_tab=...*) -> None       :html:`<a id=#highlighterbase-settings href="./vtf-txb-display-highlighters#user-content-#highlighterbase-settings">¶</a>`
 
-    :html:`<a id=#highlighterbase-settings><strong>settings</strong></a>`\ (\**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlighterbase-settings">¶</a>`
+    **settings**\ (\**\ *kwargs*) -> None       :html:`<a id=#highlighterbase-settings href="./vtf-txb-display-highlighters#user-content-#highlighterbase-settings">¶</a>`
     
         Set the function to convert the relative tab range or convert to blanks when ``None`` is passed.
 
 
-    :html:`<a id=#highlighterbase-suit><strong>suit</strong></a>`\ (*mode*, *leave_active=False*) -> _Suit[HighlighterBase] | _Suit[HighlightRegex] | _Suit[HighlightAdvanced] :html:`<a href="./vtf-txb-display-highlighters#user-content-#highlighterbase-suit">¶</a>`
+    **suit**\ (*mode*, *leave_active=False*) -> _Suit[HighlighterBase] | _Suit[HighlightRegex] | _Suit[HighlightAdvanced]       :html:`<a id=#highlighterbase-suit href="./vtf-txb-display-highlighters#user-content-#highlighterbase-suit">¶</a>`
 
         Return a context manager, for a resource-saving preparation of the highlighter inside the `_Suit`_.
         Leave an active suit when `leave_active` is ``True``.

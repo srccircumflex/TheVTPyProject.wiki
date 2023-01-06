@@ -26,7 +26,7 @@ Objects
 ------------------
 
 
-*class* highlightertree.\ :html:`<a id=#highlighterbranch><strong>HighlighterBranch</strong></a>`\ (`_SyntaxBranch`_) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch">¶</a>`
+*class* highlightertree.\ **HighlighterBranch**\ (`_SyntaxBranch`_)       :html:`<a id=#highlighterbranch href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch">¶</a>`
 
     The object represents a syntax branch of the highlighting.
 
@@ -73,21 +73,21 @@ Objects
         
     :html:`<a id=#highlighterbranch-attributes href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-attributes">_¶</a>`
 
-    :html:`<a id=#highlighterbranch-__init__><strong>__init__</strong></a>`\ (*node_pattern*, *stop_pattern*, \*, *node_sgr_params=None*, *node_sgr_inner=True*, *node_sgr_cellular=True*, *node_priority=True*, *stop_sgr_params=None*, *stop_sgr_inner=True*, *stop_sgr_cellular=True*, *stop_priority=True*, *activate=None*, *multirow=True*, *multiline=False*, *label=None*) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-__init__">¶</a>`
+    **__init__**\ (*node_pattern*, *stop_pattern*, \*, *node_sgr_params=None*, *node_sgr_inner=True*, *node_sgr_cellular=True*, *node_priority=True*, *stop_sgr_params=None*, *stop_sgr_inner=True*, *stop_sgr_cellular=True*, *stop_priority=True*, *activate=None*, *multirow=True*, *multiline=False*, *label=None*)       :html:`<a id=#highlighterbranch-__init__ href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-__init__">¶</a>`
 
 
-    :html:`<a id=#highlighterbranch-add_branch><strong>add_branch</strong></a>`\ (*branch*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-add_branch">¶</a>`
+    **add_branch**\ (*branch*) -> None       :html:`<a id=#highlighterbranch-add_branch href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-add_branch">¶</a>`
     
         Add a ramification to the HighlighterBranch_.
             
     
-    :html:`<a id=#highlighterbranch-add_leaf><strong>add_leaf</strong></a>`\ (*pattern*, *sgr_params*, \*, *sgr_inner=True*, *sgr_cellular=True*, *priority=True*, *label=None*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-add_leaf">¶</a>`
+    **add_leaf**\ (*pattern*, *sgr_params*, \*, *sgr_inner=True*, *sgr_cellular=True*, *priority=True*, *label=None*) -> None       :html:`<a id=#highlighterbranch-add_leaf href="./vtf-txb-display-highlightertree#user-content-#highlighterbranch-add_leaf">¶</a>`
     
         Add a highlight rule to the HighlighterBranch_.
             
 
 
-*class* highlightertree.\ :html:`<a id=#highlighterglobals><strong>HighlighterGlobals</strong></a>`\ (** `_SyntaxGlobals`_\ **) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterglobals">¶</a>`
+*class* highlightertree.\ **HighlighterGlobals**\ (** `_SyntaxGlobals`_\ **)       :html:`<a id=#highlighterglobals href="./vtf-txb-display-highlightertree#user-content-#highlighterglobals">¶</a>`
 
     The container for branch-independent highlight definitions.
 
@@ -125,13 +125,13 @@ Objects
     **leafs**: tuple[tuple[Pattern | str,Callable[ [HighlighterGlobals, Pattern | str, Match, int], HighlighterLeaf], Any], ...]
 
 
-    :html:`<a id=#highlighterglobals-add><strong>add</strong></a>`\ (*pattern*, *sgr_params*, \*, *sgr_inner=True*, *sgr_cellular=True*, *priority=True*, *label=None*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterglobals-add">¶</a>`
+    **add**\ (*pattern*, *sgr_params*, \*, *sgr_inner=True*, *sgr_cellular=True*, *priority=True*, *label=None*) -> None       :html:`<a id=#highlighterglobals-add href="./vtf-txb-display-highlightertree#user-content-#highlighterglobals-add">¶</a>`
     
         Add a globally applicable highlight rule to the HighlighterGlobals_.
 
 
 
-*class* highlightertree.\ :html:`<a id=#highlighterleaf><strong>HighlighterLeaf</strong></a>`\ (`_SyntaxLeaf`_) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#highlighterleaf">¶</a>`
+*class* highlightertree.\ **HighlighterLeaf**\ (`_SyntaxLeaf`_)       :html:`<a id=#highlighterleaf href="./vtf-txb-display-highlightertree#user-content-#highlighterleaf">¶</a>`
 
     The syntax leaf object is generated as the result of a parse by ``_HighlightTree*`` (`_SyntaxTree`_)
     and is used for further automatic processing of the highlighting.
@@ -153,10 +153,10 @@ Objects
 Syntax tree derivatives
 -----------------------
 
-*class* highlightertree.\ :html:`<a id=#_highlighttreeadvanced><strong>_HighlightTreeAdvanced</strong></a>`\ (`_SyntaxTree`_) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced">¶</a>`
+*class* highlightertree.\ **_HighlightTreeAdvanced**\ (`_SyntaxTree`_)       :html:`<a id=#_highlighttreeadvanced href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced">¶</a>`
 
 
-    :html:`<a id=#_highlighttreeadvanced-branch_growing><strong>branch_growing</strong></a>`\ (*string*, *has_end*, *_branches_*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-branch_growing">¶</a>`
+    **branch_growing**\ (*string*, *has_end*, *_branches_*) -> None       :html:`<a id=#_highlighttreeadvanced-branch_growing href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-branch_growing">¶</a>`
     
         This method is executed during the parsing process.
 
@@ -169,12 +169,12 @@ Syntax tree derivatives
             
 
     | *@property*
-    | :html:`<a id=#_highlighttreeadvanced-globals><strong>globals</strong></a>`\ () -> HighlighterGlobals :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-globals">¶</a>`
+    | **globals**\ () -> HighlighterGlobals       :html:`<a id=#_highlighttreeadvanced-globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-globals">¶</a>`
 
         The HighlighterGlobals_.
             
 
-    :html:`<a id=#_highlighttreeadvanced-map_globals><strong>map_globals</strong></a>`\ (*string*, *row*, *_out_*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-map_globals">¶</a>`
+    **map_globals**\ (*string*, *row*, *_out_*) -> None       :html:`<a id=#_highlighttreeadvanced-map_globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-map_globals">¶</a>`
     
         This method is executed during the parsing process.
 
@@ -182,7 +182,7 @@ Syntax tree derivatives
         `_out_` list as HighlighterLeaf_ objects.
             
 
-    :html:`<a id=#_highlighttreeadvanced-map_leafs><strong>map_leafs</strong></a>`\ (*string*, *row*, *has_end*, *_branches_*, *_leaf_out_*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-map_leafs">¶</a>`
+    **map_leafs**\ (*string*, *row*, *has_end*, *_branches_*, *_leaf_out_*) -> None       :html:`<a id=#_highlighttreeadvanced-map_leafs href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-map_leafs">¶</a>`
     
         This method is executed during the parsing process.
 
@@ -195,48 +195,48 @@ Syntax tree derivatives
         the ``root`` is the current ``HighlighterBranch``.
             
 
-    :html:`<a id=#_highlighttreeadvanced-purge_globals><strong>purge_globals</strong></a>`\ () -> HighlighterGlobals :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-purge_globals">¶</a>`
+    **purge_globals**\ () -> HighlighterGlobals       :html:`<a id=#_highlighttreeadvanced-purge_globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-purge_globals">¶</a>`
     
         Reinitialize the current HighlighterGlobals_.
             
 
-    :html:`<a id=#_highlighttreeadvanced-purge_root><strong>purge_root</strong></a>`\ () -> HighlighterBranch :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-purge_root">¶</a>`
+    **purge_root**\ () -> HighlighterBranch       :html:`<a id=#_highlighttreeadvanced-purge_root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-purge_root">¶</a>`
     
         Reinitialize the current HighlighterBranch_.
             
 
     | *@property*
-    | :html:`<a id=#_highlighttreeadvanced-root><strong>root</strong></a>`\ () -> HighlighterBranch :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-root">¶</a>`
+    | **root**\ () -> HighlighterBranch       :html:`<a id=#_highlighttreeadvanced-root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-root">¶</a>`
     
         The root-`HighlighterBranch`_.
             
 
-    :html:`<a id=#_highlighttreeadvanced-set_globals><strong>set_globals</strong></a>`\ (*__new_globals*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-set_globals">¶</a>`
+    **set_globals**\ (*__new_globals*) -> None       :html:`<a id=#_highlighttreeadvanced-set_globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-set_globals">¶</a>`
     
         Set the HighlighterGlobals_.
             
 
-    :html:`<a id=#_highlighttreeadvanced-set_root><strong>set_root</strong></a>`\ (*__new_root*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-set_root">¶</a>`
+    **set_root**\ (*__new_root*) -> None       :html:`<a id=#_highlighttreeadvanced-set_root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-set_root">¶</a>`
     
         Set the HighlighterBranch_.
             
 
 
-*class* highlightertree.\ :html:`<a id=#_highlighttreeregex><strong>_HighlightTreeRegex</strong></a>`\ (`_SyntaxTree`_) :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex">¶</a>`
+*class* highlightertree.\ **_HighlightTreeRegex**\ (`_SyntaxTree`_)       :html:`<a id=#_highlighttreeregex href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex">¶</a>`
 
 
-    :html:`<a id=#_highlighttreeregex-branch_growing><strong>branch_growing</strong></a>`\ (\*\ *args*, \**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-branch_growing">¶</a>`
+    **branch_growing**\ (\*\ *args*, \**\ *kwargs*) -> None       :html:`<a id=#_highlighttreeregex-branch_growing href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-branch_growing">¶</a>`
     
         Raises AttributeError.
     
 
     | *@property*
-    | :html:`<a id=#_highlighttreeregex-globals><strong>globals</strong></a>`\ () -> HighlighterGlobals :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-globals">¶</a>`
+    | **globals**\ () -> HighlighterGlobals       :html:`<a id=#_highlighttreeregex-globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-globals">¶</a>`
     
         The HighlighterGlobals_.
             
 
-    :html:`<a id=#_highlighttreeregex-map_globals><strong>map_globals</strong></a>`\ (*string*, *row*, *_out_*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-map_globals">¶</a>`
+    **map_globals**\ (*string*, *row*, *_out_*) -> None       :html:`<a id=#_highlighttreeregex-map_globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-map_globals">¶</a>`
 
         This method is executed during the parsing process.
 
@@ -244,38 +244,38 @@ Syntax tree derivatives
         HighlighterLeaf_ objects.
             
 
-    :html:`<a id=#_highlighttreeregex-map_leafs><strong>map_leafs</strong></a>`\ (\*\ *args*, \**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-map_leafs">¶</a>`
+    **map_leafs**\ (\*\ *args*, \**\ *kwargs*) -> None       :html:`<a id=#_highlighttreeregex-map_leafs href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-map_leafs">¶</a>`
     
         Raises AttributeError.
     
 
-    :html:`<a id=#_highlighttreeregex-map_tree><strong>map_tree</strong></a>`\ (\*\ *args*, \**\ *kwargs*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-map_tree">¶</a>`
+    **map_tree**\ (\*\ *args*, \**\ *kwargs*) -> None       :html:`<a id=#_highlighttreeregex-map_tree href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-map_tree">¶</a>`
     
         Raises AttributeError.
     
 
-    :html:`<a id=#_highlighttreeregex-purge_globals><strong>purge_globals</strong></a>`\ () -> HighlighterGlobals :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-purge_globals">¶</a>`
+    **purge_globals**\ () -> HighlighterGlobals       :html:`<a id=#_highlighttreeregex-purge_globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-purge_globals">¶</a>`
     
         Reinitialize the current HighlighterGlobals_.
             
 
-    :html:`<a id=#_highlighttreeregex-purge_root><strong>purge_root</strong></a>`\ () -> _SyntaxBranch :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-purge_root">¶</a>`
+    **purge_root**\ () -> _SyntaxBranch       :html:`<a id=#_highlighttreeregex-purge_root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-purge_root">¶</a>`
     
         Raises AttributeError.
     
 
     | *@property*
-    | :html:`<a id=#_highlighttreeregex-root><strong>root</strong></a>`\ () -> _SyntaxBranch :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-root">¶</a>`
+    | **root**\ () -> _SyntaxBranch       :html:`<a id=#_highlighttreeregex-root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-root">¶</a>`
     
         Raises AttributeError.
     
 
-    :html:`<a id=#_highlighttreeregex-set_globals><strong>set_globals</strong></a>`\ (*__new_globals*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-set_globals">¶</a>`
+    **set_globals**\ (*__new_globals*) -> None       :html:`<a id=#_highlighttreeregex-set_globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-set_globals">¶</a>`
     
         Set the HighlighterGlobals_.
             
 
-    :html:`<a id=#_highlighttreeregex-set_root><strong>set_root</strong></a>`\ (*__new_root*) -> None :html:`<a href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-set_root">¶</a>`
+    **set_root**\ (*__new_root*) -> None       :html:`<a id=#_highlighttreeregex-set_root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-set_root">¶</a>`
     
         Raises AttributeError.
 

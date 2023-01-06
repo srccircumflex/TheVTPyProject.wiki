@@ -10,7 +10,7 @@ eval
 ####
 
 
-eval.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Char | Key | Mouse | Reply | Type[Char | Key | Mouse | Reply] :html:`<a href="./vtf-iodata-eval#user-content-#eval">¶</a>`
+eval.\ **Eval**\ (*x*) -> Char | Key | Mouse | Reply | Type[Char | Key | Mouse | Reply]       :html:`<a id=#eval href="./vtf-iodata-eval#user-content-#eval">¶</a>`
 
     The central Eval function.
     Returns the input type or the object from a representational string.
@@ -20,9 +20,9 @@ eval.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Char | Key | Mous
     
 
 
-*class* eval.\ :html:`<a id=#basickeycomp><strong>BasicKeyComp</strong></a>` :html:`<a href="./vtf-iodata-eval#user-content-#basickeycomp">¶</a>`
+*class* eval.\ **BasicKeyComp**       :html:`<a id=#basickeycomp href="./vtf-iodata-eval#user-content-#basickeycomp">¶</a>`
 
-    *class* eval.\ :html:`<a id=#basickeycomp-navkeys><strong>NavKeys</strong></a>` :html:`<a href="./vtf-iodata-eval#user-content-#basickeycomp-navkeys">¶</a>`
+    *class* eval.\ **NavKeys**       :html:`<a id=#basickeycomp-navkeys href="./vtf-iodata-eval#user-content-#basickeycomp-navkeys">¶</a>`
 
 
 ****

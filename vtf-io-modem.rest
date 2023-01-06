@@ -22,7 +22,7 @@ Objects
 =======
 
 
-*class* modem.\ :html:`<a id=#inputmodem><strong>InputModem</strong></a>`\ (Input) :html:`<a href="./vtf-io-modem#user-content-#inputmodem">¶</a>`
+*class* modem.\ **InputModem**\ (Input)       :html:`<a id=#inputmodem href="./vtf-io-modem#user-content-#inputmodem">¶</a>`
 
     ``Input`` type as an overall concept for processing inputs via stdin.
 
@@ -38,10 +38,10 @@ Objects
     **__binder__**: Binder
 
 
-    :html:`<a id=#inputmodem-__init__><strong>__init__</strong></a>`\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *mod=True*, *find_all_bindings=False*, *find_instance_bindings_only=False*, *find_class_bindings_first=False*, *use_alter_bindings=False*) :html:`<a href="./vtf-io-modem#user-content-#inputmodem-__init__">¶</a>`
+    **__init__**\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *mod=True*, *find_all_bindings=False*, *find_instance_bindings_only=False*, *find_class_bindings_first=False*, *use_alter_bindings=False*)       :html:`<a id=#inputmodem-__init__ href="./vtf-io-modem#user-content-#inputmodem-__init__">¶</a>`
     
 
-    :html:`<a id=#inputmodem-run><strong>run</strong></a>`\ () -> None :html:`<a href="./vtf-io-modem#user-content-#inputmodem-run">¶</a>`
+    **run**\ () -> None       :html:`<a id=#inputmodem-run href="./vtf-io-modem#user-content-#inputmodem-run">¶</a>`
 
         Read with or without blocking (``self.t_block``) while ``self.t_keepalive`` is ``True`` and send the
         objects to the binder. Wait ``self.t_smoothness`` seconds in an iteration if ``self.t_block`` is ``False``.
@@ -50,7 +50,7 @@ Objects
 
     
 
-    :html:`<a id=#inputmodem-send><strong>send</strong></a>`\ (*block=False*) -> bool :html:`<a href="./vtf-io-modem#user-content-#inputmodem-send">¶</a>`
+    **send**\ (*block=False*) -> bool       :html:`<a id=#inputmodem-send href="./vtf-io-modem#user-content-#inputmodem-send">¶</a>`
 
         Read with or without `block`\ ing and send the object to the binder.
 
@@ -58,7 +58,7 @@ Objects
             
 
 
-*class* modem.\ :html:`<a id=#inputsupermodem><strong>InputSuperModem</strong></a>`\ (InputSuper) :html:`<a href="./vtf-io-modem#user-content-#inputsupermodem">¶</a>`
+*class* modem.\ **InputSuperModem**\ (InputSuper)       :html:`<a id=#inputsupermodem href="./vtf-io-modem#user-content-#inputsupermodem">¶</a>`
 
     ``InputSuper`` type as an overall concept for processing inputs via stdin.
 
@@ -74,10 +74,10 @@ Objects
     **__binder__**: Binder
 
 
-    :html:`<a id=#inputsupermodem-__init__><strong>__init__</strong></a>`\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *manual_esc_tt=.8*, *manual_esc_finals=(0xa, 0xd, 0x1b)*, *find_all_bindings=False*, *find_instance_bindings_only=False*, *find_class_bindings_first=False*, *use_alter_bindings=False*) :html:`<a href="./vtf-io-modem#user-content-#inputsupermodem-__init__">¶</a>`
+    **__init__**\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *manual_esc_tt=.8*, *manual_esc_finals=(0xa, 0xd, 0x1b)*, *find_all_bindings=False*, *find_instance_bindings_only=False*, *find_class_bindings_first=False*, *use_alter_bindings=False*)       :html:`<a id=#inputsupermodem-__init__ href="./vtf-io-modem#user-content-#inputsupermodem-__init__">¶</a>`
 
 
-    :html:`<a id=#inputsupermodem-run><strong>run</strong></a>`\ () -> None :html:`<a href="./vtf-io-modem#user-content-#inputsupermodem-run">¶</a>`
+    **run**\ () -> None       :html:`<a id=#inputsupermodem-run href="./vtf-io-modem#user-content-#inputsupermodem-run">¶</a>`
 
         Read with or without blocking (``self.t_block``) while ``self.t_keepalive`` is ``True`` and send the
         objects to the binder. Wait ``self.t_smoothness`` seconds in an iteration if ``self.t_block`` is ``False``.
@@ -87,7 +87,7 @@ Objects
         Recognize and supervise manual input of esc.
 
 
-    :html:`<a id=#inputsupermodem-send><strong>send</strong></a>`\ (*block=False*) -> bool :html:`<a href="./vtf-io-modem#user-content-#inputsupermodem-send">¶</a>`
+    **send**\ (*block=False*) -> bool       :html:`<a id=#inputsupermodem-send href="./vtf-io-modem#user-content-#inputsupermodem-send">¶</a>`
 
         Read with or without `block`\ ing and send the object to the binder.
 
@@ -95,7 +95,7 @@ Objects
 
 
 
-*class* modem.\ :html:`<a id=#inputrouter><strong>InputRouter</strong></a>`\ (Thread) :html:`<a href="./vtf-io-modem#user-content-#inputrouter">¶</a>`
+*class* modem.\ **InputRouter**\ (Thread)       :html:`<a id=#inputrouter href="./vtf-io-modem#user-content-#inputrouter">¶</a>`
 
     This object offers a central handling for several InputModem_ | InputSuperModem_ objects.
 
@@ -123,12 +123,12 @@ Objects
 
     **t_smoothness**: float
 
-    :html:`<a id=#inputrouter-__contains__><strong>__contains__</strong></a>`\ (*entry*) -> bool :html:`<a href="./vtf-io-modem#user-content-#inputrouter-__contains__">¶</a>`
+    **__contains__**\ (*entry*) -> bool       :html:`<a id=#inputrouter-__contains__ href="./vtf-io-modem#user-content-#inputrouter-__contains__">¶</a>`
     
         ``entry in table``
     
 
-    :html:`<a id=#inputrouter-__delitem__><strong>__delitem__</strong></a>`\ (*entry*) -> None :html:`<a href="./vtf-io-modem#user-content-#inputrouter-__delitem__">¶</a>`
+    **__delitem__**\ (*entry*) -> None       :html:`<a id=#inputrouter-__delitem__ href="./vtf-io-modem#user-content-#inputrouter-__delitem__">¶</a>`
     
         ``del router[modem entry]``
     
@@ -136,7 +136,7 @@ Objects
             - KeyError(entry)
 
 
-    :html:`<a id=#inputrouter-__getitem__><strong>__getitem__</strong></a>`\ (*entry*) -> InputModem | InputSuperModem :html:`<a href="./vtf-io-modem#user-content-#inputrouter-__getitem__">¶</a>`
+    **__getitem__**\ (*entry*) -> InputModem | InputSuperModem       :html:`<a id=#inputrouter-__getitem__ href="./vtf-io-modem#user-content-#inputrouter-__getitem__">¶</a>`
 
         ``modem = router[modem entry]``
 
@@ -144,18 +144,18 @@ Objects
             - KeyError(entry)
 
 
-    :html:`<a id=#inputrouter-__init__><strong>__init__</strong></a>`\ (*thread_smoothness=.03*, *thread_block=False*, \**\ *modems*) :html:`<a href="./vtf-io-modem#user-content-#inputrouter-__init__">¶</a>`
+    **__init__**\ (*thread_smoothness=.03*, *thread_block=False*, \**\ *modems*)       :html:`<a id=#inputrouter-__init__ href="./vtf-io-modem#user-content-#inputrouter-__init__">¶</a>`
     
         The thread loop can be slowed down for a smoother run over `thread_smoothness`. If `thread_block` is
         ``True``, this parameter is ignored and blocking read from stdin is enabled.
 
 
-    :html:`<a id=#inputrouter-__setitem__><strong>__setitem__</strong></a>`\ (*entry*, *modem*) -> None :html:`<a href="./vtf-io-modem#user-content-#inputrouter-__setitem__">¶</a>`
+    **__setitem__**\ (*entry*, *modem*) -> None       :html:`<a id=#inputrouter-__setitem__ href="./vtf-io-modem#user-content-#inputrouter-__setitem__">¶</a>`
     
         ``router[modem entry] = modem``
     
 
-    :html:`<a id=#inputrouter-add_table_entry><strong>add_table_entry</strong></a>`\ (*entry*, *modem*) -> None :html:`<a href="./vtf-io-modem#user-content-#inputrouter-add_table_entry">¶</a>`
+    **add_table_entry**\ (*entry*, *modem*) -> None       :html:`<a id=#inputrouter-add_table_entry href="./vtf-io-modem#user-content-#inputrouter-add_table_entry">¶</a>`
     
         Add a table entry.
 
@@ -163,61 +163,61 @@ Objects
             - KeyError(entry): entry is already set
             
 
-    :html:`<a id=#inputrouter-entries><strong>entries</strong></a>`\ () -> Iterable[Hashable] :html:`<a href="./vtf-io-modem#user-content-#inputrouter-entries">¶</a>`
+    **entries**\ () -> Iterable[Hashable]       :html:`<a id=#inputrouter-entries href="./vtf-io-modem#user-content-#inputrouter-entries">¶</a>`
     
         ``Iterable[entry keys]``
     
 
-    :html:`<a id=#inputrouter-modems><strong>modems</strong></a>`\ () -> Iterable[InputModem | InputSuperModem] :html:`<a href="./vtf-io-modem#user-content-#inputrouter-modems">¶</a>`
+    **modems**\ () -> Iterable[InputModem | InputSuperModem]       :html:`<a id=#inputrouter-modems href="./vtf-io-modem#user-content-#inputrouter-modems">¶</a>`
     
         ``Iterable[modems]``
     
 
-    :html:`<a id=#inputrouter-pop_table_entry><strong>pop_table_entry</strong></a>`\ (*entry*) -> InputModem | InputSuperModem | None :html:`<a href="./vtf-io-modem#user-content-#inputrouter-pop_table_entry">¶</a>`
+    **pop_table_entry**\ (*entry*) -> InputModem | InputSuperModem | None       :html:`<a id=#inputrouter-pop_table_entry href="./vtf-io-modem#user-content-#inputrouter-pop_table_entry">¶</a>`
 
         Pop an entry from the table. Returns the modem entry or ``None``.
 
 
-    :html:`<a id=#inputrouter-run><strong>run</strong></a>`\ () -> None :html:`<a href="./vtf-io-modem#user-content-#inputrouter-run">¶</a>`
+    **run**\ () -> None       :html:`<a id=#inputrouter-run href="./vtf-io-modem#user-content-#inputrouter-run">¶</a>`
 
         Process inputs from stdin [ in blocking mode (``self.t_block``) ] by the modem defined as ``current_modem``
         while ``self.t_keepalive`` is ``True`` . Wait ``self.t_smoothness`` seconds in an iteration if ``self.t_block``
         is ``False``.
     
 
-    :html:`<a id=#inputrouter-send><strong>send</strong></a>`\ (*block=False*) -> bool :html:`<a href="./vtf-io-modem#user-content-#inputrouter-send">¶</a>`
+    **send**\ (*block=False*) -> bool       :html:`<a id=#inputrouter-send href="./vtf-io-modem#user-content-#inputrouter-send">¶</a>`
     
         Process an input from stdin by the ``current_modem`` [ in `block`\ ing mode ].
     
 
-    :html:`<a id=#inputrouter-set_table_entry><strong>set_table_entry</strong></a>`\ (*entry*, *modem*) -> None :html:`<a href="./vtf-io-modem#user-content-#inputrouter-set_table_entry">¶</a>`
+    **set_table_entry**\ (*entry*, *modem*) -> None       :html:`<a id=#inputrouter-set_table_entry href="./vtf-io-modem#user-content-#inputrouter-set_table_entry">¶</a>`
     
         Set a table entry.
     
 
-    :html:`<a id=#inputrouter-setdefault_table_entry><strong>setdefault_table_entry</strong></a>`\ (*entry*, *modem*) -> bool :html:`<a href="./vtf-io-modem#user-content-#inputrouter-setdefault_table_entry">¶</a>`
+    **setdefault_table_entry**\ (*entry*, *modem*) -> bool       :html:`<a id=#inputrouter-setdefault_table_entry href="./vtf-io-modem#user-content-#inputrouter-setdefault_table_entry">¶</a>`
     
         Set default table entry.
 
         Returns whether the entry was free and modem was thus set.
             
 
-    :html:`<a id=#inputrouter-start><strong>start</strong></a>`\ (\*, *daemon=True*) -> None :html:`<a href="./vtf-io-modem#user-content-#inputrouter-start">¶</a>`
+    **start**\ (\*, *daemon=True*) -> None       :html:`<a id=#inputrouter-start href="./vtf-io-modem#user-content-#inputrouter-start">¶</a>`
     
         [Re-]Start the thread [ as `daemon` ].
     
 
-    :html:`<a id=#inputrouter-stop><strong>stop</strong></a>`\ () -> None :html:`<a href="./vtf-io-modem#user-content-#inputrouter-stop">¶</a>`
+    **stop**\ () -> None       :html:`<a id=#inputrouter-stop href="./vtf-io-modem#user-content-#inputrouter-stop">¶</a>`
     
         Stop the thread loop in ``self.run``.
     
 
-    :html:`<a id=#inputrouter-switch_gate><strong>switch_gate</strong></a>`\ (*entry*) -> None :html:`<a href="./vtf-io-modem#user-content-#inputrouter-switch_gate">¶</a>`
+    **switch_gate**\ (*entry*) -> None       :html:`<a id=#inputrouter-switch_gate href="./vtf-io-modem#user-content-#inputrouter-switch_gate">¶</a>`
     
         set ``current_modem``
     
 
-    :html:`<a id=#inputrouter-table_items><strong>table_items</strong></a>`\ () -> Iterable[tuple[Hashable, InputModem | InputSuperModem]] :html:`<a href="./vtf-io-modem#user-content-#inputrouter-table_items">¶</a>`
+    **table_items**\ () -> Iterable[tuple[Hashable, InputModem | InputSuperModem]]       :html:`<a id=#inputrouter-table_items href="./vtf-io-modem#user-content-#inputrouter-table_items">¶</a>`
     
         ``Iterable[(entry key, modem)]``
     

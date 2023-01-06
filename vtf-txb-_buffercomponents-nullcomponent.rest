@@ -11,82 +11,82 @@ nullcomponent
 
 
 
-*class* nullcomponent.\ :html:`<a id=#_nullcomponent><strong>_NullComponent</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent">¶</a>`
+*class* nullcomponent.\ **_NullComponent**\        :html:`<a id=#_nullcomponent href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent">¶</a>`
 
     This object is used as a NULL object if an optional component in the TextBuffer_ is not active.
 
     **INFO:** Python console of PyCharm could hang on chained call.
         
 
-    :html:`<a id=#_nullcomponent-__abs__><strong>__abs__</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__abs__">¶</a>`
+    **__abs__**\ () -> int       :html:`<a id=#_nullcomponent-__abs__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__abs__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__add__><strong>__add__</strong></a>`\ (*other*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__add__">¶</a>`
+    **__add__**\ (*other*) -> Any       :html:`<a id=#_nullcomponent-__add__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__add__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__and__><strong>__and__</strong></a>`\ (*other*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__and__">¶</a>`
+    **__and__**\ (*other*) -> Any       :html:`<a id=#_nullcomponent-__and__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__and__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__bool__><strong>__bool__</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__bool__">¶</a>`
+    **__bool__**\ () -> bool       :html:`<a id=#_nullcomponent-__bool__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__bool__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__bytes__><strong>__bytes__</strong></a>`\ () -> bytes :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__bytes__">¶</a>`
+    **__bytes__**\ () -> bytes       :html:`<a id=#_nullcomponent-__bytes__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__bytes__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__call__><strong>__call__</strong></a>`\ (\*\ *args*, \**\ *kwargs*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__call__">¶</a>`
+    **__call__**\ (\*\ *args*, \**\ *kwargs*) -> Any       :html:`<a id=#_nullcomponent-__call__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__call__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__contains__><strong>__contains__</strong></a>`\ (*item*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__contains__">¶</a>`
+    **__contains__**\ (*item*) -> bool       :html:`<a id=#_nullcomponent-__contains__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__contains__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__delattr__><strong>__delattr__</strong></a>`\ (*name*) -> None :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__delattr__">¶</a>`
+    **__delattr__**\ (*name*) -> None       :html:`<a id=#_nullcomponent-__delattr__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__delattr__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__enter__><strong>__enter__</strong></a>`\ () -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__enter__">¶</a>`
+    **__enter__**\ () -> Any       :html:`<a id=#_nullcomponent-__enter__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__enter__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__eq__><strong>__eq__</strong></a>`\ (*o*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__eq__">¶</a>`
+    **__eq__**\ (*o*) -> bool       :html:`<a id=#_nullcomponent-__eq__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__eq__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__exit__><strong>__exit__</strong></a>`\ (*exc_type*, *exc_val*, *exc_tb*) -> None :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__exit__">¶</a>`
+    **__exit__**\ (*exc_type*, *exc_val*, *exc_tb*) -> None       :html:`<a id=#_nullcomponent-__exit__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__exit__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__ge__><strong>__ge__</strong></a>`\ (*other*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__ge__">¶</a>`
+    **__ge__**\ (*other*) -> bool       :html:`<a id=#_nullcomponent-__ge__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__ge__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__getattr__><strong>__getattr__</strong></a>`\ (*item*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__getattr__">¶</a>`
+    **__getattr__**\ (*item*) -> Any       :html:`<a id=#_nullcomponent-__getattr__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__getattr__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__getattribute__><strong>__getattribute__</strong></a>`\ (*item*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__getattribute__">¶</a>`
+    **__getattribute__**\ (*item*) -> Any       :html:`<a id=#_nullcomponent-__getattribute__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__getattribute__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__getitem__><strong>__getitem__</strong></a>`\ (*item*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__getitem__">¶</a>`
+    **__getitem__**\ (*item*) -> Any       :html:`<a id=#_nullcomponent-__getitem__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__getitem__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__gt__><strong>__gt__</strong></a>`\ (*other*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__gt__">¶</a>`
+    **__gt__**\ (*other*) -> bool       :html:`<a id=#_nullcomponent-__gt__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__gt__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__hash__><strong>__hash__</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__hash__">¶</a>`
+    **__hash__**\ () -> int       :html:`<a id=#_nullcomponent-__hash__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__hash__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__int__><strong>__int__</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__int__">¶</a>`
+    **__int__**\ () -> int       :html:`<a id=#_nullcomponent-__int__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__int__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__iter__><strong>__iter__</strong></a>`\ () -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__iter__">¶</a>`
+    **__iter__**\ () -> Any       :html:`<a id=#_nullcomponent-__iter__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__iter__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__le__><strong>__le__</strong></a>`\ (*other*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__le__">¶</a>`
+    **__le__**\ (*other*) -> bool       :html:`<a id=#_nullcomponent-__le__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__le__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__len__><strong>__len__</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__len__">¶</a>`
+    **__len__**\ () -> int       :html:`<a id=#_nullcomponent-__len__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__len__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__lt__><strong>__lt__</strong></a>`\ (*other*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__lt__">¶</a>`
+    **__lt__**\ (*other*) -> bool       :html:`<a id=#_nullcomponent-__lt__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__lt__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__ne__><strong>__ne__</strong></a>`\ (*o*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__ne__">¶</a>`
+    **__ne__**\ (*o*) -> bool       :html:`<a id=#_nullcomponent-__ne__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__ne__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__next__><strong>__next__</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__next__">¶</a>`
+    **__next__**\ () -> None       :html:`<a id=#_nullcomponent-__next__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__next__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__or__><strong>__or__</strong></a>`\ (*other*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__or__">¶</a>`
+    **__or__**\ (*other*) -> Any       :html:`<a id=#_nullcomponent-__or__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__or__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__radd__><strong>__radd__</strong></a>`\ (*other*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__radd__">¶</a>`
+    **__radd__**\ (*other*) -> Any       :html:`<a id=#_nullcomponent-__radd__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__radd__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__rand__><strong>__rand__</strong></a>`\ (*other*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__rand__">¶</a>`
+    **__rand__**\ (*other*) -> Any       :html:`<a id=#_nullcomponent-__rand__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__rand__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__reversed__><strong>__reversed__</strong></a>`\ () -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__reversed__">¶</a>`
+    **__reversed__**\ () -> Any       :html:`<a id=#_nullcomponent-__reversed__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__reversed__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__ror__><strong>__ror__</strong></a>`\ (*other*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__ror__">¶</a>`
+    **__ror__**\ (*other*) -> Any       :html:`<a id=#_nullcomponent-__ror__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__ror__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__rsub__><strong>__rsub__</strong></a>`\ (*other*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__rsub__">¶</a>`
+    **__rsub__**\ (*other*) -> Any       :html:`<a id=#_nullcomponent-__rsub__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__rsub__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__rxor__><strong>__rxor__</strong></a>`\ (*other*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__rxor__">¶</a>`
+    **__rxor__**\ (*other*) -> Any       :html:`<a id=#_nullcomponent-__rxor__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__rxor__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__setattr__><strong>__setattr__</strong></a>`\ (*name*, *value*) -> None :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__setattr__">¶</a>`
+    **__setattr__**\ (*name*, *value*) -> None       :html:`<a id=#_nullcomponent-__setattr__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__setattr__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__str__><strong>__str__</strong></a>`\ () -> str :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__str__">¶</a>`
+    **__str__**\ () -> str       :html:`<a id=#_nullcomponent-__str__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__str__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__sub__><strong>__sub__</strong></a>`\ (*other*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__sub__">¶</a>`
+    **__sub__**\ (*other*) -> Any       :html:`<a id=#_nullcomponent-__sub__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__sub__">¶</a>`
 
-    :html:`<a id=#_nullcomponent-__xor__><strong>__xor__</strong></a>`\ (*other*) -> Any :html:`<a href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__xor__">¶</a>`
+    **__xor__**\ (*other*) -> Any       :html:`<a id=#_nullcomponent-__xor__ href="./vtf-txb-_buffercomponents-nullcomponent#user-content-#_nullcomponent-__xor__">¶</a>`
 
 
 

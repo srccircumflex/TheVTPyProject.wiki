@@ -10,7 +10,7 @@ trimmer
 #######
 
 
-*class* trimmer.\ :html:`<a id=#_trimmer><strong>_Trimmer</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer">¶</a>`
+*class* trimmer.\ **_Trimmer**\        :html:`<a id=#_trimmer href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer">¶</a>`
 
     Optional Buffer Component for limiting the number of `_Row`_'s in the TextBuffer_.
 
@@ -101,7 +101,7 @@ trimmer
     **morph**: Literal["swp", "res", "drp"]
 
 
-    :html:`<a id=#_trimmer-__call__><strong>__call__</strong></a>`\ () -> tuple[list[list[_Row]], list[list[_Row]]] | None :html:`<a href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__call__">¶</a>`
+    **__call__**\ () -> tuple[list[list[_Row]], list[list[_Row]]] | None       :html:`<a id=#_trimmer-__call__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__call__">¶</a>`
 
         Automation. Execute the trim.
 
@@ -111,16 +111,16 @@ trimmer
         )  | ``None``
             
 
-    *overload* :html:`<a id=#_trimmer-__init__><strong>__init__</strong></a>`\ (*__buffer__*, *rows_max*, \*, *drop__dump*, *drop__chunk_size*, *drop__keep_top_row_size=False*, *drop__poll=lambda: (None, None, None, None)*, *drop__demand=lambda: (None, None, None, None)*) :html:`<a href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__init__">¶</a>`
+    *overload* **__init__**\ (*__buffer__*, *rows_max*, \*, *drop__dump*, *drop__chunk_size*, *drop__keep_top_row_size=False*, *drop__poll=lambda: (None, None, None, None)*, *drop__demand=lambda: (None, None, None, None)*)       :html:`<a id=#_trimmer-__init__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__init__">¶</a>`
 
-    *overload* :html:`<a id=#_trimmer-__init__><strong>__init__</strong></a>`\ (*__buffer__*, *rows_max*, \*, *restrictive*, *restrictive__last_row_maxsize=None*) :html:`<a href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__init__">¶</a>`
+    *overload* **__init__**\ (*__buffer__*, *rows_max*, \*, *restrictive*, *restrictive__last_row_maxsize=None*)       :html:`<a id=#_trimmer-__init__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__init__">¶</a>`
     
-    *overload* :html:`<a id=#_trimmer-__init__><strong>__init__</strong></a>`\ (*__buffer__*, *rows_max*, \*, *swap__chunk_size*, *swap__keep_top_row_size=False*) :html:`<a href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__init__">¶</a>`
+    *overload* **__init__**\ (*__buffer__*, *rows_max*, \*, *swap__chunk_size*, *swap__keep_top_row_size=False*)       :html:`<a id=#_trimmer-__init__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__init__">¶</a>`
     
-    :html:`<a id=#_trimmer-__init__><strong>__init__</strong></a>`\ (*__buffer__*, *rows_max*, \*, *drop__dump=None*, *drop__chunk_size=None*, *drop__keep_top_row_size=False*, *drop__poll=lambda: (None, None, None, None)*, *drop__demand=lambda: (None, None, None, None)*, *restrictive=None*, *restrictive__last_row_maxsize=None*, *swap__chunk_size=None*, *swap__keep_top_row_size=None*) :html:`<a href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__init__">¶</a>`
+    **__init__**\ (*__buffer__*, *rows_max*, \*, *drop__dump=None*, *drop__chunk_size=None*, *drop__keep_top_row_size=False*, *drop__poll=lambda: (None, None, None, None)*, *drop__demand=lambda: (None, None, None, None)*, *restrictive=None*, *restrictive__last_row_maxsize=None*, *swap__chunk_size=None*, *swap__keep_top_row_size=None*)       :html:`<a id=#_trimmer-__init__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__init__">¶</a>`
 
 
-    :html:`<a id=#_trimmer-action__demand__><strong>action__demand__</strong></a>`\ () -> tuple[list[list[_Row]] | None, list[list[_Row]] | None, int | None, int | None] :html:`<a href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-action__demand__">¶</a>`
+    **action__demand__**\ () -> tuple[list[list[_Row]] | None, list[list[_Row]] | None, int | None, int | None]       :html:`<a id=#_trimmer-action__demand__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-action__demand__">¶</a>`
 
         Should return: (
             - `<`\ `_Row`_\ `chunk's cut from top>` | ``None``,
@@ -130,7 +130,7 @@ trimmer
         )
 
 
-    :html:`<a id=#_trimmer-action__poll__><strong>action__poll__</strong></a>`\ () -> tuple[list[list[_Row]] | None, list[list[_Row]] | None, int | None, int | None] :html:`<a href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-action__poll__">¶</a>`
+    **action__poll__**\ () -> tuple[list[list[_Row]] | None, list[list[_Row]] | None, int | None, int | None]       :html:`<a id=#_trimmer-action__poll__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-action__poll__">¶</a>`
 
         Should return: (
             - `<`\ `_Row`_\ `chunk's cut from top>` | ``None``,
@@ -140,7 +140,7 @@ trimmer
         )
             
 
-    :html:`<a id=#_trimmer-sizing><strong>sizing</strong></a>`\ (\*, *adjust_buffer=True*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-sizing">¶</a>`
+    **sizing**\ (\*, *adjust_buffer=True*) -> bool       :html:`<a id=#_trimmer-sizing href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-sizing">¶</a>`
     
         Perform the sizing for the special rows in the current buffer according to the parametrization.
 
@@ -150,7 +150,7 @@ trimmer
             
     
 
-    :html:`<a id=#_trimmer-suit><strong>suit</strong></a>`\ (*all_=True*, \*, *_trim=True*, *_call=True*, *_fill=True*, *leave_active=False*) -> _Suit[_Trimmer] :html:`<a href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-suit">¶</a>`
+    **suit**\ (*all_=True*, \*, *_trim=True*, *_call=True*, *_fill=True*, *leave_active=False*) -> _Suit[_Trimmer]       :html:`<a id=#_trimmer-suit href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-suit">¶</a>`
 
         Create a context manager to selectively disable trimmer interfaces within the suit (by default all are active).
 

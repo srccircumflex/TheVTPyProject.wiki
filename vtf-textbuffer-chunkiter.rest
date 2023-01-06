@@ -10,7 +10,7 @@ chunkiter
 #########
 
 
-*class* chunkiter.\ :html:`<a id=#chunkiter><strong>ChunkIter</strong></a>`\ (Reversible) :html:`<a href="./vtf-textbuffer-chunkiter#user-content-#chunkiter">¶</a>`
+*class* chunkiter.\ **ChunkIter**\ (Reversible)       :html:`<a id=#chunkiter href="./vtf-textbuffer-chunkiter#user-content-#chunkiter">¶</a>`
 
     **[ ADVANCED USAGE ]**
 
@@ -73,7 +73,7 @@ chunkiter
         
     :html:`<a id=#chunkiter-attributes href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-attributes">_¶</a>`
 
-    *class* :html:`<a id=#chunkiter-parsedcoords><strong>ParsedCoords</strong></a>`\ (OrderedDict) :html:`<a href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-parsedcoords">¶</a>`
+    *class* **ParsedCoords**\ (OrderedDict)       :html:`<a id=#chunkiter-parsedcoords href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-parsedcoords">¶</a>`
 
         The adjusted ranges for a chunk are stored as a list or ``None`` under the chunk position number. If a
         coordinate spans multiple chunks, the original is stored in the adjusted values of the first affected chunk,
@@ -89,20 +89,20 @@ chunkiter
     **parsed_coords**: ParsedCoords[int | None, list[int] | list[list[int, int]] | None]
 
 
-    :html:`<a id=#chunkiter-__init__><strong>__init__</strong></a>`\ (*__buffer__*, *mode*, *sorted_coords=None*, *coord_type='d'*, *chunk_enter=lambda *_: None*, *chunk_exit=lambda *_: None*, *coord_enter=lambda *_: None*, *coord_continue=lambda *_: None*, *coord_break=lambda *_: None*) :html:`<a href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-__init__">¶</a>`
+    **__init__**\ (*__buffer__*, *mode*, *sorted_coords=None*, *coord_type='d'*, *chunk_enter=lambda *_: None*, *chunk_exit=lambda *_: None*, *coord_enter=lambda *_: None*, *coord_continue=lambda *_: None*, *coord_break=lambda *_: None*)       :html:`<a id=#chunkiter-__init__ href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-__init__">¶</a>`
 
 
-    :html:`<a id=#chunkiter-coordreversed><strong>coordreversed</strong></a>`\ (*mode=None*) -> Generator[tuple[_Row, list[int, int] | int | None]] :html:`<a href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-coordreversed">¶</a>`
+    **coordreversed**\ (*mode=None*) -> Generator[tuple[_Row, list[int, int] | int | None]]       :html:`<a id=#chunkiter-coordreversed href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-coordreversed">¶</a>`
 
         Return a generator for the forward iteration in the coordinates but from backward coordinates.
 
 
-    :html:`<a id=#chunkiter-iter><strong>iter</strong></a>`\ (*mode=None*) -> Generator[tuple[_Row, list[int, int] | int | None]] :html:`<a href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-iter">¶</a>`
+    **iter**\ (*mode=None*) -> Generator[tuple[_Row, list[int, int] | int | None]]       :html:`<a id=#chunkiter-iter href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-iter">¶</a>`
 
         Return a generator for a forward iteration.
 
 
-    *staticmethod* :html:`<a id=#chunkiter-pars_meta_coords><strong>pars_meta_coords</strong></a>`\ (*__buffer__*, *sorted_meta_coords*, *coord_type*) -> ChunkIter.ParsedCoords :html:`<a href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-pars_meta_coords">¶</a>`
+    *staticmethod* **pars_meta_coords**\ (*__buffer__*, *sorted_meta_coords*, *coord_type*) -> ChunkIter.ParsedCoords       :html:`<a id=#chunkiter-pars_meta_coords href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-pars_meta_coords">¶</a>`
 
         Parse sorted meta coordinates to a chunk catalog;
         Or sort out not applicable coordinates if swap is not initialized.
@@ -112,12 +112,12 @@ chunkiter
         [+] __swap__.adjust
 
 
-    :html:`<a id=#chunkiter-reversed><strong>reversed</strong></a>`\ (*mode=None*) -> Generator[tuple[_Row, list[int, int] | int | None]] :html:`<a href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-reversed">¶</a>`
+    **reversed**\ (*mode=None*) -> Generator[tuple[_Row, list[int, int] | int | None]]       :html:`<a id=#chunkiter-reversed href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-reversed">¶</a>`
 
         Return a generator for a backward iteration.
 
 
-    :html:`<a id=#chunkiter-run><strong>run</strong></a>`\ () -> int :html:`<a href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-run">¶</a>`
+    **run**\ () -> int       :html:`<a id=#chunkiter-run href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-run">¶</a>`
 
         Run the iteration, return the number of iterations.
         

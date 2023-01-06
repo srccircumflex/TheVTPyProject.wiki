@@ -18,7 +18,7 @@ Objects
 
 
 
-*class* items.\ :html:`<a id=#displayitem><strong>DisplayItem</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-display-items#user-content-#displayitem">¶</a>`
+*class* items.\ **DisplayItem**\ (NamedTuple)       :html:`<a id=#displayitem href="./vtf-txb-display-items#user-content-#displayitem">¶</a>`
 
     The display rows (list[DisplayRowItem_]) and relative cursor coordinates.
 
@@ -29,11 +29,11 @@ Objects
 
     **rows**: list[DisplayRowItem]
 
-    :html:`<a id=#displayitem-__iter__><strong>__iter__</strong></a>`\ () -> Generator[EscSegment | EscContainer] :html:`<a href="./vtf-txb-display-items#user-content-#displayitem-__iter__">¶</a>`
+    **__iter__**\ () -> Generator[EscSegment | EscContainer]       :html:`<a id=#displayitem-__iter__ href="./vtf-txb-display-items#user-content-#displayitem-__iter__">¶</a>`
     
 
 
-*class* items.\ :html:`<a id=#displayrowitem><strong>DisplayRowItem</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-display-items#user-content-#displayrowitem">¶</a>`
+*class* items.\ **DisplayRowItem**\ (NamedTuple)       :html:`<a id=#displayrowitem href="./vtf-txb-display-items#user-content-#displayrowitem">¶</a>`
 
     The final display row and VisRowItem_.
         
@@ -42,11 +42,11 @@ Objects
 
     **row_item**: VisRowItem
 
-    :html:`<a id=#displayrowitem-__str__><strong>__str__</strong></a>`\ () -> EscSegment | EscContainer :html:`<a href="./vtf-txb-display-items#user-content-#displayrowitem-__str__">¶</a>`
+    **__str__**\ () -> EscSegment | EscContainer       :html:`<a id=#displayrowitem-__str__ href="./vtf-txb-display-items#user-content-#displayrowitem-__str__">¶</a>`
     
     
 
-*class* items.\ :html:`<a id=#rowframeitem><strong>RowFrameItem</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-display-items#user-content-#rowframeitem">¶</a>`
+*class* items.\ **RowFrameItem**\ (NamedTuple)       :html:`<a id=#rowframeitem href="./vtf-txb-display-items#user-content-#rowframeitem">¶</a>`
 
     The first parameterization of a display row.
 
@@ -69,7 +69,7 @@ Objects
 
 
 
-*class* items.\ :html:`<a id=#visrowitem><strong>VisRowItem</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-txb-display-items#user-content-#visrowitem">¶</a>`
+*class* items.\ **VisRowItem**\ (NamedTuple)       :html:`<a id=#visrowitem href="./vtf-txb-display-items#user-content-#visrowitem">¶</a>`
 
     Merging of RowFrameItem_ parameterization and coordinates about tabs,
     marks (`_Marker`_) and anchors (`_GlobCursor`_).

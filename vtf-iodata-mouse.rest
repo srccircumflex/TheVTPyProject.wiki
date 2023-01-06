@@ -47,7 +47,7 @@ Containers
 ----------
 
 
-:html:`<a id=#button_values><strong>BUTTON_VALUES</strong></a>`  =  _BUTTONS() :html:`<a href="./vtf-iodata-mouse#user-content-#button_values">¶</a>`
+**BUTTON_VALUES**  =  _BUTTONS()       :html:`<a id=#button_values href="./vtf-iodata-mouse#user-content-#button_values">¶</a>`
 
     - ``L_*`` : Left-
     - ``M_*`` : Middle-
@@ -75,7 +75,7 @@ Containers
     **U_WHEEL** = 64
 
 
-:html:`<a id=#mod_values><strong>MOD_VALUES</strong></a>`  =  _MODI() :html:`<a href="./vtf-iodata-mouse#user-content-#mod_values">¶</a>`
+**MOD_VALUES**  =  _MODI()       :html:`<a id=#mod_values href="./vtf-iodata-mouse#user-content-#mod_values">¶</a>`
 
     Mouse Modification values.
 
@@ -99,7 +99,7 @@ Containers
 Functions
 =========
 
-mouse.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Mouse | Type[Mouse] :html:`<a href="./vtf-iodata-mouse#user-content-#eval">¶</a>`
+mouse.\ **Eval**\ (*x*) -> Mouse | Type[Mouse]       :html:`<a id=#eval href="./vtf-iodata-mouse#user-content-#eval">¶</a>`
 
     Return a Mouse_ object or type from a representative sting.
 
@@ -115,7 +115,7 @@ Datatypes
 ---------
 
 
-*class* mouse.\ :html:`<a id=#mouse><strong>Mouse</strong></a>`\  :html:`<a href="./vtf-iodata-mouse#user-content-#mouse">¶</a>`
+*class* mouse.\ **Mouse**\        :html:`<a id=#mouse href="./vtf-iodata-mouse#user-content-#mouse">¶</a>`
 
     Mouse Tracking Object
 
@@ -169,7 +169,7 @@ Datatypes
     **POS**: tuple | None
 
 
-    :html:`<a id=#mouse-__contains__><strong>__contains__</strong></a>`\ (*item*) :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__contains__">¶</a>`
+    **__contains__**\ (*item*)       :html:`<a id=#mouse-__contains__ href="./vtf-iodata-mouse#user-content-#mouse-__contains__">¶</a>`
 
         Return if the modification matches. Multiple keystrokes are queried via a tuple.
         Values should be chosen from `self.M`.
@@ -190,18 +190,18 @@ Datatypes
         ============= ========== ============= ========== ==================
 
 
-    :html:`<a id=#mouse-__eq__><strong>__eq__</strong></a>`\ (*other*) :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__eq__">¶</a>`
+    **__eq__**\ (*other*)       :html:`<a id=#mouse-__eq__ href="./vtf-iodata-mouse#user-content-#mouse-__eq__">¶</a>`
     
         Return whether `other` is the same kind of instance and the defined parameters of the
         reference object correlate with those of the `other` one.
     
 
-    :html:`<a id=#mouse-__hash__><strong>__hash__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__hash__">¶</a>`
+    **__hash__**\ () -> int       :html:`<a id=#mouse-__hash__ href="./vtf-iodata-mouse#user-content-#mouse-__hash__">¶</a>`
 
         hash of ``repr(self)``
 
 
-    :html:`<a id=#mouse-__init__><strong>__init__</strong></a>`\ (*button=None*, *mod=0*, *x=None*, *y=None*) :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__init__">¶</a>`
+    **__init__**\ (*button=None*, *mod=0*, *x=None*, *y=None*)       :html:`<a id=#mouse-__init__ href="./vtf-iodata-mouse#user-content-#mouse-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -223,22 +223,22 @@ Datatypes
         Highlight mode is active; Example: ``(<int>, (<start>, <stop>), None)``.
 
 
-    :html:`<a id=#mouse-__int__><strong>__int__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__int__">¶</a>`
+    **__int__**\ () -> int       :html:`<a id=#mouse-__int__ href="./vtf-iodata-mouse#user-content-#mouse-__int__">¶</a>`
     
         ``BUTTON``
     
 
-    :html:`<a id=#mouse-__iter__><strong>__iter__</strong></a>`\ () -> Generator[int] :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__iter__">¶</a>`
+    **__iter__**\ () -> Generator[int]       :html:`<a id=#mouse-__iter__ href="./vtf-iodata-mouse#user-content-#mouse-__iter__">¶</a>`
     
         ``POS``
     
 
-    :html:`<a id=#mouse-__repr__><strong>__repr__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-__repr__">¶</a>`
+    **__repr__**\ () -> str       :html:`<a id=#mouse-__repr__ href="./vtf-iodata-mouse#user-content-#mouse-__repr__">¶</a>`
     
         special
     
 
-    *staticmethod* :html:`<a id=#mouse-eval><strong>eval</strong></a>`\ (*x*) -> Mouse :html:`<a href="./vtf-iodata-mouse#user-content-#mouse-eval">¶</a>`
+    *staticmethod* **eval**\ (*x*) -> Mouse       :html:`<a id=#mouse-eval href="./vtf-iodata-mouse#user-content-#mouse-eval">¶</a>`
     
         Create a ``Mouse`` object from a representative sting of a ``Mouse`` object.
     

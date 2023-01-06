@@ -38,28 +38,28 @@ Module contents
 Constants
 =========
 
-:html:`<a id=#blink><strong>BLINK</strong></a>`\   =  StyleBasics.blink :html:`<a href="./vtf-iodata-sgr#user-content-#blink">¶</a>`
+**BLINK**\   =  StyleBasics.blink       :html:`<a id=#blink href="./vtf-iodata-sgr#user-content-#blink">¶</a>`
 
-:html:`<a id=#bold><strong>BOLD</strong></a>`\    =  StyleBasics.bold :html:`<a href="./vtf-iodata-sgr#user-content-#bold">¶</a>`
+**BOLD**\    =  StyleBasics.bold       :html:`<a id=#bold href="./vtf-iodata-sgr#user-content-#bold">¶</a>`
 
     Some terminals and the Windows cmd represent bold text as a bright version.
 
-:html:`<a id=#dim><strong>DIM</strong></a>`\    =  StyleBasics.dim :html:`<a href="./vtf-iodata-sgr#user-content-#dim">¶</a>`
+**DIM**\    =  StyleBasics.dim       :html:`<a id=#dim href="./vtf-iodata-sgr#user-content-#dim">¶</a>`
 
-:html:`<a id=#invert><strong>INVERT</strong></a>`\    =  StyleBasics.invert :html:`<a href="./vtf-iodata-sgr#user-content-#invert">¶</a>`
+**INVERT**\    =  StyleBasics.invert       :html:`<a id=#invert href="./vtf-iodata-sgr#user-content-#invert">¶</a>`
 
-:html:`<a id=#reset><strong>RESET</strong></a>`\    =  StyleBasics.purge_sgr :html:`<a href="./vtf-iodata-sgr#user-content-#reset">¶</a>`
+**RESET**\    =  StyleBasics.purge_sgr       :html:`<a id=#reset href="./vtf-iodata-sgr#user-content-#reset">¶</a>`
 
-:html:`<a id=#strike><strong>STRIKE</strong></a>`\    =  StyleBasics.strike :html:`<a href="./vtf-iodata-sgr#user-content-#strike">¶</a>`
+**STRIKE**\    =  StyleBasics.strike       :html:`<a id=#strike href="./vtf-iodata-sgr#user-content-#strike">¶</a>`
 
-:html:`<a id=#underline><strong>UNDERLINE</strong></a>`\    =  StyleBasics.underline :html:`<a href="./vtf-iodata-sgr#user-content-#underline">¶</a>`
+**UNDERLINE**\    =  StyleBasics.underline       :html:`<a id=#underline href="./vtf-iodata-sgr#user-content-#underline">¶</a>`
 
 
 Containers
 ----------
 
 
-*class* sgr.\ :html:`<a id=#stylebasics><strong>StyleBasics</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#stylebasics">¶</a>`
+*class* sgr.\ **StyleBasics**\        :html:`<a id=#stylebasics href="./vtf-iodata-sgr#user-content-#stylebasics">¶</a>`
 
     Collection of basic SGR style parameters.
 
@@ -93,7 +93,7 @@ Containers
 
 
 
-*class* sgr.\ :html:`<a id=#stylefonts><strong>StyleFonts</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#stylefonts">¶</a>`
+*class* sgr.\ **StyleFonts**\        :html:`<a id=#stylefonts href="./vtf-iodata-sgr#user-content-#stylefonts">¶</a>`
 
     Collection of font parameters. Rarely supported in general.
 
@@ -127,7 +127,7 @@ Containers
 
 
 
-*class* sgr.\ :html:`<a id=#styleresets><strong>StyleResets</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#styleresets">¶</a>`
+*class* sgr.\ **StyleResets**\        :html:`<a id=#styleresets href="./vtf-iodata-sgr#user-content-#styleresets">¶</a>`
 
     Collection of resets of the corresponding parameters.
 
@@ -163,7 +163,7 @@ Containers
 
 
 
-*class* sgr.\ :html:`<a id=#stylespecials><strong>StyleSpecials</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#stylespecials">¶</a>`
+*class* sgr.\ **StyleSpecials**\        :html:`<a id=#stylespecials href="./vtf-iodata-sgr#user-content-#stylespecials">¶</a>`
 
     Collection of special style parameters. Rarely supported in general.
 
@@ -217,7 +217,7 @@ Functions
 
 
 | *@lru_cache()*
-| sgr.\ :html:`<a id=#_get256><strong>_get256</strong></a>`\ (*_256*) -> tuple[int, int] :html:`<a href="./vtf-iodata-sgr#user-content-#_get256">¶</a>`
+| sgr.\ **_get256**\ (*_256*) -> tuple[int, int]       :html:`<a id=#_get256 href="./vtf-iodata-sgr#user-content-#_get256">¶</a>`
 
     (5, <256>)
 
@@ -229,7 +229,7 @@ Functions
     
 
 | *@lru_cache()*
-| sgr.\ :html:`<a id=#_getname><strong>_getname</strong></a>`\ (*color*, *src_table=search(".\*[\\\\\\\\/]", __file__).group() + '_rgb/_X11color_table.txt'*) -> tuple[int, int, int, int] :html:`<a href="./vtf-iodata-sgr#user-content-#_getname">¶</a>`
+| sgr.\ **_getname**\ (*color*, *src_table=search(".\*[\\\\\\\\/]", __file__).group() + '_rgb/_X11color_table.txt'*) -> tuple[int, int, int, int]       :html:`<a id=#_getname href="./vtf-iodata-sgr#user-content-#_getname">¶</a>`
 
     (2, <r>, <g>, <b>)
 
@@ -241,7 +241,7 @@ Functions
 
 
 | *@lru_cache()*
-| sgr.\ :html:`<a id=#_getrgb><strong>_getrgb</strong></a>`\ (*r*, *g*, *b*) -> tuple[int, int, int, int] :html:`<a href="./vtf-iodata-sgr#user-content-#_getrgb">¶</a>`
+| sgr.\ **_getrgb**\ (*r*, *g*, *b*) -> tuple[int, int, int, int]       :html:`<a id=#_getrgb href="./vtf-iodata-sgr#user-content-#_getrgb">¶</a>`
 
     (2, <r>, <g>, <b>)
 
@@ -252,7 +252,7 @@ Functions
         - ValueError(r, g, b): if one of (r, g, b) is not in range.
     
 
-sgr.\ :html:`<a id=#hasname><strong>hasname</strong></a>`\ (*color*) -> tuple[int, int, int, int] | None :html:`<a href="./vtf-iodata-sgr#user-content-#hasname">¶</a>`
+sgr.\ **hasname**\ (*color*) -> tuple[int, int, int, int] | None       :html:`<a id=#hasname href="./vtf-iodata-sgr#user-content-#hasname">¶</a>`
 
     Returns ``(2, r, g, b)`` if `color` is contained in the `X11 color`_ table, otherwise ``None``.
 
@@ -267,7 +267,7 @@ Factory Classes
 ---------------
 
 
-*class* sgr.\ :html:`<a id=#fore><strong>Fore</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#fore">¶</a>`
+*class* sgr.\ **Fore**\        :html:`<a id=#fore href="./vtf-iodata-sgr#user-content-#fore">¶</a>`
 
     Factory methods and default values for SGR foreground color parameters.
 
@@ -307,7 +307,7 @@ Factory Classes
     **yellow_rel** = SGRParams(33)
 
 
-    *staticmethod* :html:`<a id=#fore-b256><strong>b256</strong></a>`\ (*_256*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#fore-b256">¶</a>`
+    *staticmethod* **b256**\ (*_256*) -> SGRParams       :html:`<a id=#fore-b256 href="./vtf-iodata-sgr#user-content-#fore-b256">¶</a>`
 
         SGRParams(38, 5, _256)
 
@@ -317,15 +317,15 @@ Factory Classes
             - ValueError(_256): if `_256` is not in range.
 
 
-    *overload* :html:`<a id=#fore-get><strong>get</strong></a>`\ (*color_name*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
+    *overload* **get**\ (*color_name*, */*) -> SGRParams:       :html:`<a id=#fore-get href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
         
-    *overload* :html:`<a id=#fore-get><strong>get</strong></a>`\ (*hex_string*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
+    *overload* **get**\ (*hex_string*, */*) -> SGRParams:       :html:`<a id=#fore-get href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
         
-    *overload* :html:`<a id=#fore-get><strong>get</strong></a>`\ (*b256*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
+    *overload* **get**\ (*b256*, */*) -> SGRParams:       :html:`<a id=#fore-get href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
         
-    *overload* :html:`<a id=#fore-get><strong>get</strong></a>`\ (*r*, *g*, *b*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
+    *overload* **get**\ (*r*, *g*, *b*, */*) -> SGRParams:       :html:`<a id=#fore-get href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
 
-    *staticmethod* :html:`<a id=#fore-get><strong>get</strong></a>`\ (\*\ *args*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
+    *staticmethod* **get**\ (\*\ *args*) -> SGRParams       :html:`<a id=#fore-get href="./vtf-iodata-sgr#user-content-#fore-get">¶</a>`
 
         SGRParams(38, 2, r, g, b)  |  SGRParams(38, 5, b256)
 
@@ -341,7 +341,7 @@ Factory Classes
             - ValueError(hex-string): if the hex-literal is invalid.
 
 
-    *staticmethod* :html:`<a id=#fore-hex><strong>hex</strong></a>`\ (*x*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#fore-hex">¶</a>`
+    *staticmethod* **hex**\ (*x*) -> SGRParams       :html:`<a id=#fore-hex href="./vtf-iodata-sgr#user-content-#fore-hex">¶</a>`
 
         SGRParams(38, 2, r, g, b)
     
@@ -353,7 +353,7 @@ Factory Classes
             
     
 
-    *staticmethod* :html:`<a id=#fore-name><strong>name</strong></a>`\ (*color*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#fore-name">¶</a>`
+    *staticmethod* **name**\ (*color*) -> SGRParams       :html:`<a id=#fore-name href="./vtf-iodata-sgr#user-content-#fore-name">¶</a>`
 
         SGRParams(38, 2, r, g, b)
 
@@ -363,7 +363,7 @@ Factory Classes
             - LookupError(color name): if the color name is not contained in the X11 table.
 
 
-    *staticmethod* :html:`<a id=#fore-rgb><strong>rgb</strong></a>`\ (*r*, *g*, *b*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#fore-rgb">¶</a>`
+    *staticmethod* **rgb**\ (*r*, *g*, *b*) -> SGRParams       :html:`<a id=#fore-rgb href="./vtf-iodata-sgr#user-content-#fore-rgb">¶</a>`
 
         SGRParams(38, 2, r, g, b)
     
@@ -373,7 +373,7 @@ Factory Classes
             - ValueError(r, g, b): if one of (r, g, b) is not in range.
             
     
-*class* sgr.\ :html:`<a id=#ground><strong>Ground</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#ground">¶</a>`
+*class* sgr.\ **Ground**\        :html:`<a id=#ground href="./vtf-iodata-sgr#user-content-#ground">¶</a>`
 
     Factory methods and default values for background color SGR parameters.
 
@@ -412,7 +412,7 @@ Factory Classes
 
     **yellow_rel** = SGRParams(43)
 
-    *staticmethod* :html:`<a id=#ground-b256><strong>b256</strong></a>`\ (*_256*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#ground-b256">¶</a>`
+    *staticmethod* **b256**\ (*_256*) -> SGRParams       :html:`<a id=#ground-b256 href="./vtf-iodata-sgr#user-content-#ground-b256">¶</a>`
 
         SGRParams(48, 5, _256)
 
@@ -423,15 +423,15 @@ Factory Classes
             
     
 
-    *overload* :html:`<a id=#ground-get><strong>get</strong></a>`\ (*color_name*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
+    *overload* **get**\ (*color_name*, */*) -> SGRParams:       :html:`<a id=#ground-get href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
 
-    *overload* :html:`<a id=#ground-get><strong>get</strong></a>`\ (*hex_string*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
+    *overload* **get**\ (*hex_string*, */*) -> SGRParams:       :html:`<a id=#ground-get href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
 
-    *overload* :html:`<a id=#ground-get><strong>get</strong></a>`\ (*b256*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
+    *overload* **get**\ (*b256*, */*) -> SGRParams:       :html:`<a id=#ground-get href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
 
-    *overload* :html:`<a id=#ground-get><strong>get</strong></a>`\ (*r*, *g*, *b*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
+    *overload* **get**\ (*r*, *g*, *b*, */*) -> SGRParams:       :html:`<a id=#ground-get href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
 
-    *staticmethod* :html:`<a id=#ground-get><strong>get</strong></a>`\ (\*\ *args*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
+    *staticmethod* **get**\ (\*\ *args*) -> SGRParams       :html:`<a id=#ground-get href="./vtf-iodata-sgr#user-content-#ground-get">¶</a>`
 
         SGRParams(38, 2, r, g, b)  |  SGRParams(38, 5, b256)
     
@@ -447,7 +447,7 @@ Factory Classes
             - ValueError(hex-string): if the hex-literal is invalid.
     
 
-    *staticmethod* :html:`<a id=#ground-hex><strong>hex</strong></a>`\ (*x*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#ground-hex">¶</a>`
+    *staticmethod* **hex**\ (*x*) -> SGRParams       :html:`<a id=#ground-hex href="./vtf-iodata-sgr#user-content-#ground-hex">¶</a>`
 
         SGRParams(48, 2, r, g, b)
 
@@ -458,7 +458,7 @@ Factory Classes
             - ValueError(hex-string): if the hex-literal is invalid.
     
 
-    *staticmethod* :html:`<a id=#ground-name><strong>name</strong></a>`\ (*color*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#ground-name">¶</a>`
+    *staticmethod* **name**\ (*color*) -> SGRParams       :html:`<a id=#ground-name href="./vtf-iodata-sgr#user-content-#ground-name">¶</a>`
 
         SGRParams(48, 2, r, g, b)
 
@@ -468,7 +468,7 @@ Factory Classes
             - LookupError(color name): if the color name is not contained in the X11 table.
     
 
-    *staticmethod* :html:`<a id=#ground-rgb><strong>rgb</strong></a>`\ (*r*, *g*, *b*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#ground-rgb">¶</a>`
+    *staticmethod* **rgb**\ (*r*, *g*, *b*) -> SGRParams       :html:`<a id=#ground-rgb href="./vtf-iodata-sgr#user-content-#ground-rgb">¶</a>`
 
         SGRParams(48, 2, r, g, b)
     
@@ -479,7 +479,7 @@ Factory Classes
 
 
 
-*class* sgr.\ :html:`<a id=#_coloredunderline><strong>_ColoredUnderline</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline">¶</a>`
+*class* sgr.\ **_ColoredUnderline**\        :html:`<a id=#_coloredunderline href="./vtf-iodata-sgr#user-content-#_coloredunderline">¶</a>`
 
     Emulator dependent support of colored underlines.
 
@@ -509,7 +509,7 @@ Factory Classes
     **yellow** = SGRParams(58, \*_getrgb(255, 255, 0))
 
 
-    *staticmethod* :html:`<a id=#_coloredunderline-b256><strong>b256</strong></a>`\ (*_256*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-b256">¶</a>`
+    *staticmethod* **b256**\ (*_256*) -> SGRParams       :html:`<a id=#_coloredunderline-b256 href="./vtf-iodata-sgr#user-content-#_coloredunderline-b256">¶</a>`
 
         SGRParams(58, 5, _256)
 
@@ -519,15 +519,15 @@ Factory Classes
             - ValueError(_256): if `_256` is not in range.
     
 
-    *overload* :html:`<a id=#_coloredunderline-get><strong>get</strong></a>`\ (*color_name*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
+    *overload* **get**\ (*color_name*, */*) -> SGRParams:       :html:`<a id=#_coloredunderline-get href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
 
-    *overload* :html:`<a id=#_coloredunderline-get><strong>get</strong></a>`\ (*hex_string*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
+    *overload* **get**\ (*hex_string*, */*) -> SGRParams:       :html:`<a id=#_coloredunderline-get href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
 
-    *overload* :html:`<a id=#_coloredunderline-get><strong>get</strong></a>`\ (*b256*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
+    *overload* **get**\ (*b256*, */*) -> SGRParams:       :html:`<a id=#_coloredunderline-get href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
 
-    *overload* :html:`<a id=#_coloredunderline-get><strong>get</strong></a>`\ (*r*, *g*, *b*, */*) -> SGRParams: :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
+    *overload* **get**\ (*r*, *g*, *b*, */*) -> SGRParams:       :html:`<a id=#_coloredunderline-get href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
 
-    *staticmethod* :html:`<a id=#_coloredunderline-get><strong>get</strong></a>`\ (\*\ *args*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
+    *staticmethod* **get**\ (\*\ *args*) -> SGRParams       :html:`<a id=#_coloredunderline-get href="./vtf-iodata-sgr#user-content-#_coloredunderline-get">¶</a>`
 
         SGRParams(38, 2, r, g, b)  |  SGRParams(38, 5, b256)
     
@@ -543,7 +543,7 @@ Factory Classes
             - ValueError(hex-string): if the hex-literal is invalid.
     
 
-    *staticmethod* :html:`<a id=#_coloredunderline-hex><strong>hex</strong></a>`\ (*x*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-hex">¶</a>`
+    *staticmethod* **hex**\ (*x*) -> SGRParams       :html:`<a id=#_coloredunderline-hex href="./vtf-iodata-sgr#user-content-#_coloredunderline-hex">¶</a>`
 
         SGRParams(58, 2, r, g, b)
     
@@ -554,7 +554,7 @@ Factory Classes
             - ValueError(hex-string): if the hex-literal is invalid.
 
 
-    *staticmethod* :html:`<a id=#_coloredunderline-name><strong>name</strong></a>`\ (*color*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-name">¶</a>`
+    *staticmethod* **name**\ (*color*) -> SGRParams       :html:`<a id=#_coloredunderline-name href="./vtf-iodata-sgr#user-content-#_coloredunderline-name">¶</a>`
 
         SGRParams(58, 2, r, g, b)
     
@@ -564,7 +564,7 @@ Factory Classes
             - LookupError(color name): if the color name is not contained in the X11 table.
 
 
-    *staticmethod* :html:`<a id=#_coloredunderline-rgb><strong>rgb</strong></a>`\ (*r*, *g*, *b*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#_coloredunderline-rgb">¶</a>`
+    *staticmethod* **rgb**\ (*r*, *g*, *b*) -> SGRParams       :html:`<a id=#_coloredunderline-rgb href="./vtf-iodata-sgr#user-content-#_coloredunderline-rgb">¶</a>`
 
         SGRParams(58, 2, r, g, b)
     
@@ -578,19 +578,19 @@ Datatypes
 ---------
 
 
-*class* sgr.\ :html:`<a id=#sgrparams><strong>SGRParams</strong></a>`\ (tuple) :html:`<a href="./vtf-iodata-sgr#user-content-#sgrparams">¶</a>`
+*class* sgr.\ **SGRParams**\ (tuple)       :html:`<a id=#sgrparams href="./vtf-iodata-sgr#user-content-#sgrparams">¶</a>`
 
     Select Graphic Rendition Parameters ( (param, ...) )
         
 
-    :html:`<a id=#sgrparams-__add__><strong>__add__</strong></a>`\ (*x*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#sgrparams-__add__">¶</a>`
+    **__add__**\ (*x*) -> SGRParams       :html:`<a id=#sgrparams-__add__ href="./vtf-iodata-sgr#user-content-#sgrparams-__add__">¶</a>`
     
 
-    :html:`<a id=#sgrparams-__new__><strong>__new__</strong></a>`\ (\*\ *sgr*) -> SGRParams :html:`<a href="./vtf-iodata-sgr#user-content-#sgrparams-__new__">¶</a>`
+    **__new__**\ (\*\ *sgr*) -> SGRParams       :html:`<a id=#sgrparams-__new__ href="./vtf-iodata-sgr#user-content-#sgrparams-__new__">¶</a>`
 
     
     
-*class* sgr.\ :html:`<a id=#sgrreset><strong>SGRReset</strong></a>`\ (CSI) :html:`<a href="./vtf-iodata-sgr#user-content-#sgrreset">¶</a>`
+*class* sgr.\ **SGRReset**\ (CSI)       :html:`<a id=#sgrreset href="./vtf-iodata-sgr#user-content-#sgrreset">¶</a>`
 
     Reset the Graphic Rendition ( CSI m )
 
@@ -602,12 +602,12 @@ Datatypes
 
 
     | *@__STYLE_GATE__(lambda cls, *args, **kwargs: cls.new_nul())*
-    | :html:`<a id=#sgrreset-__new__><strong>__new__</strong></a>`\ () -> SGRReset :html:`<a href="./vtf-iodata-sgr#user-content-#sgrreset-__new__">¶</a>`
+    | **__new__**\ () -> SGRReset       :html:`<a id=#sgrreset-__new__ href="./vtf-iodata-sgr#user-content-#sgrreset-__new__">¶</a>`
 
         Create a new SGR reset sequence.
 
     
-*class* sgr.\ :html:`<a id=#sgrseqs><strong>SGRSeqs</strong></a>`\ (CSI) :html:`<a href="./vtf-iodata-sgr#user-content-#sgrseqs">¶</a>`
+*class* sgr.\ **SGRSeqs**\ (CSI)       :html:`<a id=#sgrseqs href="./vtf-iodata-sgr#user-content-#sgrseqs">¶</a>`
 
     Select Graphic Rendition Sequence ( CSI param;... m )
 
@@ -619,13 +619,13 @@ Datatypes
 
 
     | *@__STYLE_GATE__(lambda cls, *args, **kwargs: cls.new_nul())*
-    | :html:`<a id=#sgrseqs-__new__><strong>__new__</strong></a>`\ (\*\ *params*) -> SGRSeqs :html:`<a href="./vtf-iodata-sgr#user-content-#sgrseqs-__new__">¶</a>`
+    | **__new__**\ (\*\ *params*) -> SGRSeqs       :html:`<a id=#sgrseqs-__new__ href="./vtf-iodata-sgr#user-content-#sgrseqs-__new__">¶</a>`
 
         Create a new SGR sequence from SGRParams.
     
     
     
-*class* sgr.\ :html:`<a id=#sgrwrap><strong>SGRWrap</strong></a>`\ (CSI) :html:`<a href="./vtf-iodata-sgr#user-content-#sgrwrap">¶</a>`
+*class* sgr.\ **SGRWrap**\ (CSI)       :html:`<a id=#sgrwrap href="./vtf-iodata-sgr#user-content-#sgrwrap">¶</a>`
 
     CSI param;... m { string } CSI m
 
@@ -639,12 +639,12 @@ Datatypes
      ; `xterm/CSI/SGR`_
 
 
-    :html:`<a id=#sgrwrap-__mul__><strong>__mul__</strong></a>`\ (*n*) -> SGRWrap :html:`<a href="./vtf-iodata-sgr#user-content-#sgrwrap-__mul__">¶</a>`
+    **__mul__**\ (*n*) -> SGRWrap       :html:`<a id=#sgrwrap-__mul__ href="./vtf-iodata-sgr#user-content-#sgrwrap-__mul__">¶</a>`
     
         Works as in ``str``, but only affects the wrapped string.
 
 
-    :html:`<a id=#sgrwrap-__new__><strong>__new__</strong></a>`\ (*string*, \*\ *params*, *inner=False*, *cellular=False*) -> SGRWrap | EscSegment | EscContainer :html:`<a href="./vtf-iodata-sgr#user-content-#sgrwrap-__new__">¶</a>`
+    **__new__**\ (*string*, \*\ *params*, *inner=False*, *cellular=False*) -> SGRWrap | EscSegment | EscContainer       :html:`<a id=#sgrwrap-__new__ href="./vtf-iodata-sgr#user-content-#sgrwrap-__new__">¶</a>`
 
         Create a new SGR sequence wrap.
 
@@ -673,7 +673,7 @@ X11 Color Table Tool
 --------------------
 
 
-*class* sgr.\ :html:`<a id=#rgbtablesprism><strong>RGBTablesPrism</strong></a>`\  :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism">¶</a>`
+*class* sgr.\ **RGBTablesPrism**\        :html:`<a id=#rgbtablesprism href="./vtf-iodata-sgr#user-content-#rgbtablesprism">¶</a>`
 
     Processing of rgb tables.
 
@@ -685,23 +685,23 @@ X11 Color Table Tool
 
     *class* **Prism**
 
-        *staticmethod* :html:`<a id=#rgbtablesprism-gray><strong>gray</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-gray">¶</a>`
+        *staticmethod* **gray**\ (*r*, *g*, *b*) -> bool       :html:`<a id=#rgbtablesprism-gray href="./vtf-iodata-sgr#user-content-#rgbtablesprism-gray">¶</a>`
 
-        *staticmethod* :html:`<a id=#rgbtablesprism-light><strong>light</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-light">¶</a>`
+        *staticmethod* **light**\ (*r*, *g*, *b*) -> bool       :html:`<a id=#rgbtablesprism-light href="./vtf-iodata-sgr#user-content-#rgbtablesprism-light">¶</a>`
 
-        *staticmethod* :html:`<a id=#rgbtablesprism-dark><strong>dark</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-dark">¶</a>`
+        *staticmethod* **dark**\ (*r*, *g*, *b*) -> bool       :html:`<a id=#rgbtablesprism-dark href="./vtf-iodata-sgr#user-content-#rgbtablesprism-dark">¶</a>`
 
-        *staticmethod* :html:`<a id=#rgbtablesprism-red><strong>red</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-red">¶</a>`
+        *staticmethod* **red**\ (*r*, *g*, *b*) -> bool       :html:`<a id=#rgbtablesprism-red href="./vtf-iodata-sgr#user-content-#rgbtablesprism-red">¶</a>`
 
-        *staticmethod* :html:`<a id=#rgbtablesprism-green><strong>green</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-green">¶</a>`
+        *staticmethod* **green**\ (*r*, *g*, *b*) -> bool       :html:`<a id=#rgbtablesprism-green href="./vtf-iodata-sgr#user-content-#rgbtablesprism-green">¶</a>`
 
-        *staticmethod* :html:`<a id=#rgbtablesprism-blue><strong>blue</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-blue">¶</a>`
+        *staticmethod* **blue**\ (*r*, *g*, *b*) -> bool       :html:`<a id=#rgbtablesprism-blue href="./vtf-iodata-sgr#user-content-#rgbtablesprism-blue">¶</a>`
 
-        *staticmethod* :html:`<a id=#rgbtablesprism-cyan><strong>cyan</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-cyan">¶</a>`
+        *staticmethod* **cyan**\ (*r*, *g*, *b*) -> bool       :html:`<a id=#rgbtablesprism-cyan href="./vtf-iodata-sgr#user-content-#rgbtablesprism-cyan">¶</a>`
 
-        *staticmethod* :html:`<a id=#rgbtablesprism-yellow><strong>yellow</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-yellow">¶</a>`
+        *staticmethod* **yellow**\ (*r*, *g*, *b*) -> bool       :html:`<a id=#rgbtablesprism-yellow href="./vtf-iodata-sgr#user-content-#rgbtablesprism-yellow">¶</a>`
 
-        *staticmethod* :html:`<a id=#rgbtablesprism-magenta><strong>magenta</strong></a>`\ (*r*, *g*, *b*) -> bool :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-magenta">¶</a>`
+        *staticmethod* **magenta**\ (*r*, *g*, *b*) -> bool       :html:`<a id=#rgbtablesprism-magenta href="./vtf-iodata-sgr#user-content-#rgbtablesprism-magenta">¶</a>`
 
 
     **pallet_folder**: str
@@ -709,56 +709,56 @@ X11 Color Table Tool
     **src_file**: str | None
 
 
-    :html:`<a id=#rgbtablesprism-__init__><strong>__init__</strong></a>`\ (*pallet_folder*, *src_file=None*) :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-__init__">¶</a>`
+    **__init__**\ (*pallet_folder*, *src_file=None*)       :html:`<a id=#rgbtablesprism-__init__ href="./vtf-iodata-sgr#user-content-#rgbtablesprism-__init__">¶</a>`
 
         `pallet_folder` must be the storage folder for the spectral files.
         If ``refraction()`` is to be executed, the source file must also be specified.
 
 
-    :html:`<a id=#rgbtablesprism-_get_spectra_file_func><strong>_get_spectra_file_func</strong></a>`\ () -> dict[str, tuple[str], Callable[ [int, int, int], bool]] :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-_get_spectra_file_func">¶</a>`
+    **_get_spectra_file_func**\ () -> dict[str, tuple[str], Callable[ [int, int, int], bool]]       :html:`<a id=#rgbtablesprism-_get_spectra_file_func href="./vtf-iodata-sgr#user-content-#rgbtablesprism-_get_spectra_file_func">¶</a>`
 
         Composes an index from the attributes in Prism.
 
         { spectrum-name : ( dst-path, comparison function ) }
 
 
-    *staticmethod* :html:`<a id=#rgbtablesprism-create_rgb_row><strong>create_rgb_row</strong></a>`\ (*r*, *g*, *b*, *_id*) -> bytes :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-create_rgb_row">¶</a>`
+    *staticmethod* **create_rgb_row**\ (*r*, *g*, *b*, *_id*) -> bytes       :html:`<a id=#rgbtablesprism-create_rgb_row href="./vtf-iodata-sgr#user-content-#rgbtablesprism-create_rgb_row">¶</a>`
 
         Creates and returns (r, g, b, _id) in table row format.
 
         "%-3d %-3d %-3d    %s"
 
 
-    :html:`<a id=#rgbtablesprism-flush><strong>flush</strong></a>`\ () -> None :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-flush">¶</a>`
+    **flush**\ () -> None       :html:`<a id=#rgbtablesprism-flush href="./vtf-iodata-sgr#user-content-#rgbtablesprism-flush">¶</a>`
 
         Deletes the content of each spectrum file.
 
 
-    :html:`<a id=#rgbtablesprism-refraction><strong>refraction</strong></a>`\ () -> None :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-refraction">¶</a>`
+    **refraction**\ () -> None       :html:`<a id=#rgbtablesprism-refraction href="./vtf-iodata-sgr#user-content-#rgbtablesprism-refraction">¶</a>`
 
         Distributes the values from the source table into files from partial spectra.
         The files are opened in append mode.
 
 
-    *staticmethod* :html:`<a id=#rgbtablesprism-rgb_from_row><strong>rgb_from_row</strong></a>`\ (*row*, *_name_regex=b"[\\\\w  ]\*\\\\w"*) -> tuple[int, int, int, bytes] | None :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-rgb_from_row">¶</a>`
+    *staticmethod* **rgb_from_row**\ (*row*, *_name_regex=b"[\\\\w  ]\*\\\\w"*) -> tuple[int, int, int, bytes] | None       :html:`<a id=#rgbtablesprism-rgb_from_row href="./vtf-iodata-sgr#user-content-#rgbtablesprism-rgb_from_row">¶</a>`
 
         Returns the rgb values and the name from a table `row`.
         The name is defined by a regular expression in bytes and is terminated by
         ``(#|$)`` in the method. By default, the pattern applies to every row in the X11 color table.
 
 
-    *staticmethod* :html:`<a id=#rgbtablesprism-rgb_from_row_by_pattern_obj><strong>rgb_from_row_by_pattern_obj</strong></a>`\ (*row*, *_name_regex=re.compile(b"[\\\\w  ]\*\\\\w")*) -> tuple[int, int, int, bytes] | None :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-rgb_from_row_by_pattern_obj">¶</a>`
+    *staticmethod* **rgb_from_row_by_pattern_obj**\ (*row*, *_name_regex=re.compile(b"[\\\\w  ]\*\\\\w")*) -> tuple[int, int, int, bytes] | None       :html:`<a id=#rgbtablesprism-rgb_from_row_by_pattern_obj href="./vtf-iodata-sgr#user-content-#rgbtablesprism-rgb_from_row_by_pattern_obj">¶</a>`
 
         Identical to rgb_from_row_, except that the regular expression is passed as a ``re.Pattern``
         object (use ``re.compile()``), thus allowing the use of the re.flags.
 
 
-    :html:`<a id=#rgbtablesprism-spectra_headers><strong>spectra_headers</strong></a>`\ () -> list[str] :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-spectra_headers">¶</a>`
+    **spectra_headers**\ () -> list[str]       :html:`<a id=#rgbtablesprism-spectra_headers href="./vtf-iodata-sgr#user-content-#rgbtablesprism-spectra_headers">¶</a>`
 
         Returns a list of the partial spectra.
 
 
-    :html:`<a id=#rgbtablesprism-spectrum><strong>spectrum</strong></a>`\ (*header*) -> list[tuple[int, int, int, bytes]] :html:`<a href="./vtf-iodata-sgr#user-content-#rgbtablesprism-spectrum">¶</a>`
+    **spectrum**\ (*header*) -> list[tuple[int, int, int, bytes]]       :html:`<a id=#rgbtablesprism-spectrum href="./vtf-iodata-sgr#user-content-#rgbtablesprism-spectrum">¶</a>`
 
         Returns all values of a partial spectrum.
 

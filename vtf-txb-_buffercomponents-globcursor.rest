@@ -10,7 +10,7 @@ globcursor
 ##########
 
 
-*class* globcursor.\ :html:`<a id=#_globcursor><strong>_GlobCursor</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor">¶</a>`
+*class* globcursor.\ **_GlobCursor**\        :html:`<a id=#_globcursor href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor">¶</a>`
 
     Buffer Component as memory and handler for the global cursor position on the x-axis and cursor anchors.
 
@@ -32,7 +32,7 @@ globcursor
     **glob_column_val**: int
 
     
-    :html:`<a id=#_globcursor-add_anchor><strong>add_anchor</strong></a>`\ (*key*, *anchor=None*) -> None :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-add_anchor">¶</a>`
+    **add_anchor**\ (*key*, *anchor=None*) -> None       :html:`<a id=#_globcursor-add_anchor href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-add_anchor">¶</a>`
     
         Add `anchor` (by default the current cursor position) under `key` to the memory.
 
@@ -42,12 +42,12 @@ globcursor
             - KeyError(parameters): if the key is already assigned. The error can be processed by ``add_anchor_by_err``.
             
 
-    :html:`<a id=#_globcursor-add_anchor_by_err><strong>add_anchor_by_err</strong></a>`\ (*error*) -> None :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-add_anchor_by_err">¶</a>`
+    **add_anchor_by_err**\ (*error*) -> None       :html:`<a id=#_globcursor-add_anchor_by_err href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-add_anchor_by_err">¶</a>`
     
         Set an `anchor` by the `error` from `add_anchor`.
 
 
-    :html:`<a id=#_globcursor-get_anchor><strong>get_anchor</strong></a>`\ (*key*) -> tuple[int | str, int] :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-get_anchor">¶</a>`
+    **get_anchor**\ (*key*) -> tuple[int | str, int]       :html:`<a id=#_globcursor-get_anchor href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-get_anchor">¶</a>`
     
         Return the anchor item with `key`.
 
@@ -55,7 +55,7 @@ globcursor
             - KeyError(key): if key is not present.
             
 
-    :html:`<a id=#_globcursor-get_anchor_by_position><strong>get_anchor_by_position</strong></a>`\ (*position=None*) -> tuple[int | str, int] :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-get_anchor_by_position">¶</a>`
+    **get_anchor_by_position**\ (*position=None*) -> tuple[int | str, int]       :html:`<a id=#_globcursor-get_anchor_by_position href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-get_anchor_by_position">¶</a>`
     
         Return the anchor item with `position`.
     
@@ -63,12 +63,12 @@ globcursor
             - KeyError(position): if anchor with position is not present.
             
 
-    :html:`<a id=#_globcursor-get_globc><strong>get_globc</strong></a>`\ (*__new*) -> int :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-get_globc">¶</a>`
+    **get_globc**\ (*__new*) -> int       :html:`<a id=#_globcursor-get_globc href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-get_globc">¶</a>`
     
         Query the global x-position, set it to `new` before if flagged for change.
     
 
-    :html:`<a id=#_globcursor-goto_anchor><strong>goto_anchor</strong></a>`\ (*key*) -> ChunkLoad :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-goto_anchor">¶</a>`
+    **goto_anchor**\ (*key*) -> ChunkLoad       :html:`<a id=#_globcursor-goto_anchor href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-goto_anchor">¶</a>`
     
         Query the anchor with `key` and move the cursor there.
 
@@ -83,12 +83,12 @@ globcursor
             - AssertionError: __local_history__ lock is engaged.
 
 
-    :html:`<a id=#_globcursor-note_globc><strong>note_globc</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-note_globc">¶</a>`
+    **note_globc**\ () -> None       :html:`<a id=#_globcursor-note_globc href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-note_globc">¶</a>`
     
         Change the global x-position on the next query.
     
 
-    :html:`<a id=#_globcursor-pop_anchor><strong>pop_anchor</strong></a>`\ (*key*) -> tuple[int | str, int] :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-pop_anchor">¶</a>`
+    **pop_anchor**\ (*key*) -> tuple[int | str, int]       :html:`<a id=#_globcursor-pop_anchor href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-pop_anchor">¶</a>`
     
         Return the anchor item with `key` and pop them from cache.
 
@@ -96,7 +96,7 @@ globcursor
             - KeyError(key): if key is not present.
             
 
-    :html:`<a id=#_globcursor-pop_anchor_by_position><strong>pop_anchor_by_position</strong></a>`\ (*position=None*) -> tuple[int | str, int] :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-pop_anchor_by_position">¶</a>`
+    **pop_anchor_by_position**\ (*position=None*) -> tuple[int | str, int]       :html:`<a id=#_globcursor-pop_anchor_by_position href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-pop_anchor_by_position">¶</a>`
     
         Return the anchor item with `position` and pop them from cache.
 
@@ -104,12 +104,12 @@ globcursor
             - KeyError(position): if anchor with position is not present.
             
 
-    :html:`<a id=#_globcursor-purge_anchors><strong>purge_anchors</strong></a>`\ () -> list[tuple[int | str, int]] :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-purge_anchors">¶</a>`
+    **purge_anchors**\ () -> list[tuple[int | str, int]]       :html:`<a id=#_globcursor-purge_anchors href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-purge_anchors">¶</a>`
     
         Clear and return the anchor memory.
     
 
-    :html:`<a id=#_globcursor-set_globc><strong>set_globc</strong></a>`\ (*__n*) -> None :html:`<a href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-set_globc">¶</a>`
+    **set_globc**\ (*__n*) -> None       :html:`<a id=#_globcursor-set_globc href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-set_globc">¶</a>`
 
         Set the global x-position.
     

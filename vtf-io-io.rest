@@ -26,30 +26,30 @@ Functions
 =========
 
 
-io.\ :html:`<a id=#_kbhit><strong>_kbhit</strong></a>`\ () -> bool :html:`<a href="./vtf-io-io#user-content-#_kbhit">¶</a>`
+io.\ **_kbhit**\ () -> bool       :html:`<a id=#_kbhit href="./vtf-io-io#user-content-#_kbhit">¶</a>`
 
     The original kbhit_ function.
 
 
-io.\ :html:`<a id=#flushio><strong>flushio</strong></a>`\ () -> None  :html:`<a href="./vtf-io-io#user-content-#flushio">¶</a>`
+io.\ **flushio**\ () -> None        :html:`<a id=#flushio href="./vtf-io-io#user-content-#flushio">¶</a>`
 
     Flush stdin and stdout.
 
 
-io.\ :html:`<a id=#getch><strong>getch</strong></a>`\ (*block=False*, *interpreter=MainInterpreter()*) -> Char | Key | Mouse | Reply | EscSegment :html:`<a href="./vtf-io-io#user-content-#getch">¶</a>`
+io.\ **getch**\ (*block=False*, *interpreter=MainInterpreter()*) -> Char | Key | Mouse | Reply | EscSegment       :html:`<a id=#getch href="./vtf-io-io#user-content-#getch">¶</a>`
 
     Read an input from stdin and complete sequential inputs (UTF8 sequence / escape sequences).
     Block until an input can be read if `block` is ``True``, otherwise return Char_\ ("") if nothing can
     be read. For the creation of the objects interpreter_ is used.
 
 
-io.\ :html:`<a id=#kbhit><strong>kbhit</strong></a>`\ () -> bool :html:`<a href="./vtf-io-io#user-content-#kbhit">¶</a>`
+io.\ **kbhit**\ () -> bool       :html:`<a id=#kbhit href="./vtf-io-io#user-content-#kbhit">¶</a>`
 
     Returns whether stdin is waiting to be read.
     This function can be overwritten by StdinAdapter_.
 
 
-io.\ :html:`<a id=#out><strong>out</strong></a>`\ (\*\ *__s*, *sep=""*, *end=""*, *flush=False*) -> None :html:`<a href="./vtf-io-io#user-content-#out">¶</a>`
+io.\ **out**\ (\*\ *__s*, *sep=""*, *end=""*, *flush=False*) -> None       :html:`<a id=#out href="./vtf-io-io#user-content-#out">¶</a>`
 
     Write to stdout.
 
@@ -63,7 +63,7 @@ Stdin readers
 -------------
 
 
-*class* io.\ :html:`<a id=#input><strong>Input</strong></a>`\ (Thread) :html:`<a href="./vtf-io-io#user-content-#input">¶</a>`
+*class* io.\ **Input**\ (Thread)       :html:`<a id=#input href="./vtf-io-io#user-content-#input">¶</a>`
 
     This class provides methods to read from stdin. The MainInterpreter_ is accessible via ``__interpreter__``.
     Can be started as a daemon thread to pipe the input in the background during a loop.
@@ -96,13 +96,13 @@ Stdin readers
     **t_spam**: SpamHandle | Callable
 
 
-    :html:`<a id=#input-__enter__><strong>__enter__</strong></a>`\ () -> Input :html:`<a href="./vtf-io-io#user-content-#input-__enter__">¶</a>`
+    **__enter__**\ () -> Input       :html:`<a id=#input-__enter__ href="./vtf-io-io#user-content-#input-__enter__">¶</a>`
 
 
-    :html:`<a id=#input-__exit__><strong>__exit__</strong></a>`\ (*exc_type*, *exc_val*, *exc_tb*) -> None :html:`<a href="./vtf-io-io#user-content-#input-__exit__">¶</a>`
+    **__exit__**\ (*exc_type*, *exc_val*, *exc_tb*) -> None       :html:`<a id=#input-__exit__ href="./vtf-io-io#user-content-#input-__exit__">¶</a>`
 
 
-    :html:`<a id=#input-__init__><strong>__init__</strong></a>`\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *mod=True*) :html:`<a href="./vtf-io-io#user-content-#input-__init__">¶</a>`
+    **__init__**\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *mod=True*)       :html:`<a id=#input-__init__ href="./vtf-io-io#user-content-#input-__init__">¶</a>`
 
         The thread loop can be slowed down for a smoother run over `thread_smoothness`. If `thread_block` is
         ``True``, this parameter is ignored and blocking read from stdin is enabled.
@@ -114,14 +114,14 @@ Stdin readers
         to the emulator when exiting the Python interpreter.
 
 
-    :html:`<a id=#input-exit><strong>exit</strong></a>`\ () -> None :html:`<a href="./vtf-io-io#user-content-#input-exit">¶</a>`
+    **exit**\ () -> None       :html:`<a id=#input-exit href="./vtf-io-io#user-content-#input-exit">¶</a>`
 
         [ Reset the emulator modifications ] and stop the thread loop.
 
 
     .. _getch:
 
-    :html:`<a id=#input-getch><strong>getch</strong></a>`\ (*block=False*) -> Char | Key | Mouse | Reply | EscSegment :html:`<a href="./vtf-io-io#user-content-#input-getch">¶</a>`
+    **getch**\ (*block=False*) -> Char | Key | Mouse | Reply | EscSegment       :html:`<a id=#input-getch href="./vtf-io-io#user-content-#input-getch">¶</a>`
 
         Read an input from stdin and complete sequential inputs (UTF8 sequence / escape sequences).
         Block until an input can be read if `block` is True, otherwise return Char_\ ("") if nothing can be
@@ -133,42 +133,42 @@ Stdin readers
         Returns whether stdin [ adapter ] is waiting to be read.
 
 
-    :html:`<a id=#input-pipe_get><strong>pipe_get</strong></a>`\ (*block=False*) -> Char | Key | Mouse | Reply | EscSegment :html:`<a href="./vtf-io-io#user-content-#input-pipe_get">¶</a>`
+    **pipe_get**\ (*block=False*) -> Char | Key | Mouse | Reply | EscSegment       :html:`<a id=#input-pipe_get href="./vtf-io-io#user-content-#input-pipe_get">¶</a>`
 
         Read an object from the pipe. Block until an object can be read if `block` is ``True``,
         otherwise return Char_\ ("") if nothing can be read.
 
 
-    :html:`<a id=#input-read><strong>read</strong></a>`\ (*get=True*, *block=True*, *smoothness=.0*, *flush_io=False*) -> Char | Key | Mouse | Reply | EscSegment | None :html:`<a href="./vtf-io-io#user-content-#input-read">¶</a>`
+    **read**\ (*get=True*, *block=True*, *smoothness=.0*, *flush_io=False*) -> Char | Key | Mouse | Reply | EscSegment | None       :html:`<a id=#input-read href="./vtf-io-io#user-content-#input-read">¶</a>`
 
         Flush stdin and stdout if `flush_io` is ``True``. Then wait `smoothness` seconds before reading from stdin
         (`block` is forwarded to getch_). Return the read object if `get` is ``True``, otherwise put it in the
         pipe.
 
 
-    :html:`<a id=#input-run><strong>run</strong></a>`\ () -> None :html:`<a href="./vtf-io-io#user-content-#input-run">¶</a>`
+    **run**\ () -> None       :html:`<a id=#input-run href="./vtf-io-io#user-content-#input-run">¶</a>`
 
         Read with or without blocking (``self.t_block``) while ``self.t_keepalive`` is ``True`` and put the
         objects in the pipe. Wait ``self.t_smoothness`` seconds in an iteration if ``self.t_block`` is ``False``.
 
 
-    :html:`<a id=#input-send><strong>send</strong></a>`\ (*block=False*) -> bool :html:`<a href="./vtf-io-io#user-content-#input-send">¶</a>`
+    **send**\ (*block=False*) -> bool       :html:`<a id=#input-send href="./vtf-io-io#user-content-#input-send">¶</a>`
 
         Read with or without `block`\ ing and put the object directly in the pipe.
         Returns whether the input is putted to the pipe (see SpamHandle_).
 
 
-    :html:`<a id=#input-start><strong>start</strong></a>`\ (\*, *daemon=True*) -> None :html:`<a href="./vtf-io-io#user-content-#input-start">¶</a>`
+    **start**\ (\*, *daemon=True*) -> None       :html:`<a id=#input-start href="./vtf-io-io#user-content-#input-start">¶</a>`
 
         [Re-]Start the thread [ as `daemon` ].
 
 
-    :html:`<a id=#input-stop><strong>stop</strong></a>`\ () -> None :html:`<a href="./vtf-io-io#user-content-#input-stop">¶</a>`
+    **stop**\ () -> None       :html:`<a id=#input-stop href="./vtf-io-io#user-content-#input-stop">¶</a>`
 
         Stop the thread loop in ``self.run``.
 
 
-*class* io.\ :html:`<a id=#inputsuper><strong>InputSuper</strong></a>`\ (Input) :html:`<a href="./vtf-io-io#user-content-#inputsuper">¶</a>`
+*class* io.\ **InputSuper**\ (Input)       :html:`<a id=#inputsuper href="./vtf-io-io#user-content-#inputsuper">¶</a>`
 
     Derived from Input_, modified in such a way that the manual input of escape sequences is recognized
     and supervised. Creates ManualESC_\ (intro=sequence) from manually entered escape sequences.
@@ -193,10 +193,10 @@ Stdin readers
     **me_tt**: float
 
 
-    :html:`<a id=#inputsuper-__exit__><strong>__exit__</strong></a>`\ (*exc_type*, *exc_val*, *exc_tb*) -> None :html:`<a href="./vtf-io-io#user-content-#inputsuper-__exit__">¶</a>`
+    **__exit__**\ (*exc_type*, *exc_val*, *exc_tb*) -> None       :html:`<a id=#inputsuper-__exit__ href="./vtf-io-io#user-content-#inputsuper-__exit__">¶</a>`
 
 
-    :html:`<a id=#inputsuper-__init__><strong>__init__</strong></a>`\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *manual_esc_tt=.8*, *manual_esc_interpreter=False*, *manual_esc_finals=(0xa, 0xd, 0x1b)*) :html:`<a href="./vtf-io-io#user-content-#inputsuper-__init__">¶</a>`
+    **__init__**\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *manual_esc_tt=.8*, *manual_esc_interpreter=False*, *manual_esc_finals=(0xa, 0xd, 0x1b)*)       :html:`<a id=#inputsuper-__init__ href="./vtf-io-io#user-content-#inputsuper-__init__">¶</a>`
 
         Additional parameters:
             `manual_esc_tt` (typing time): sets the time allowed between keystrokes. (Note: if the parameter is ``0``, pressing ESC will create ``<ManualESC(intro="\x1b")> == ManualESC()`` immediately.
@@ -206,7 +206,7 @@ Stdin readers
             `manual_esc_finals`: defines the final characters code numbers with which to end an manual entered escape sequence. A range can be defined via an sub-tuple inside the main-tuple ( ``(start, incl. end)`` ). By default the operating system independent input of Enter or ESC is defined.
 
 
-    :html:`<a id=#inputsuper-getch><strong>getch</strong></a>`\ (*block=False*) -> Char | Key | Mouse | Reply | EscSegment | ManualESC :html:`<a href="./vtf-io-io#user-content-#inputsuper-getch">¶</a>`
+    **getch**\ (*block=False*) -> Char | Key | Mouse | Reply | EscSegment | ManualESC       :html:`<a id=#inputsuper-getch href="./vtf-io-io#user-content-#inputsuper-getch">¶</a>`
 
         Get a character from the stdin adapter, complete sequential input (UTF8 sequence / escape sequences)
         but recognize and supervise manual input of esc. Block until an input can be read if `block` is ``True``,
@@ -217,7 +217,7 @@ Stdin readers
             - EOFError: StdinAdapter was marked to finish and is empty.
 
 
-    :html:`<a id=#inputsuper-run><strong>run</strong></a>`\ () -> None :html:`<a href="./vtf-io-io#user-content-#inputsuper-run">¶</a>`
+    **run**\ () -> None       :html:`<a id=#inputsuper-run href="./vtf-io-io#user-content-#inputsuper-run">¶</a>`
 
         Read with or without blocking (``self.t_block``) while ``self.t_keepalive`` is ``True`` and put the
         objects in the pipe. Wait ``self.t_smoothness`` seconds in an iteration if ``self.t_block`` is ``False``.
@@ -233,7 +233,7 @@ Spam handlers
 """""""""""""
 
 
-*class* io.\ :html:`<a id=#spamhandle><strong>SpamHandle</strong></a>`\  :html:`<a href="./vtf-io-io#user-content-#spamhandle">¶</a>`
+*class* io.\ **SpamHandle**\        :html:`<a id=#spamhandle href="./vtf-io-io#user-content-#spamhandle">¶</a>`
 
     A handler (callable) for repeated input.
 
@@ -260,40 +260,40 @@ Spam handlers
     **time**: int
 
 
-    :html:`<a id=#spamhandle-__call__><strong>__call__</strong></a>`\ (*char*, *pipe*) -> bool :html:`<a href="./vtf-io-io#user-content-#spamhandle-__call__">¶</a>`
+    **__call__**\ (*char*, *pipe*) -> bool       :html:`<a id=#spamhandle-__call__ href="./vtf-io-io#user-content-#spamhandle-__call__">¶</a>`
 
 
-    :html:`<a id=#spamhandle-__init__><strong>__init__</strong></a>`\ (*spammax=0*, *spamtime=.4*) :html:`<a href="./vtf-io-io#user-content-#spamhandle-__init__">¶</a>`
+    **__init__**\ (*spammax=0*, *spamtime=.4*)       :html:`<a id=#spamhandle-__init__ href="./vtf-io-io#user-content-#spamhandle-__init__">¶</a>`
 
         A number of equal inputs allowed in spam time can be specified by `spammax`, `spamtime` defines the
         maximum cadence allowed.
 
 
-    :html:`<a id=#spamhandle-else_><strong>else_</strong></a>`\ (*char*, *pipe*) -> bool :html:`<a href="./vtf-io-io#user-content-#spamhandle-else_">¶</a>`
+    **else_**\ (*char*, *pipe*) -> bool       :html:`<a id=#spamhandle-else_ href="./vtf-io-io#user-content-#spamhandle-else_">¶</a>`
 
         Executed when the `pipe` is empty, the input is not in spam time or the current item is
         different from the previous one.
 
 
-    :html:`<a id=#spamhandle-in_spamtime><strong>in_spamtime</strong></a>`\ (*char*, *pipe*) -> bool :html:`<a href="./vtf-io-io#user-content-#spamhandle-in_spamtime">¶</a>`
+    **in_spamtime**\ (*char*, *pipe*) -> bool       :html:`<a id=#spamhandle-in_spamtime href="./vtf-io-io#user-content-#spamhandle-in_spamtime">¶</a>`
 
         Executed when the input is in the spam time and the current item is equal to the previous one.
 
 
-    :html:`<a id=#spamhandle-reset><strong>reset</strong></a>`\ (*char*) -> None :html:`<a href="./vtf-io-io#user-content-#spamhandle-reset">¶</a>`
+    **reset**\ (*char*) -> None       :html:`<a id=#spamhandle-reset href="./vtf-io-io#user-content-#spamhandle-reset">¶</a>`
 
 
-    :html:`<a id=#spamhandle-send><strong>send</strong></a>`\ (*char*, *pipe*) -> bool :html:`<a href="./vtf-io-io#user-content-#spamhandle-send">¶</a>`
+    **send**\ (*char*, *pipe*) -> bool       :html:`<a id=#spamhandle-send href="./vtf-io-io#user-content-#spamhandle-send">¶</a>`
 
 
 
-*class* io.\ :html:`<a id=#spamhandlenicer><strong>SpamHandleNicer</strong></a>`\ (SpamHandle) :html:`<a href="./vtf-io-io#user-content-#spamhandlenicer">¶</a>`
+*class* io.\ **SpamHandleNicer**\ (SpamHandle)       :html:`<a id=#spamhandlenicer href="./vtf-io-io#user-content-#spamhandlenicer">¶</a>`
 
     Derived from SpamHandle_, modified in such a way that the repeated input of the defined types with
     the spam cadence is always discarded, except the pipe is empty.
 
 
-    :html:`<a id=#spamhandlenicer-__init__><strong>__init__</strong></a>`\ (\*\ *must_nice*, *spammax=0*, *spamtime=.4*) :html:`<a href="./vtf-io-io#user-content-#spamhandlenicer-__init__">¶</a>`
+    **__init__**\ (\*\ *must_nice*, *spammax=0*, *spamtime=.4*)       :html:`<a id=#spamhandlenicer-__init__ href="./vtf-io-io#user-content-#spamhandlenicer-__init__">¶</a>`
 
         A number of equal inputs allowed in spam time can be specified by `spammax`,
         `spamtime` defines the maximum cadence allowed.
@@ -302,19 +302,19 @@ Spam handlers
         `Char`_, `Key`_, `Mouse`_, `Reply`_, `EscSegment`_ and `ManualESC`_.
 
 
-*class* io.\ :html:`<a id=#spamhandleone><strong>SpamHandleOne</strong></a>`\ (SpamHandle) :html:`<a href="./vtf-io-io#user-content-#spamhandleone">¶</a>`
+*class* io.\ **SpamHandleOne**\ (SpamHandle)       :html:`<a id=#spamhandleone href="./vtf-io-io#user-content-#spamhandleone">¶</a>`
 
     Derived from SpamHandle_, modified in such a way that all input is discarded except when
     the pipe is empty.
 
 
-*class* io.\ :html:`<a id=#spamhandlerestrictive><strong>SpamHandleRestrictive</strong></a>`\ (SpamHandle) :html:`<a href="./vtf-io-io#user-content-#spamhandlerestrictive">¶</a>`
+*class* io.\ **SpamHandleRestrictive**\ (SpamHandle)       :html:`<a id=#spamhandlerestrictive href="./vtf-io-io#user-content-#spamhandlerestrictive">¶</a>`
 
     Derived from SpamHandle_, modified in such a way that the input of the defined types requires an
     empty pipe.
 
 
-    :html:`<a id=#spamhandlerestrictive-__init__><strong>__init__</strong></a>`\ (\*\ *exclusive*, *spammax=0*, *spamtime=.4*) :html:`<a href="./vtf-io-io#user-content-#spamhandlerestrictive-__init__">¶</a>`
+    **__init__**\ (\*\ *exclusive*, *spammax=0*, *spamtime=.4*)       :html:`<a id=#spamhandlerestrictive-__init__ href="./vtf-io-io#user-content-#spamhandlerestrictive-__init__">¶</a>`
 
         The "exclusive" ones are specified as types, basic types for inputs are
         `Char`_, `Key`_, `Mouse`_, `Reply`_, `EscSegment`_ and `ManualESC`_.
@@ -324,7 +324,7 @@ The StdinAdapter
 """"""""""""""""
 
 
-*class* io.\ :html:`<a id=#stdinadapter><strong>StdinAdapter</strong></a>`\ (Thread, TextIO) :html:`<a href="./vtf-io-io#user-content-#stdinadapter">¶</a>`
+*class* io.\ **StdinAdapter**\ (Thread, TextIO)       :html:`<a id=#stdinadapter href="./vtf-io-io#user-content-#stdinadapter">¶</a>`
 
     An adapter for ``sys.stdin``. This allows a more precise query about whether characters can be read from the
     stream (unlike select.select/msvcrt.kbhit, which in fact only consider a keystroke) and therefore a more dynamic
@@ -354,13 +354,13 @@ The StdinAdapter
     **modecho**: ModItem | ModDummy
 
 
-    :html:`<a id=#stdinadapter-__enter__><strong>__enter__</strong></a>`\ () :html:`<a href="./vtf-io-io#user-content-#stdinadapter-__enter__">¶</a>`
+    **__enter__**\ ()       :html:`<a id=#stdinadapter-__enter__ href="./vtf-io-io#user-content-#stdinadapter-__enter__">¶</a>`
 
 
-    :html:`<a id=#stdinadapter-__exit__><strong>__exit__</strong></a>`\ (*exc_type*, *exc_val*, *exc_tb*) :html:`<a href="./vtf-io-io#user-content-#stdinadapter-__exit__">¶</a>`
+    **__exit__**\ (*exc_type*, *exc_val*, *exc_tb*)       :html:`<a id=#stdinadapter-__exit__ href="./vtf-io-io#user-content-#stdinadapter-__exit__">¶</a>`
 
 
-    :html:`<a id=#stdinadapter-__init__><strong>__init__</strong></a>`\ (*mod=True*) :html:`<a href="./vtf-io-io#user-content-#stdinadapter-__init__">¶</a>`
+    **__init__**\ (*mod=True*)       :html:`<a id=#stdinadapter-__init__ href="./vtf-io-io#user-content-#stdinadapter-__init__">¶</a>`
 
         If `mod` is ``True``, the emulator is modified for the function of the object
         (non-block and non-echo if not already modified accordingly) and the reset via the
@@ -373,12 +373,12 @@ The StdinAdapter
             - RecursionError: if sys.stdin is already adapted.
 
 
-    :html:`<a id=#stdinadapter-clear><strong>clear</strong></a>`\ () -> None :html:`<a href="./vtf-io-io#user-content-#stdinadapter-clear">¶</a>`
+    **clear**\ () -> None       :html:`<a id=#stdinadapter-clear href="./vtf-io-io#user-content-#stdinadapter-clear">¶</a>`
 
         drain the adapter buffer pipe
 
 
-    :html:`<a id=#stdinadapter-exit><strong>exit</strong></a>`\ () :html:`<a href="./vtf-io-io#user-content-#stdinadapter-exit">¶</a>`
+    **exit**\ ()       :html:`<a id=#stdinadapter-exit href="./vtf-io-io#user-content-#stdinadapter-exit">¶</a>`
 
         [ Reset the emulator modifications and ] stop the thread loop after the next read from stdin (blocks).
         **Note** that if `mod` was set to ``True`` the read process of stdin is blocked not only until the next
@@ -386,17 +386,17 @@ The StdinAdapter
         from the buffer of the adapter; this requires the execution of ``adapter.get`` until an ``EOFError`` is raised!
 
 
-    :html:`<a id=#stdinadapter-fileno><strong>fileno</strong></a>`\ () -> int :html:`<a href="./vtf-io-io#user-content-#stdinadapter-fileno">¶</a>`
+    **fileno**\ () -> int       :html:`<a id=#stdinadapter-fileno href="./vtf-io-io#user-content-#stdinadapter-fileno">¶</a>`
 
         _stdin_.fileno()
 
 
-    :html:`<a id=#stdinadapter-flush><strong>flush</strong></a>`\ () -> None :html:`<a href="./vtf-io-io#user-content-#stdinadapter-flush">¶</a>`
+    **flush**\ () -> None       :html:`<a id=#stdinadapter-flush href="./vtf-io-io#user-content-#stdinadapter-flush">¶</a>`
 
         _stdin_.flush()
 
 
-    :html:`<a id=#stdinadapter-get><strong>get</strong></a>`\ (*block=True*) -> bytes :html:`<a href="./vtf-io-io#user-content-#stdinadapter-get">¶</a>`
+    **get**\ (*block=True*) -> bytes       :html:`<a id=#stdinadapter-get href="./vtf-io-io#user-content-#stdinadapter-get">¶</a>`
 
         Get a character from the buffer pipe of the adapter, `block` until a character is present or return ``b""``
         immediately if none is present.
@@ -405,45 +405,45 @@ The StdinAdapter
             - EOFError: The adapter has been marked for termination and the buffer is empty (``sys.stdin`` and ``kbhit`` being reset).
 
 
-    :html:`<a id=#stdinadapter-isatty><strong>isatty</strong></a>`\ () -> bool :html:`<a href="./vtf-io-io#user-content-#stdinadapter-isatty">¶</a>`
+    **isatty**\ () -> bool       :html:`<a id=#stdinadapter-isatty href="./vtf-io-io#user-content-#stdinadapter-isatty">¶</a>`
 
         _stdin_.isatty()
 
 
-    :html:`<a id=#stdinadapter-kbhit><strong>kbhit</strong></a>`\ () -> bool :html:`<a href="./vtf-io-io#user-content-#stdinadapter-kbhit">¶</a>`
+    **kbhit**\ () -> bool       :html:`<a id=#stdinadapter-kbhit href="./vtf-io-io#user-content-#stdinadapter-kbhit">¶</a>`
 
         Returns whether a character is in the pipe or in stdin to get.
 
 
-    :html:`<a id=#stdinadapter-read><strong>read</strong></a>`\ (*n*) -> str :html:`<a href="./vtf-io-io#user-content-#stdinadapter-read">¶</a>`
+    **read**\ (*n*) -> str       :html:`<a id=#stdinadapter-read href="./vtf-io-io#user-content-#stdinadapter-read">¶</a>`
 
         adapter.get()
 
 
-    :html:`<a id=#stdinadapter-readable><strong>readable</strong></a>`\ () -> bool :html:`<a href="./vtf-io-io#user-content-#stdinadapter-readable">¶</a>`
+    **readable**\ () -> bool       :html:`<a id=#stdinadapter-readable href="./vtf-io-io#user-content-#stdinadapter-readable">¶</a>`
 
         ``True``
 
 
-    :html:`<a id=#stdinadapter-run><strong>run</strong></a>`\ () -> None :html:`<a href="./vtf-io-io#user-content-#stdinadapter-run">¶</a>`
+    **run**\ () -> None       :html:`<a id=#stdinadapter-run href="./vtf-io-io#user-content-#stdinadapter-run">¶</a>`
 
         Read continuously from stdin while ``self.keepalive`` is ``True`` and put the read characters into a pipe.
         Block in the reading process until a character can be read.
 
 
-    :html:`<a id=#stdinadapter-start><strong>start</strong></a>`\ () -> None :html:`<a href="./vtf-io-io#user-content-#stdinadapter-start">¶</a>`
+    **start**\ () -> None       :html:`<a id=#stdinadapter-start href="./vtf-io-io#user-content-#stdinadapter-start">¶</a>`
 
         [Re-]Start the thread loop and overwrite ``sys.stdin`` and ``kbhit``.
 
 
-    :html:`<a id=#stdinadapter-stop><strong>stop</strong></a>`\ () -> None :html:`<a href="./vtf-io-io#user-content-#stdinadapter-stop">¶</a>`
+    **stop**\ () -> None       :html:`<a id=#stdinadapter-stop href="./vtf-io-io#user-content-#stdinadapter-stop">¶</a>`
 
         Stop the thread loop after the next read from stdin (blocks).
         Reset ``sys.stdin`` and ``kbhit`` after everything has been read from the buffer of the adapter;
         this requires the execution of ``adapter.get`` until an ``EOFError`` is raised!
 
 
-    :html:`<a id=#stdinadapter-writable><strong>writable</strong></a>`\ () -> bool :html:`<a href="./vtf-io-io#user-content-#stdinadapter-writable">¶</a>`
+    **writable**\ () -> bool       :html:`<a id=#stdinadapter-writable href="./vtf-io-io#user-content-#stdinadapter-writable">¶</a>`
 
         ``False``
 

@@ -89,7 +89,7 @@ Constants
 =========
 
 
-:html:`<a id=#nul_slc><strong>NUL_SLC</strong></a>`\   =  EscSlice([EscSegment("")], [(0, 0)], None, None) :html:`<a href="./vtf-iodata-esccontainer#user-content-#nul_slc">¶</a>`
+**NUL_SLC**\   =  EscSlice([EscSegment("")], [(0, 0)], None, None)       :html:`<a id=#nul_slc href="./vtf-iodata-esccontainer#user-content-#nul_slc">¶</a>`
 
     Assigned internally for a slice that is equivalent to ``""``.
 
@@ -98,19 +98,19 @@ Functions
 =========
 
 
-esccontainer.\ :html:`<a id=#__ec_abs__><strong>__ec_abs__</strong></a>`\ (*ec*) -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#__ec_abs__">¶</a>`
+esccontainer.\ **__ec_abs__**\ (*ec*) -> int       :html:`<a id=#__ec_abs__ href="./vtf-iodata-esccontainer#user-content-#__ec_abs__">¶</a>`
 
     Calculates the absolute data length of an EscContainer and stores the value in the EscContainer for repeated
     calls of ``__abs__()``. (Is called internally)
 
 
-esccontainer.\ :html:`<a id=#__ec_int__><strong>__ec_int__</strong></a>`\ (*ec*) -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#__ec_int__">¶</a>`
+esccontainer.\ **__ec_int__**\ (*ec*) -> int       :html:`<a id=#__ec_int__ href="./vtf-iodata-esccontainer#user-content-#__ec_int__">¶</a>`
 
     Calculates the length of an EscContainer's escape sequences and stores the value in the EscContainer for repeated
     calls of ``__int__()``. (Is called internally)
 
 
-esccontainer.\ :html:`<a id=#__ec_len__><strong>__ec_len__</strong></a>`\ (*ec*) -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#__ec_len__">¶</a>`
+esccontainer.\ **__ec_len__**\ (*ec*) -> int       :html:`<a id=#__ec_len__ href="./vtf-iodata-esccontainer#user-content-#__ec_len__">¶</a>`
 
     Calculates the length of the printable characters of an EscContainer and stores the value in the EscContainer for repeated
     calls of ``__len__()``. (Is called internally)
@@ -120,7 +120,7 @@ Objects
 =======
 
 
-*class* esccontainer.\ :html:`<a id=#esccontainer><strong>EscContainer</strong></a>`\ (str) :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer">¶</a>`
+*class* esccontainer.\ **EscContainer**\ (str)       :html:`<a id=#esccontainer href="./vtf-iodata-esccontainer#user-content-#esccontainer">¶</a>`
 
     A container for `EscSegment`_'s. Subclass of string.
 
@@ -168,43 +168,43 @@ Objects
 
     :html:`<a id=#esccontainer-attributes href="./vtf-iodata-esccontainer#user-content-#esccontainer-attributes">_¶</a>`
 
-    :html:`<a id=#esccontainer-__abs__><strong>__abs__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__abs__">¶</a>`
+    **__abs__**\ () -> int       :html:`<a id=#esccontainer-__abs__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__abs__">¶</a>`
     
         Returns the real data length (including escape sequences).
 
 
-    :html:`<a id=#esccontainer-__add__><strong>__add__</strong></a>`\ (*__o*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__add__">¶</a>`
+    **__add__**\ (*__o*) -> EscContainer       :html:`<a id=#esccontainer-__add__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__add__">¶</a>`
     
         Extends the segment sequence and returns a new EscContainer.
     
 
-    :html:`<a id=#esccontainer-__bool__><strong>__bool__</strong></a>`\ () -> bool :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__bool__">¶</a>`
+    **__bool__**\ () -> bool       :html:`<a id=#esccontainer-__bool__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__bool__">¶</a>`
     
         Returns whether data is stored.
 
 
-    :html:`<a id=#esccontainer-__getitem__><strong>__getitem__</strong></a>`\ (*item*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__getitem__">¶</a>`
+    **__getitem__**\ (*item*) -> EscContainer       :html:`<a id=#esccontainer-__getitem__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__getitem__">¶</a>`
     
         Works like ``str[...]`` but is oriented to the string fields.
     
 
-    :html:`<a id=#esccontainer-__int__><strong>__int__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__int__">¶</a>`
+    **__int__**\ () -> int       :html:`<a id=#esccontainer-__int__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__int__">¶</a>`
     
         Returns the length of the escape sequences
     
 
-    :html:`<a id=#esccontainer-__iter__><strong>__iter__</strong></a>`\ () -> Generator[tuple[EscSegment, tuple[int, int]]] :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__iter__">¶</a>`
+    **__iter__**\ () -> Generator[tuple[EscSegment, tuple[int, int]]]       :html:`<a id=#esccontainer-__iter__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__iter__">¶</a>`
 
         Returns a generator that generates pairs of (EscSegment, tuple[int, int]).
         The second field is the corresponding field in the print_index.
     
 
-    :html:`<a id=#esccontainer-__len__><strong>__len__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__len__">¶</a>`
+    **__len__**\ () -> int       :html:`<a id=#esccontainer-__len__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__len__">¶</a>`
     
         Returns the length of the printable string (excl. escape sequences).
     
 
-    :html:`<a id=#esccontainer-__lshift__><strong>__lshift__</strong></a>`\ (*other*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__lshift__">¶</a>`
+    **__lshift__**\ (*other*) -> EscContainer       :html:`<a id=#esccontainer-__lshift__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__lshift__">¶</a>`
 
         Appends the first intro escape sequence to `str` and returns a new EscContainer.
 
@@ -212,7 +212,7 @@ Objects
         >>> <EscContainer(first_into_field="\x1b[47m\x1b[32m"), ...>
 
 
-    :html:`<a id=#esccontainer-__mod__><strong>__mod__</strong></a>`\ (*args*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__mod__">¶</a>`
+    **__mod__**\ (*args*) -> EscContainer       :html:`<a id=#esccontainer-__mod__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__mod__">¶</a>`
 
         Format fstring (``%``) patterns in EscContainer. The arguments can be formulated as dict, tuple, or as a
         single.
@@ -237,17 +237,17 @@ Objects
             - KeyError(by printf (str.__mod__) -> dictionary assignment not found)
             
 
-    :html:`<a id=#esccontainer-__new__><strong>__new__</strong></a>`\ (*seg*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__new__">¶</a>`
+    **__new__**\ (*seg*) -> EscContainer       :html:`<a id=#esccontainer-__new__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__new__">¶</a>`
 
         Creates a new EscContainer with an EscSegment.
     
 
-    :html:`<a id=#esccontainer-__repr__><strong>__repr__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__repr__">¶</a>`
+    **__repr__**\ () -> str       :html:`<a id=#esccontainer-__repr__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__repr__">¶</a>`
     
         Representative string.
 
 
-    :html:`<a id=#esccontainer-__rshift__><strong>__rshift__</strong></a>`\ (*other*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-__rshift__">¶</a>`
+    **__rshift__**\ (*other*) -> EscContainer       :html:`<a id=#esccontainer-__rshift__ href="./vtf-iodata-esccontainer#user-content-#esccontainer-__rshift__">¶</a>`
     
         Appends to the last outro escape sequence and returns a new EscContainer
 
@@ -255,13 +255,13 @@ Objects
         >>> <EscContainer(..., last_outro_field="\x1b[m\x1b[31m")>
 
 
-    :html:`<a id=#esccontainer-assimilate><strong>assimilate</strong></a>`\ (*__o*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-assimilate">¶</a>`
+    **assimilate**\ (*__o*) -> EscContainer       :html:`<a id=#esccontainer-assimilate href="./vtf-iodata-esccontainer#user-content-#esccontainer-assimilate">¶</a>`
     
         Merge the segments at the intersection points if both parts do not contain any escape sequences or if
         they are identical. Otherwise, append the segment.
     
 
-    :html:`<a id=#esccontainer-assimilate_string><strong>assimilate_string</strong></a>`\ (*__o*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-assimilate_string">¶</a>`
+    **assimilate_string**\ (*__o*) -> EscContainer       :html:`<a id=#esccontainer-assimilate_string href="./vtf-iodata-esccontainer#user-content-#esccontainer-assimilate_string">¶</a>`
     
         Gradation of ``assimilate()``.
     
@@ -269,23 +269,23 @@ Objects
         Otherwise, append the segment.
     
 
-    :html:`<a id=#esccontainer-clean><strong>clean</strong></a>`\ () -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-clean">¶</a>`
+    **clean**\ () -> EscContainer       :html:`<a id=#esccontainer-clean href="./vtf-iodata-esccontainer#user-content-#esccontainer-clean">¶</a>`
     
         Removes rudimentary segments (inplace).
     
 
-    :html:`<a id=#esccontainer-endswith_esc><strong>endswith_esc</strong></a>`\ () -> bool :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-endswith_esc">¶</a>`
+    **endswith_esc**\ () -> bool       :html:`<a id=#esccontainer-endswith_esc href="./vtf-iodata-esccontainer#user-content-#esccontainer-endswith_esc">¶</a>`
     
         Return whether an escape sequence field is assigned in the last segment in the container.
     
 
-    *overload* :html:`<a id=#esccontainer-formatting><strong>formatting</strong></a>`\ (*next_arg*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-formatting">¶</a>`
+    *overload* **formatting**\ (*next_arg*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscContainer       :html:`<a id=#esccontainer-formatting href="./vtf-iodata-esccontainer#user-content-#esccontainer-formatting">¶</a>`
 
-    *overload* :html:`<a id=#esccontainer-formatting><strong>formatting</strong></a>`\ (*kw_args*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-formatting">¶</a>`
+    *overload* **formatting**\ (*kw_args*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscContainer       :html:`<a id=#esccontainer-formatting href="./vtf-iodata-esccontainer#user-content-#esccontainer-formatting">¶</a>`
 
-    *overload* :html:`<a id=#esccontainer-formatting><strong>formatting</strong></a>`\ (*arg_tuple*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-formatting">¶</a>`
+    *overload* **formatting**\ (*arg_tuple*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscContainer       :html:`<a id=#esccontainer-formatting href="./vtf-iodata-esccontainer#user-content-#esccontainer-formatting">¶</a>`
 
-    :html:`<a id=#esccontainer-formatting><strong>formatting</strong></a>`\ (*args*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-formatting">¶</a>`
+    **formatting**\ (*args*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscContainer       :html:`<a id=#esccontainer-formatting href="./vtf-iodata-esccontainer#user-content-#esccontainer-formatting">¶</a>`
     
         Format fstring (``%``) patterns in EscContainer. The arguments can be formulated as dict, tuple, or callable.
 
@@ -317,23 +317,23 @@ Objects
             - KeyError(by printf (str.__mod__) -> dictionary assignment not found)
             
 
-    *classmethod* :html:`<a id=#esccontainer-fromattr><strong>fromattr</strong></a>`\ (*seq*, *idx*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-fromattr">¶</a>`
+    *classmethod* **fromattr**\ (*seq*, *idx*) -> EscContainer       :html:`<a id=#esccontainer-fromattr href="./vtf-iodata-esccontainer#user-content-#esccontainer-fromattr">¶</a>`
 
         Create a new `EscContainer` from a list of `EscSegments` and an index of lengths
         of the total printable characters in relation to `EscSegment` positions.
     
 
-    *classmethod* :html:`<a id=#esccontainer-fromslice><strong>fromslice</strong></a>`\ (*slc*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-fromslice">¶</a>`
+    *classmethod* **fromslice**\ (*slc*) -> EscContainer       :html:`<a id=#esccontainer-fromslice href="./vtf-iodata-esccontainer#user-content-#esccontainer-fromslice">¶</a>`
 
         Create a new `EscContainer` from a EscSlice_ object.
     
 
-    :html:`<a id=#esccontainer-has_escape><strong>has_escape</strong></a>`\ () -> bool :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-has_escape">¶</a>`
+    **has_escape**\ () -> bool       :html:`<a id=#esccontainer-has_escape href="./vtf-iodata-esccontainer#user-content-#esccontainer-has_escape">¶</a>`
     
         Return whether an escape sequence field is assigned.
     
 
-    *classmethod* :html:`<a id=#esccontainer-more><strong>more</strong></a>`\ (\*\ *i_s_o*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-more">¶</a>`
+    *classmethod* **more**\ (\*\ *i_s_o*) -> EscContainer       :html:`<a id=#esccontainer-more href="./vtf-iodata-esccontainer#user-content-#esccontainer-more">¶</a>`
     
         Create a EscContainer from a sequence of
     
@@ -342,41 +342,41 @@ Objects
 
     .. _EscContainer.n_segments():
 
-    :html:`<a id=#esccontainer-n_segments><strong>n_segments</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-n_segments">¶</a>`
+    **n_segments**\ () -> int       :html:`<a id=#esccontainer-n_segments href="./vtf-iodata-esccontainer#user-content-#esccontainer-n_segments">¶</a>`
     
         Return the number of segments in the container.
     
 
-    *classmethod* :html:`<a id=#esccontainer-new><strong>new</strong></a>`\ (*intro=''*, *string=''*, *outro=''*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-new">¶</a>`
+    *classmethod* **new**\ (*intro=''*, *string=''*, *outro=''*) -> EscContainer       :html:`<a id=#esccontainer-new href="./vtf-iodata-esccontainer#user-content-#esccontainer-new">¶</a>`
 
         Create a new EscSegment_ and from it a new EscContainer.
     
 
-    :html:`<a id=#esccontainer-out><strong>out</strong></a>`\ () -> TextIO :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-out">¶</a>`
+    **out**\ () -> TextIO       :html:`<a id=#esccontainer-out href="./vtf-iodata-esccontainer#user-content-#esccontainer-out">¶</a>`
     
         Write the sequence to stdout, then flush and return stdout.
     
 
-    :html:`<a id=#esccontainer-printable><strong>printable</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-printable">¶</a>`
+    **printable**\ () -> str       :html:`<a id=#esccontainer-printable href="./vtf-iodata-esccontainer#user-content-#esccontainer-printable">¶</a>`
     
         Return the string fields as one string.
     
 
-    *overload* :html:`<a id=#esccontainer-slicing><strong>slicing</strong></a>`\ (\*, *regard_string*) -> EscSlice :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-slicing">¶</a>`
+    *overload* **slicing**\ (\*, *regard_string*) -> EscSlice       :html:`<a id=#esccontainer-slicing href="./vtf-iodata-esccontainer#user-content-#esccontainer-slicing">¶</a>`
 
-    *overload* :html:`<a id=#esccontainer-slicing><strong>slicing</strong></a>`\ (\*, *regard_segments*) -> EscSlice :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-slicing">¶</a>`
+    *overload* **slicing**\ (\*, *regard_segments*) -> EscSlice       :html:`<a id=#esccontainer-slicing href="./vtf-iodata-esccontainer#user-content-#esccontainer-slicing">¶</a>`
 
-    :html:`<a id=#esccontainer-slicing><strong>slicing</strong></a>`\ (\*, *regard_string=0*, *regard_segments=None*) -> EscSlice :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-slicing">¶</a>`
+    **slicing**\ (\*, *regard_string=0*, *regard_segments=None*) -> EscSlice       :html:`<a id=#esccontainer-slicing href="./vtf-iodata-esccontainer#user-content-#esccontainer-slicing">¶</a>`
     
         Create a EscSlice_ object with regard to the string or the sequence of EscSegment's.
     
 
-    :html:`<a id=#esccontainer-startswith_esc><strong>startswith_esc</strong></a>`\ () -> bool :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-startswith_esc">¶</a>`
+    **startswith_esc**\ () -> bool       :html:`<a id=#esccontainer-startswith_esc href="./vtf-iodata-esccontainer#user-content-#esccontainer-startswith_esc">¶</a>`
     
         Return whether an escape sequence field is assigned in the first segment in the container.
 
 
-    :html:`<a id=#esccontainer-wrap><strong>wrap</strong></a>`\ (*sufseq*, *preseq*, \*, *inner=False*, *cellular=False*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#esccontainer-wrap">¶</a>`
+    **wrap**\ (*sufseq*, *preseq*, \*, *inner=False*, *cellular=False*) -> EscContainer       :html:`<a id=#esccontainer-wrap href="./vtf-iodata-esccontainer#user-content-#esccontainer-wrap">¶</a>`
 
         Executes the wrap_ method on each segment if `cellular` is True.
         Otherwise, extends the intro sequence of the first EscSegment
@@ -391,7 +391,7 @@ Objects
             >>> <EscContainer(first EscSegment(intro="\x1b[32m\x1b[47m", ...), ..., last EscSegment(..., outtro="\x1b[31m\x1b[m"))>
 
 
-*class* esccontainer.\ :html:`<a id=#escsegment><strong>EscSegment</strong></a>`\ (str) :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment">¶</a>`
+*class* esccontainer.\ **EscSegment**\ (str)       :html:`<a id=#escsegment href="./vtf-iodata-esccontainer#user-content-#escsegment">¶</a>`
 
     
         Data type for escape sequences. Subclass of string.
@@ -457,42 +457,42 @@ Objects
     **string**: str
 
 
-    :html:`<a id=#escsegment-__abs__><strong>__abs__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__abs__">¶</a>`
+    **__abs__**\ () -> int       :html:`<a id=#escsegment-__abs__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__abs__">¶</a>`
 
         Returns the real data length (including escape sequences).
 
 
-    :html:`<a id=#escsegment-__add__><strong>__add__</strong></a>`\ (*__o*) -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__add__">¶</a>`
+    **__add__**\ (*__o*) -> EscContainer       :html:`<a id=#escsegment-__add__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__add__">¶</a>`
 
         Extends the sequence and creates an EscContainer.
 
 
-    :html:`<a id=#escsegment-__and__><strong>__and__</strong></a>`\ (*string*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__and__">¶</a>`
+    **__and__**\ (*string*) -> EscSegment       :html:`<a id=#escsegment-__and__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__and__">¶</a>`
 
         Appends `string` to the string field and returns a new EscSegment
 
 
-    :html:`<a id=#escsegment-__bool__><strong>__bool__</strong></a>`\ () -> bool :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__bool__">¶</a>`
+    **__bool__**\ () -> bool       :html:`<a id=#escsegment-__bool__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__bool__">¶</a>`
 
         Returns whether data is stored.
 
 
-    :html:`<a id=#escsegment-__getitem__><strong>__getitem__</strong></a>`\ (*item*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__getitem__">¶</a>`
+    **__getitem__**\ (*item*) -> EscSegment       :html:`<a id=#escsegment-__getitem__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__getitem__">¶</a>`
     
         Works like ``str[...]`` but is oriented to the string fields.
     
 
-    :html:`<a id=#escsegment-__int__><strong>__int__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__int__">¶</a>`
+    **__int__**\ () -> int       :html:`<a id=#escsegment-__int__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__int__">¶</a>`
     
         Returns the length of the escape sequences
     
 
-    :html:`<a id=#escsegment-__len__><strong>__len__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__len__">¶</a>`
+    **__len__**\ () -> int       :html:`<a id=#escsegment-__len__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__len__">¶</a>`
     
         Returns the length of the printable string (excl. escape sequences)
     
 
-    :html:`<a id=#escsegment-__lshift__><strong>__lshift__</strong></a>`\ (*other*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__lshift__">¶</a>`
+    **__lshift__**\ (*other*) -> EscSegment       :html:`<a id=#escsegment-__lshift__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__lshift__">¶</a>`
 
         Appends the intro escape sequence to `str` and returns a new EscSegment.
 
@@ -500,7 +500,7 @@ Objects
         >>> <EscSegment(intro="\x1b[47m\x1b[32m"), ...>
 
 
-    :html:`<a id=#escsegment-__mod__><strong>__mod__</strong></a>`\ (*args*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__mod__">¶</a>`
+    **__mod__**\ (*args*) -> EscSegment       :html:`<a id=#escsegment-__mod__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__mod__">¶</a>`
 
         Format fstring (``%``) patterns in EscSegment. The arguments can be formulated as dict, tuple, or as a
         single.
@@ -525,22 +525,22 @@ Objects
             - KeyError(by printf (str.__mod__) -> dictionary assignment not found)
 
 
-    :html:`<a id=#escsegment-__new__><strong>__new__</strong></a>`\ (*string*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__new__">¶</a>`
+    **__new__**\ (*string*) -> EscSegment       :html:`<a id=#escsegment-__new__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__new__">¶</a>`
     
         Creates a new EscContainer with `string` in the string field.
     
 
-    :html:`<a id=#escsegment-__reduce__><strong>__reduce__</strong></a>`\ () -> tuple[Callable[ [str, str, str], EscSegment], tuple[str, str, str]] :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__reduce__">¶</a>`
+    **__reduce__**\ () -> tuple[Callable[ [str, str, str], EscSegment], tuple[str, str, str]]       :html:`<a id=#escsegment-__reduce__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__reduce__">¶</a>`
     
         Pickler support
     
 
-    :html:`<a id=#escsegment-__repr__><strong>__repr__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__repr__">¶</a>`
+    **__repr__**\ () -> str       :html:`<a id=#escsegment-__repr__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__repr__">¶</a>`
     
         Representative string.
     
 
-    :html:`<a id=#escsegment-__rshift__><strong>__rshift__</strong></a>`\ (*other*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-__rshift__">¶</a>`
+    **__rshift__**\ (*other*) -> EscSegment       :html:`<a id=#escsegment-__rshift__ href="./vtf-iodata-esccontainer#user-content-#escsegment-__rshift__">¶</a>`
     
         Appends to the outro escape sequence and returns a new EscSegment.
 
@@ -548,13 +548,13 @@ Objects
         >>> <EscSegment(..., outro="\x1b[m\x1b[31m")>
 
 
-    :html:`<a id=#escsegment-assimilate><strong>assimilate</strong></a>`\ (*__o*) -> EscSegment | EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-assimilate">¶</a>`
+    **assimilate**\ (*__o*) -> EscSegment | EscContainer       :html:`<a id=#escsegment-assimilate href="./vtf-iodata-esccontainer#user-content-#escsegment-assimilate">¶</a>`
     
         Merge the segments at the intersection points if both parts do not contain any escape sequences or if
         they are identical. Otherwise, append the segment.
     
 
-    :html:`<a id=#escsegment-assimilate_string><strong>assimilate_string</strong></a>`\ (*__o*) -> EscSegment | EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-assimilate_string">¶</a>`
+    **assimilate_string**\ (*__o*) -> EscSegment | EscContainer       :html:`<a id=#escsegment-assimilate_string href="./vtf-iodata-esccontainer#user-content-#escsegment-assimilate_string">¶</a>`
     
         Gradation of ``assimilate()``.
     
@@ -562,19 +562,19 @@ Objects
         Otherwise, append the segment.
     
 
-    :html:`<a id=#escsegment-endswith_esc><strong>endswith_esc</strong></a>`\ () -> bool :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-endswith_esc">¶</a>`
+    **endswith_esc**\ () -> bool       :html:`<a id=#escsegment-endswith_esc href="./vtf-iodata-esccontainer#user-content-#escsegment-endswith_esc">¶</a>`
     
         Return whether an escape sequence field is assigned in the last segment in the container.
         (Duck typing method; alias to `has_escape()`).
     
 
-    *overload* :html:`<a id=#escsegment-formatting><strong>formatting</strong></a>`\ (*next_arg*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-formatting">¶</a>`
+    *overload* **formatting**\ (*next_arg*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscSegment       :html:`<a id=#escsegment-formatting href="./vtf-iodata-esccontainer#user-content-#escsegment-formatting">¶</a>`
 
-    *overload* :html:`<a id=#escsegment-formatting><strong>formatting</strong></a>`\ (*kw_args*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-formatting">¶</a>`
+    *overload* **formatting**\ (*kw_args*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscSegment       :html:`<a id=#escsegment-formatting href="./vtf-iodata-esccontainer#user-content-#escsegment-formatting">¶</a>`
 
-    *overload* :html:`<a id=#escsegment-formatting><strong>formatting</strong></a>`\ (*arg_tuple*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-formatting">¶</a>`
+    *overload* **formatting**\ (*arg_tuple*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscSegment       :html:`<a id=#escsegment-formatting href="./vtf-iodata-esccontainer#user-content-#escsegment-formatting">¶</a>`
 
-    :html:`<a id=#escsegment-formatting><strong>formatting</strong></a>`\ (*args*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-formatting">¶</a>`
+    **formatting**\ (*args*, /, \*, *as_str=False*, *as_str_if_esc=False*) -> str | EscSegment       :html:`<a id=#escsegment-formatting href="./vtf-iodata-esccontainer#user-content-#escsegment-formatting">¶</a>`
 
         Format fstring (``%``) patterns in EscSegment. The arguments can be formulated as dict, tuple, or callable.
 
@@ -606,58 +606,58 @@ Objects
             - KeyError(by printf (str.__mod__) -> dictionary assignment not found)
 
 
-    :html:`<a id=#escsegment-has_escape><strong>has_escape</strong></a>`\ () -> bool :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-has_escape">¶</a>`
+    **has_escape**\ () -> bool       :html:`<a id=#escsegment-has_escape href="./vtf-iodata-esccontainer#user-content-#escsegment-has_escape">¶</a>`
     
         Return whether an escape sequence field is assigned.
 
 
-    :html:`<a id=#escsegment-n_segments><strong>n_segments</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-n_segments">¶</a>`
+    **n_segments**\ () -> int       :html:`<a id=#escsegment-n_segments href="./vtf-iodata-esccontainer#user-content-#escsegment-n_segments">¶</a>`
     
         Return the number of segments in the container (Duck typing method; returns 1).
     
 
-    *classmethod* :html:`<a id=#escsegment-new><strong>new</strong></a>`\ (*intro=''*, *string=''*, *outro=''*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-new">¶</a>`
+    *classmethod* **new**\ (*intro=''*, *string=''*, *outro=''*) -> EscSegment       :html:`<a id=#escsegment-new href="./vtf-iodata-esccontainer#user-content-#escsegment-new">¶</a>`
     
         Creates a new EscSegment. Each field can be assigned.
     
 
-    *classmethod* :html:`<a id=#escsegment-new_esc><strong>new_esc</strong></a>`\ (\*\ *params*, *string=''*, *outro=''*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-new_esc">¶</a>`
+    *classmethod* **new_esc**\ (\*\ *params*, *string=''*, *outro=''*) -> EscSegment       :html:`<a id=#escsegment-new_esc href="./vtf-iodata-esccontainer#user-content-#escsegment-new_esc">¶</a>`
     
         Creates an escape sequence from `params` (puts ESC in front of it) and puts it into the intro field.
     
 
-    *staticmethod* :html:`<a id=#escsegment-new_nul><strong>new_nul</strong></a>`\ (\*\ *_*, \**\ *__*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-new_nul">¶</a>`
+    *staticmethod* **new_nul**\ (\*\ *_*, \**\ *__*) -> EscSegment       :html:`<a id=#escsegment-new_nul href="./vtf-iodata-esccontainer#user-content-#escsegment-new_nul">¶</a>`
     
         Creates an ``EscSegment(intro='', string='', outro='')``.
     
 
-    *classmethod* :html:`<a id=#escsegment-new_pur><strong>new_pur</strong></a>`\ (*esc=''*, *esc_string=''*, *term=''*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-new_pur">¶</a>`
+    *classmethod* **new_pur**\ (*esc=''*, *esc_string=''*, *term=''*) -> EscSegment       :html:`<a id=#escsegment-new_pur href="./vtf-iodata-esccontainer#user-content-#escsegment-new_pur">¶</a>`
     
         Intended for terminated string escapes. Ignores the length of the string.
         (**Unstable**)
     
 
-    *staticmethod* :html:`<a id=#escsegment-new_raw><strong>new_raw</strong></a>`\ (\*\ *params*) -> str :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-new_raw">¶</a>`
+    *staticmethod* **new_raw**\ (\*\ *params*) -> str       :html:`<a id=#escsegment-new_raw href="./vtf-iodata-esccontainer#user-content-#escsegment-new_raw">¶</a>`
     
         Creates a new escape sequence (**type str**) from `params`. Prepends the ESC character.
 
 
-    :html:`<a id=#escsegment-out><strong>out</strong></a>`\ () -> TextIO :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-out">¶</a>`
+    **out**\ () -> TextIO       :html:`<a id=#escsegment-out href="./vtf-iodata-esccontainer#user-content-#escsegment-out">¶</a>`
     
         Write the sequence to stdout, then flush and return stdout.
 
 
-    :html:`<a id=#escsegment-printable><strong>printable</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-printable">¶</a>`
+    **printable**\ () -> str       :html:`<a id=#escsegment-printable href="./vtf-iodata-esccontainer#user-content-#escsegment-printable">¶</a>`
     
         Return the string field.
     
 
-    :html:`<a id=#escsegment-startswith_esc><strong>startswith_esc</strong></a>`\ () -> bool :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-startswith_esc">¶</a>`
+    **startswith_esc**\ () -> bool       :html:`<a id=#escsegment-startswith_esc href="./vtf-iodata-esccontainer#user-content-#escsegment-startswith_esc">¶</a>`
     
         Return whether an escape sequence field is assigned in the first segment in the container.
         (Duck
 
-    :html:`<a id=#escsegment-wrap><strong>wrap</strong></a>`\ (*sufseq*, *preseq*, \*, *inner=False*, *cellular=False*) -> EscSegment :html:`<a href="./vtf-iodata-esccontainer#user-content-#escsegment-wrap">¶</a>`
+    **wrap**\ (*sufseq*, *preseq*, \*, *inner=False*, *cellular=False*) -> EscSegment       :html:`<a id=#escsegment-wrap href="./vtf-iodata-esccontainer#user-content-#escsegment-wrap">¶</a>`
     
         Extends the intro and outro sequence depending on `inner`:
 
@@ -670,7 +670,7 @@ Objects
         `cellular` is duck typing, takes effect only in `EscContainer.warp()`_.
 
 
-*class* esccontainer.\ :html:`<a id=#escslice><strong>EscSlice</strong></a>`\ (NamedTuple) :html:`<a href="./vtf-iodata-esccontainer#user-content-#escslice">¶</a>`
+*class* esccontainer.\ **EscSlice**\ (NamedTuple)       :html:`<a id=#escslice href="./vtf-iodata-esccontainer#user-content-#escslice">¶</a>`
 
     Slice object for EscContainer.
     
@@ -687,13 +687,13 @@ Objects
 
     **stop**: int | None
 
-    :html:`<a id=#escslice-exact><strong>exact</strong></a>`\ () -> EscSlice :html:`<a href="./vtf-iodata-esccontainer#user-content-#escslice-exact">¶</a>`
+    **exact**\ () -> EscSlice       :html:`<a id=#escslice-exact href="./vtf-iodata-esccontainer#user-content-#escslice-exact">¶</a>`
     
 
-    :html:`<a id=#escslice-make><strong>make</strong></a>`\ () -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#escslice-make">¶</a>`
+    **make**\ () -> EscContainer       :html:`<a id=#escslice-make href="./vtf-iodata-esccontainer#user-content-#escslice-make">¶</a>`
     
 
-    :html:`<a id=#escslice-makeexact><strong>makeexact</strong></a>`\ () -> EscContainer :html:`<a href="./vtf-iodata-esccontainer#user-content-#escslice-makeexact">¶</a>`
+    **makeexact**\ () -> EscContainer       :html:`<a id=#escslice-makeexact href="./vtf-iodata-esccontainer#user-content-#escslice-makeexact">¶</a>`
 
 
 ****

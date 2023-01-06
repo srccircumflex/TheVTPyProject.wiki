@@ -42,7 +42,7 @@ Functions
 =========
 
 
-replies.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Reply | Type[Reply] :html:`<a href="./vtf-iodata-replies#user-content-#eval">¶</a>`
+replies.\ **Eval**\ (*x*) -> Reply | Type[Reply]       :html:`<a id=#eval href="./vtf-iodata-replies#user-content-#eval">¶</a>`
 
     Return a Reply_ object or type from a representative sting.
 
@@ -50,7 +50,7 @@ replies.\ :html:`<a id=#eval><strong>Eval</strong></a>`\ (*x*) -> Reply | Type[R
         - ValueError(exception) on errors with the original exception as argument.
 
 
-*class* replies.\ :html:`<a id=#invalidreplyerror><strong>InvalidReplyError</strong></a>`\ (ValueError) :html:`<a href="./vtf-iodata-replies#user-content-#invalidreplyerror">¶</a>`
+*class* replies.\ **InvalidReplyError**\ (ValueError)       :html:`<a id=#invalidreplyerror href="./vtf-iodata-replies#user-content-#invalidreplyerror">¶</a>`
 
     Raised if the reply is invalid (handled by vtiinterpreter).
 
@@ -63,7 +63,7 @@ Datatypes
 ---------
 
 
-*class* replies.\ :html:`<a id=#reply><strong>Reply</strong></a>`\  :html:`<a href="./vtf-iodata-replies#user-content-#reply">¶</a>`
+*class* replies.\ **Reply**\        :html:`<a id=#reply href="./vtf-iodata-replies#user-content-#reply">¶</a>`
 
     The base class for replies.
 
@@ -88,7 +88,7 @@ Datatypes
         origin sequence
 
 
-    :html:`<a id=#reply-__contains__><strong>__contains__</strong></a>`\ (*name*) :html:`<a href="./vtf-iodata-replies#user-content-#reply-__contains__">¶</a>`
+    **__contains__**\ (*name*)       :html:`<a id=#reply-__contains__ href="./vtf-iodata-replies#user-content-#reply-__contains__">¶</a>`
     
         Return whether the reply type contains the value with `name`.
         Not case sensitive and spaces are converted to ``"_"``.
@@ -96,13 +96,13 @@ Datatypes
         >>> "id" in <ReplyCKS>
     
 
-    :html:`<a id=#reply-__eq__><strong>__eq__</strong></a>`\ (*other*) :html:`<a href="./vtf-iodata-replies#user-content-#reply-__eq__">¶</a>`
+    **__eq__**\ (*other*)       :html:`<a id=#reply-__eq__ href="./vtf-iodata-replies#user-content-#reply-__eq__">¶</a>`
     
         Return whether `other` is the same kind of instance and the defined parameters of the
         reference object correlate with those of the `other` one.
     
 
-    :html:`<a id=#reply-__getitem__><strong>__getitem__</strong></a>`\ (*name*) :html:`<a href="./vtf-iodata-replies#user-content-#reply-__getitem__">¶</a>`
+    **__getitem__**\ (*name*)       :html:`<a id=#reply-__getitem__ href="./vtf-iodata-replies#user-content-#reply-__getitem__">¶</a>`
     
         Get the reply value by `name`. Not case sensitive and spaces are converted to ``"_"``.
 
@@ -113,17 +113,17 @@ Datatypes
             - AttributeError if the value is not available.
 
 
-    :html:`<a id=#reply-__hash__><strong>__hash__</strong></a>`\ () -> int :html:`<a href="./vtf-iodata-replies#user-content-#reply-__hash__">¶</a>`
+    **__hash__**\ () -> int       :html:`<a id=#reply-__hash__ href="./vtf-iodata-replies#user-content-#reply-__hash__">¶</a>`
 
         hash of ``repr(self)``
 
 
-    :html:`<a id=#reply-__init__><strong>__init__</strong></a>`\ (\*\ *args*, \**\ *kwargs*) :html:`<a href="./vtf-iodata-replies#user-content-#reply-__init__">¶</a>`
+    **__init__**\ (\*\ *args*, \**\ *kwargs*)       :html:`<a id=#reply-__init__ href="./vtf-iodata-replies#user-content-#reply-__init__">¶</a>`
 
         Create a reference object over the parent class.
 
 
-    :html:`<a id=#reply-__iter__><strong>__iter__</strong></a>`\ () -> Generator[tuple[str, Any]]: :html:`<a href="./vtf-iodata-replies#user-content-#reply-__iter__">¶</a>`
+    **__iter__**\ () -> Generator[tuple[str, Any]]:       :html:`<a id=#reply-__iter__ href="./vtf-iodata-replies#user-content-#reply-__iter__">¶</a>`
 
         Generator[<(reply value name, reply value)>]
 
@@ -131,12 +131,12 @@ Datatypes
             - AttributeError: REPLY_VALUES of the parent class are None
 
 
-    :html:`<a id=#reply-__repr__><strong>__repr__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-replies#user-content-#reply-__repr__">¶</a>`
+    **__repr__**\ () -> str       :html:`<a id=#reply-__repr__ href="./vtf-iodata-replies#user-content-#reply-__repr__">¶</a>`
 
         special
     
 
-    :html:`<a id=#reply-__str__><strong>__str__</strong></a>`\ () -> str :html:`<a href="./vtf-iodata-replies#user-content-#reply-__str__">¶</a>`
+    **__str__**\ () -> str       :html:`<a id=#reply-__str__ href="./vtf-iodata-replies#user-content-#reply-__str__">¶</a>`
 
         ``SEQ``
 
@@ -144,7 +144,7 @@ Datatypes
             - TypeError: SEQS of reference objects are None
     
 
-    *staticmethod* :html:`<a id=#reply-eval><strong>eval</strong></a>`\ (*x*) -> Reply :html:`<a href="./vtf-iodata-replies#user-content-#reply-eval">¶</a>`
+    *staticmethod* **eval**\ (*x*) -> Reply       :html:`<a id=#reply-eval href="./vtf-iodata-replies#user-content-#reply-eval">¶</a>`
     
         Create a `Reply` object from a representative sting of a `Reply` object.
 
@@ -153,7 +153,7 @@ Datatypes
     
 
 
-*class* replies.\ :html:`<a id=#replycks><strong>ReplyCKS</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replycks">¶</a>`
+*class* replies.\ **ReplyCKS**\ (Reply)       :html:`<a id=#replycks href="./vtf-iodata-replies#user-content-#replycks">¶</a>`
 
     [DECCKSR] Memory Checksum Report
     
@@ -168,7 +168,7 @@ Datatypes
      ; `xterm/CSI/DSR-DEC/DECCKSR`_
 
 
-    :html:`<a id=#replycks-__init__><strong>__init__</strong></a>`\ (\*, *ID=None*, *CHECKSUM=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replycks-__init__">¶</a>`
+    **__init__**\ (\*, *ID=None*, *CHECKSUM=None*)       :html:`<a id=#replycks-__init__ href="./vtf-iodata-replies#user-content-#replycks-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -177,7 +177,7 @@ Datatypes
 
 
 
-*class* replies.\ :html:`<a id=#replycp><strong>ReplyCP</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replycp">¶</a>`
+*class* replies.\ **ReplyCP**\ (Reply)       :html:`<a id=#replycp href="./vtf-iodata-replies#user-content-#replycp">¶</a>`
 
     [CPR] Cursor Position Report | [DECXCPR] Extended Cursor Position
     
@@ -195,7 +195,7 @@ Datatypes
      ; `xterm/CSI/DSR-DEC/DECXCPR`_
 
 
-    :html:`<a id=#replycp-__init__><strong>__init__</strong></a>`\ (\*, *PAGE=None*, *x=None*, *y=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replycp-__init__">¶</a>`
+    **__init__**\ (\*, *PAGE=None*, *x=None*, *y=None*)       :html:`<a id=#replycp-__init__ href="./vtf-iodata-replies#user-content-#replycp-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -205,7 +205,7 @@ Datatypes
         or as a range ( ``tuple(<start>, <stop>)`` ).
 
 
-*class* replies.\ :html:`<a id=#replyda><strong>ReplyDA</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replyda">¶</a>`
+*class* replies.\ **ReplyDA**\ (Reply)       :html:`<a id=#replyda href="./vtf-iodata-replies#user-content-#replyda">¶</a>`
 
     [DA1] Primary Device Attributes
     
@@ -264,7 +264,7 @@ Datatypes
      ; `microsoft/console-virtual-terminal-sequences/query-state`_
 
 
-    :html:`<a id=#replyda-__init__><strong>__init__</strong></a>`\ (\*, *VT=None*, *PARAMS=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replyda-__init__">¶</a>`
+    **__init__**\ (\*, *VT=None*, *PARAMS=None*)       :html:`<a id=#replyda-__init__ href="./vtf-iodata-replies#user-content-#replyda-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -278,7 +278,7 @@ Datatypes
         the comparison becomes true if every value from it is present in the object.
 
 
-*class* replies.\ :html:`<a id=#replydecpm><strong>ReplyDECPM</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replydecpm">¶</a>`
+*class* replies.\ **ReplyDECPM**\ (Reply)       :html:`<a id=#replydecpm href="./vtf-iodata-replies#user-content-#replydecpm">¶</a>`
 
     [DECRQM] Request DEC Mode [DECRPM]
 
@@ -302,7 +302,7 @@ Datatypes
      ; `xterm/CSI/DECRQM`_
 
 
-    :html:`<a id=#replydecpm-__init__><strong>__init__</strong></a>`\ (\*, *MODE=None*, *VALUE=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replydecpm-__init__">¶</a>`
+    **__init__**\ (\*, *MODE=None*, *VALUE=None*)       :html:`<a id=#replydecpm-__init__ href="./vtf-iodata-replies#user-content-#replydecpm-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -311,7 +311,7 @@ Datatypes
         To represent a selection of possible values, these can be represented by a tuple.
 
         
-*class* replies.\ :html:`<a id=#replyoscolor><strong>ReplyOSColor</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replyoscolor">¶</a>`
+*class* replies.\ **ReplyOSColor**\ (Reply)       :html:`<a id=#replyoscolor href="./vtf-iodata-replies#user-content-#replyoscolor">¶</a>`
 
     [OSC] Operating System Command Color Palette Reply
 
@@ -357,7 +357,7 @@ Datatypes
      ; `xterm/OSC`_
 
 
-    :html:`<a id=#replyoscolor-__init__><strong>__init__</strong></a>`\ (\*, *TARGET=None*, *R=None*, *G=None*, *B=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replyoscolor-__init__">¶</a>`
+    **__init__**\ (\*, *TARGET=None*, *R=None*, *G=None*, *B=None*)       :html:`<a id=#replyoscolor-__init__ href="./vtf-iodata-replies#user-content-#replyoscolor-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -370,7 +370,7 @@ Datatypes
 
 
 
-*class* replies.\ :html:`<a id=#replytic><strong>ReplyTIC</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replytic">¶</a>`
+*class* replies.\ **ReplyTIC**\ (Reply)       :html:`<a id=#replytic href="./vtf-iodata-replies#user-content-#replytic">¶</a>`
 
     [DA2] Secondary Device Attributes
 
@@ -408,7 +408,7 @@ Datatypes
     
 
 
-    :html:`<a id=#replytic-__init__><strong>__init__</strong></a>`\ (\*, *VT=None*, *FIRMWARE=None*, *KEYBOARD=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replytic-__init__">¶</a>`
+    **__init__**\ (\*, *VT=None*, *FIRMWARE=None*, *KEYBOARD=None*)       :html:`<a id=#replytic-__init__ href="./vtf-iodata-replies#user-content-#replytic-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -422,7 +422,7 @@ Datatypes
         ( ``(<int>, <int>, ...)`` ) to represent a selection of possible values.
 
 
-*class* replies.\ :html:`<a id=#replytid><strong>ReplyTID</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replytid">¶</a>`
+*class* replies.\ **ReplyTID**\ (Reply)       :html:`<a id=#replytid href="./vtf-iodata-replies#user-content-#replytid">¶</a>`
 
     [DA3] Tertiary Device Attributes
 
@@ -436,7 +436,7 @@ Datatypes
      ; `vt100.net/DA3`_
 
 
-    :html:`<a id=#replytid-__init__><strong>__init__</strong></a>`\ (\*, *MANUFACTURING_SIDE=None*, *TERMINAL_ID=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replytid-__init__">¶</a>`
+    **__init__**\ (\*, *MANUFACTURING_SIDE=None*, *TERMINAL_ID=None*)       :html:`<a id=#replytid-__init__ href="./vtf-iodata-replies#user-content-#replytid-__init__">¶</a>`
 
         Create a new reference object.
 
@@ -444,7 +444,7 @@ Datatypes
         otherwise the expected values must be parameterized by strings.
         
 
-*class* replies.\ :html:`<a id=#replywindow><strong>ReplyWindow</strong></a>`\ (Reply) :html:`<a href="./vtf-iodata-replies#user-content-#replywindow">¶</a>`
+*class* replies.\ **ReplyWindow**\ (Reply)       :html:`<a id=#replywindow href="./vtf-iodata-replies#user-content-#replywindow">¶</a>`
 
     [XTWINOPS] Extended Window Options
 
@@ -461,7 +461,7 @@ Datatypes
      ; `xterm/CSI/Report xterm text area size`_
 
 
-    :html:`<a id=#replywindow-__init__><strong>__init__</strong></a>`\ (\*, *MODE=None*, *x=None*, *y=None*) :html:`<a href="./vtf-iodata-replies#user-content-#replywindow-__init__">¶</a>`
+    **__init__**\ (\*, *MODE=None*, *x=None*, *y=None*)       :html:`<a id=#replywindow-__init__ href="./vtf-iodata-replies#user-content-#replywindow-__init__">¶</a>`
 
         Create a new reference object.
 

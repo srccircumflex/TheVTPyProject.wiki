@@ -10,7 +10,7 @@ buffer
 ######
 
 
-*class* buffer.\ :html:`<a id=#chunkbuffer><strong>ChunkBuffer</strong></a>`\ (TextBuffer_)  :html:`<a href="./vtf-textbuffer-ChunkBuffer#user-content-#chunkbuffer">¶</a>`
+*class* buffer.\ **ChunkBuffer**\ (TextBuffer_)        :html:`<a id=#chunkbuffer href="./vtf-textbuffer-ChunkBuffer#user-content-#chunkbuffer">¶</a>`
 
     **[ ADVANCED USAGE ]**
 
@@ -56,7 +56,7 @@ buffer
     **__empty__**: bool | None
 
 
-    :html:`<a id=#chunkbuffer-strip><strong>strip</strong></a>`\ () -> None :html:`<a href="./vtf-textbuffer-ChunkBuffer#user-content-#chunkbuffer-strip">¶</a>`
+    **strip**\ () -> None       :html:`<a id=#chunkbuffer-strip href="./vtf-textbuffer-ChunkBuffer#user-content-#chunkbuffer-strip">¶</a>`
 
         An empty row is automatically appended by the buffer after a line break, this method removes the row line
         in the buffer if it is empty.

@@ -48,7 +48,7 @@ Factory Classes
 ---------------
 
 
-*class* requests.\ :html:`<a id=#requestdecpm><strong>RequestDECPM</strong></a>`\  :html:`<a href="./vtf-iodata-requests#user-content-#requestdecpm">¶</a>`
+*class* requests.\ **RequestDECPM**\        :html:`<a id=#requestdecpm href="./vtf-iodata-requests#user-content-#requestdecpm">¶</a>`
 
     DEC private mode requests.
 
@@ -58,7 +58,7 @@ Factory Classes
      ; `xterm/DECRQM`_
 
 
-    *staticmethod* :html:`<a id=#requestdecpm-privmode_decpm><strong>privmode_DECPM</strong></a>`\ (*mode*) -> CSI :html:`<a href="./vtf-iodata-requests#user-content-#requestdecpm-privmode_decpm">¶</a>`
+    *staticmethod* **privmode_DECPM**\ (*mode*) -> CSI       :html:`<a id=#requestdecpm-privmode_decpm href="./vtf-iodata-requests#user-content-#requestdecpm-privmode_decpm">¶</a>`
     
         Request DEC private mode (DECRQM):
             - CSI ? n=param $ p
@@ -68,7 +68,7 @@ Factory Classes
             
 
 
-*class* requests.\ :html:`<a id=#requestdevice><strong>RequestDevice</strong></a>`\  :html:`<a href="./vtf-iodata-requests#user-content-#requestdevice">¶</a>`
+*class* requests.\ **RequestDevice**\        :html:`<a id=#requestdevice href="./vtf-iodata-requests#user-content-#requestdevice">¶</a>`
 
     Device requests.
 
@@ -85,7 +85,7 @@ Factory Classes
      ; `xterm/CSI/DSR-DEC`_
     
 
-    *staticmethod* :html:`<a id=#requestdevice-checksum_cks><strong>checksum_CKS</strong></a>`\ (*ID=None*) -> CSI :html:`<a href="./vtf-iodata-requests#user-content-#requestdevice-checksum_cks">¶</a>`
+    *staticmethod* **checksum_CKS**\ (*ID=None*) -> CSI       :html:`<a id=#requestdevice-checksum_cks href="./vtf-iodata-requests#user-content-#requestdevice-checksum_cks">¶</a>`
 
         Report memory checksum (DECCKSR):
             - CSI ? 63 n
@@ -93,7 +93,7 @@ Factory Classes
             -> DCS id ! ~ hexd hexd hexd hexd ST
             
 
-    *staticmethod* :html:`<a id=#requestdevice-termattr_da><strong>termattr_DA</strong></a>`\ () -> CSI :html:`<a href="./vtf-iodata-requests#user-content-#requestdevice-termattr_da">¶</a>`
+    *staticmethod* **termattr_DA**\ () -> CSI       :html:`<a id=#requestdevice-termattr_da href="./vtf-iodata-requests#user-content-#requestdevice-termattr_da">¶</a>`
 
         Request terminal attributes (Primary DA):
             - CSI 0 c
@@ -102,7 +102,7 @@ Factory Classes
         Term: VT100
             
     
-    *staticmethod* :html:`<a id=#requestdevice-termid_tic><strong>termid_TIC</strong></a>`\ () -> CSI :html:`<a href="./vtf-iodata-requests#user-content-#requestdevice-termid_tic">¶</a>`
+    *staticmethod* **termid_TIC**\ () -> CSI       :html:`<a id=#requestdevice-termid_tic href="./vtf-iodata-requests#user-content-#requestdevice-termid_tic">¶</a>`
 
         Request terminal id code (Secondary DA):
             - CSI > 0 c
@@ -111,7 +111,7 @@ Factory Classes
         Term: VT220 (VT100 at xterm)
             
 
-    *staticmethod* :html:`<a id=#requestdevice-termuid_tid><strong>termuid_TID</strong></a>`\ () -> CSI :html:`<a href="./vtf-iodata-requests#user-content-#requestdevice-termuid_tid">¶</a>`
+    *staticmethod* **termuid_TID**\ () -> CSI       :html:`<a id=#requestdevice-termuid_tid href="./vtf-iodata-requests#user-content-#requestdevice-termuid_tid">¶</a>`
 
         Request terminal unit id (Tertiary DA):
             - CSI = 0 c
@@ -120,7 +120,7 @@ Factory Classes
         Term: VT400
             
     
-*class* requests.\ :html:`<a id=#requestgeo><strong>RequestGeo</strong></a>`\  :html:`<a href="./vtf-iodata-requests#user-content-#requestgeo">¶</a>`
+*class* requests.\ **RequestGeo**\        :html:`<a id=#requestgeo href="./vtf-iodata-requests#user-content-#requestgeo">¶</a>`
 
     Geometry requests.
 
@@ -135,7 +135,7 @@ Factory Classes
      ; `xterm/CSI/XTWINOPS`_
     
 
-    *staticmethod* :html:`<a id=#requestgeo-cursorpos_cp><strong>cursorpos_CP</strong></a>`\ (*CPR=True*) -> CSI :html:`<a href="./vtf-iodata-requests#user-content-#requestgeo-cursorpos_cp">¶</a>`
+    *staticmethod* **cursorpos_CP**\ (*CPR=True*) -> CSI       :html:`<a id=#requestgeo-cursorpos_cp href="./vtf-iodata-requests#user-content-#requestgeo-cursorpos_cp">¶</a>`
 
         Device Status Report (DSR):
 
@@ -150,7 +150,7 @@ Factory Classes
                 -> CSI ? row ; column ; page R
             
     
-    *staticmethod* :html:`<a id=#requestgeo-window><strong>window</strong></a>`\ (*param*) -> CSI :html:`<a href="./vtf-iodata-requests#user-content-#requestgeo-window">¶</a>`
+    *staticmethod* **window**\ (*param*) -> CSI       :html:`<a id=#requestgeo-window href="./vtf-iodata-requests#user-content-#requestgeo-window">¶</a>`
     
         param: Literal[14, 18, 15, 19, 16]
 
@@ -168,7 +168,7 @@ Factory Classes
             -> CSI 6 ; y ; x t
     
 
-*class* requests.\ :html:`<a id=#requestoscolor><strong>RequestOSColor</strong></a>`\  :html:`<a href="./vtf-iodata-requests#user-content-#requestoscolor">¶</a>`
+*class* requests.\ **RequestOSColor**\        :html:`<a id=#requestoscolor href="./vtf-iodata-requests#user-content-#requestoscolor">¶</a>`
 
         Color palette requests.
     
@@ -182,35 +182,35 @@ Factory Classes
          ; `xterm/OSC`_
     
 
-    *staticmethod* :html:`<a id=#requestoscolor-cursor><strong>cursor</strong></a>`\ (\*, *Tektronix=False*) -> OSC :html:`<a href="./vtf-iodata-requests#user-content-#requestoscolor-cursor">¶</a>`
+    *staticmethod* **cursor**\ (\*, *Tektronix=False*) -> OSC       :html:`<a id=#requestoscolor-cursor href="./vtf-iodata-requests#user-content-#requestoscolor-cursor">¶</a>`
 
         Request the { VT100 (default) | `Tektronix` } cursor color.
             - OSC { 12 | 18 } ; ? ST
             -> OSC { 12 | 18 } ; rgb:rrrr/gggg/bbbb ST
 
 
-    *staticmethod* :html:`<a id=#requestoscolor-environment><strong>environment</strong></a>`\ (\*, *fore=False*, *Tektronix=False*) -> OSC :html:`<a href="./vtf-iodata-requests#user-content-#requestoscolor-environment">¶</a>`
+    *staticmethod* **environment**\ (\*, *fore=False*, *Tektronix=False*) -> OSC       :html:`<a id=#requestoscolor-environment href="./vtf-iodata-requests#user-content-#requestoscolor-environment">¶</a>`
 
         Request the { VT100 (default) | `Tektronix` } text { `fore`\ ground | background (default) } color.
             - OSC { 10 | 11 | 15 | 16 } ; ? ST
             -> OSC { 10 | 11 | 15 | 16 } ; rgb:rrrr/gggg/bbbb ST
 
 
-    *staticmethod* :html:`<a id=#requestoscolor-highlight><strong>highlight</strong></a>`\ (\*, *fore=False*) -> OSC :html:`<a href="./vtf-iodata-requests#user-content-#requestoscolor-highlight">¶</a>`
+    *staticmethod* **highlight**\ (\*, *fore=False*) -> OSC       :html:`<a id=#requestoscolor-highlight href="./vtf-iodata-requests#user-content-#requestoscolor-highlight">¶</a>`
 
         Request the highlight { `fore`\ ground | background (default) } color.
             - OSC { 17 | 18 } ; ? ST
             -> OSC { 17 | 18 } ; rgb:rrrr/gggg/bbbb ST
     
 
-    *staticmethod* :html:`<a id=#requestoscolor-pointer><strong>pointer</strong></a>`\ (\*, *fore=False*) -> OSC :html:`<a href="./vtf-iodata-requests#user-content-#requestoscolor-pointer">¶</a>`
+    *staticmethod* **pointer**\ (\*, *fore=False*) -> OSC       :html:`<a id=#requestoscolor-pointer href="./vtf-iodata-requests#user-content-#requestoscolor-pointer">¶</a>`
 
         Request the pointer { `fore`\ ground | background (default) } color.
             - OSC { 13 | 14 } ; ? ST
             -> OSC { 13 | 14 } ; rgb:rrrr/gggg/bbbb ST
 
 
-    *staticmethod* :html:`<a id=#requestoscolor-rel><strong>rel</strong></a>`\ (*color_slot*, \*, *bright_version=False*) -> OSC :html:`<a href="./vtf-iodata-requests#user-content-#requestoscolor-rel">¶</a>`
+    *staticmethod* **rel**\ (*color_slot*, \*, *bright_version=False*) -> OSC       :html:`<a id=#requestoscolor-rel href="./vtf-iodata-requests#user-content-#requestoscolor-rel">¶</a>`
 
         Request the color slots of the ANSI color codes ``0-7`` or their `bright_version` version  ``8-15``
         (see also the sgr_ module):

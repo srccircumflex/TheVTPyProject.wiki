@@ -23,7 +23,7 @@ Constants
 =========
 
 
-:html:`<a id=#__replycache__><strong>__ReplyCache__</strong></a>`\   =  _ReplyCache() :html:`<a href="./vtf-iodata-decpm#user-content-#__replycache__">¶</a>`
+**__ReplyCache__**\   =  _ReplyCache()       :html:`<a id=#__replycache__ href="./vtf-iodata-decpm#user-content-#__replycache__">¶</a>`
 
     A global memory for `DEC private mode status requests`_.
 
@@ -32,7 +32,7 @@ Containers
 ----------
 
 
-*class* decpm.\ :html:`<a id=#decpmodeids><strong>DECPModeIds</strong></a>`\  :html:`<a href="./vtf-iodata-decpm#user-content-#decpmodeids">¶</a>`
+*class* decpm.\ **DECPModeIds**\        :html:`<a id=#decpmodeids href="./vtf-iodata-decpm#user-content-#decpmodeids">¶</a>`
 
     DEC private mode numbers collection.
 
@@ -177,7 +177,7 @@ Functions
 =========
 
 
-decpm.\ :html:`<a id=#applicationcursorkeys><strong>ApplicationCursorKeys</strong></a>`\ (*atexit='l'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#applicationcursorkeys">¶</a>`
+decpm.\ **ApplicationCursorKeys**\ (*atexit='l'*) -> DECPMHandler       :html:`<a id=#applicationcursorkeys href="./vtf-iodata-decpm#user-content-#applicationcursorkeys">¶</a>`
 
     Factory function to DECPMHandler_\ (1, <atexit>)
 
@@ -187,7 +187,7 @@ decpm.\ :html:`<a id=#applicationcursorkeys><strong>ApplicationCursorKeys</stron
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#bracketedpastemode><strong>BracketedPasteMode</strong></a>`\ (*atexit='l'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#bracketedpastemode">¶</a>`
+decpm.\ **BracketedPasteMode**\ (*atexit='l'*) -> DECPMHandler       :html:`<a id=#bracketedpastemode href="./vtf-iodata-decpm#user-content-#bracketedpastemode">¶</a>`
 
     Factory function to DECPMHandler_\ (2004, <atexit>)
 
@@ -197,7 +197,7 @@ decpm.\ :html:`<a id=#bracketedpastemode><strong>BracketedPasteMode</strong></a>
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#cursorautowrapmode><strong>CursorAutowrapMode</strong></a>`\ (*atexit='h'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#cursorautowrapmode">¶</a>`
+decpm.\ **CursorAutowrapMode**\ (*atexit='h'*) -> DECPMHandler       :html:`<a id=#cursorautowrapmode href="./vtf-iodata-decpm#user-content-#cursorautowrapmode">¶</a>`
 
     Factory function to DECPMHandler_\ (7, <atexit>)
 
@@ -207,7 +207,7 @@ decpm.\ :html:`<a id=#cursorautowrapmode><strong>CursorAutowrapMode</strong></a>
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#cursorblinking><strong>CursorBlinking</strong></a>`\ (*atexit='h'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#cursorblinking">¶</a>`
+decpm.\ **CursorBlinking**\ (*atexit='h'*) -> DECPMHandler       :html:`<a id=#cursorblinking href="./vtf-iodata-decpm#user-content-#cursorblinking">¶</a>`
 
     Factory function to DECPMHandler_\ (12, <atexit>)
 
@@ -217,7 +217,7 @@ decpm.\ :html:`<a id=#cursorblinking><strong>CursorBlinking</strong></a>`\ (*ate
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#cursorsavedec><strong>CursorSaveDEC</strong></a>`\ (*atexit='l'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#cursorsavedec">¶</a>`
+decpm.\ **CursorSaveDEC**\ (*atexit='l'*) -> DECPMHandler       :html:`<a id=#cursorsavedec href="./vtf-iodata-decpm#user-content-#cursorsavedec">¶</a>`
 
     Factory function to DECPMHandler_\ (1048, <atexit>)
 
@@ -227,7 +227,7 @@ decpm.\ :html:`<a id=#cursorsavedec><strong>CursorSaveDEC</strong></a>`\ (*atexi
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#cursorshow><strong>CursorShow</strong></a>`\ (*atexit='h'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#cursorshow">¶</a>`
+decpm.\ **CursorShow**\ (*atexit='h'*) -> DECPMHandler       :html:`<a id=#cursorshow href="./vtf-iodata-decpm#user-content-#cursorshow">¶</a>`
 
     Factory function to DECPMHandler_\ (25, <atexit>)
 
@@ -237,7 +237,7 @@ decpm.\ :html:`<a id=#cursorshow><strong>CursorShow</strong></a>`\ (*atexit='h'*
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#mousealltracking><strong>MouseAllTracking</strong></a>`\ (*atexit='l'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#mousealltracking">¶</a>`
+decpm.\ **MouseAllTracking**\ (*atexit='l'*) -> DECPMHandler       :html:`<a id=#mousealltracking href="./vtf-iodata-decpm#user-content-#mousealltracking">¶</a>`
 
     Factory function to DECPMHandler_\ (1003, <atexit>)
 
@@ -247,7 +247,7 @@ decpm.\ :html:`<a id=#mousealltracking><strong>MouseAllTracking</strong></a>`\ (
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#mousecellmotiontracking><strong>MouseCellMotionTracking</strong></a>`\ (*atexit='l'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#mousecellmotiontracking">¶</a>`
+decpm.\ **MouseCellMotionTracking**\ (*atexit='l'*) -> DECPMHandler       :html:`<a id=#mousecellmotiontracking href="./vtf-iodata-decpm#user-content-#mousecellmotiontracking">¶</a>`
 
     Factory function to DECPMHandler_\ (1002, <atexit>)
 
@@ -257,7 +257,7 @@ decpm.\ :html:`<a id=#mousecellmotiontracking><strong>MouseCellMotionTracking</s
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#mousehighlighttracking><strong>MouseHighlightTracking</strong></a>`\ (*atexit='l'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#mousehighlighttracking">¶</a>`
+decpm.\ **MouseHighlightTracking**\ (*atexit='l'*) -> DECPMHandler       :html:`<a id=#mousehighlighttracking href="./vtf-iodata-decpm#user-content-#mousehighlighttracking">¶</a>`
 
     Factory function to DECPMHandler_\ (1001, <atexit>)
 
@@ -267,7 +267,7 @@ decpm.\ :html:`<a id=#mousehighlighttracking><strong>MouseHighlightTracking</str
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#mousesendpress><strong>MouseSendPress</strong></a>`\ (*atexit='l'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#mousesendpress">¶</a>`
+decpm.\ **MouseSendPress**\ (*atexit='l'*) -> DECPMHandler       :html:`<a id=#mousesendpress href="./vtf-iodata-decpm#user-content-#mousesendpress">¶</a>`
 
     Factory function to DECPMHandler_\ (9, <atexit>)
 
@@ -277,7 +277,7 @@ decpm.\ :html:`<a id=#mousesendpress><strong>MouseSendPress</strong></a>`\ (*ate
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#mousesendpressnrelease><strong>MouseSendPressNRelease</strong></a>`\ (*atexit='l'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#mousesendpressnrelease">¶</a>`
+decpm.\ **MouseSendPressNRelease**\ (*atexit='l'*) -> DECPMHandler       :html:`<a id=#mousesendpressnrelease href="./vtf-iodata-decpm#user-content-#mousesendpressnrelease">¶</a>`
 
     Factory function to DECPMHandler_\ (1000, <atexit>)
 
@@ -287,7 +287,7 @@ decpm.\ :html:`<a id=#mousesendpressnrelease><strong>MouseSendPressNRelease</str
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#screenalternatebuffer><strong>ScreenAlternateBuffer</strong></a>`\ (*atexit='l'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#screenalternatebuffer">¶</a>`
+decpm.\ **ScreenAlternateBuffer**\ (*atexit='l'*) -> DECPMHandler       :html:`<a id=#screenalternatebuffer href="./vtf-iodata-decpm#user-content-#screenalternatebuffer">¶</a>`
 
     Factory function to DECPMHandler_\ (1049, <atexit>)
 
@@ -297,7 +297,7 @@ decpm.\ :html:`<a id=#screenalternatebuffer><strong>ScreenAlternateBuffer</stron
     ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
     
 
-decpm.\ :html:`<a id=#screenreversevideo><strong>ScreenReverseVideo</strong></a>`\ (*atexit='l'*) -> DECPMHandler :html:`<a href="./vtf-iodata-decpm#user-content-#screenreversevideo">¶</a>`
+decpm.\ **ScreenReverseVideo**\ (*atexit='l'*) -> DECPMHandler       :html:`<a id=#screenreversevideo href="./vtf-iodata-decpm#user-content-#screenreversevideo">¶</a>`
 
     Factory function to DECPMHandler_\ (5, <atexit>)
 
@@ -315,7 +315,7 @@ Factory Class
 -------------
 
 
-*class* decpm.\ :html:`<a id=#decprivatemode><strong>DECPrivateMode</strong></a>`\  :html:`<a href="./vtf-iodata-decpm#user-content-#decprivatemode">¶</a>`
+*class* decpm.\ **DECPrivateMode**\        :html:`<a id=#decprivatemode href="./vtf-iodata-decpm#user-content-#decprivatemode">¶</a>`
 
     - [DECSET] CSI ? n=mode h (.high)
     - [DECRST] CSI ? n=mode l (.low)
@@ -416,18 +416,18 @@ Factory Class
 
 
     | *@__DECPM_GATE__(CSI.new_nul)*
-    | *staticmethod* :html:`<a id=#decprivatemode-high><strong>high</strong></a>`\ (*mode*) -> CSI :html:`<a href="./vtf-iodata-decpm#user-content-#decprivatemode-high">¶</a>`
+    | *staticmethod* **high**\ (*mode*) -> CSI       :html:`<a id=#decprivatemode-high href="./vtf-iodata-decpm#user-content-#decprivatemode-high">¶</a>`
 
         CSI ? { mode } h
 
 
     | *@__DECPM_GATE__(CSI.new_nul)*
-    | *staticmethod* :html:`<a id=#decprivatemode-low><strong>low</strong></a>`\ (*mode*) -> CSI :html:`<a href="./vtf-iodata-decpm#user-content-#decprivatemode-low">¶</a>`
+    | *staticmethod* **low**\ (*mode*) -> CSI       :html:`<a id=#decprivatemode-low href="./vtf-iodata-decpm#user-content-#decprivatemode-low">¶</a>`
 
         CSI ? { mode } l
 
 
-    *staticmethod* :html:`<a id=#decprivatemode-reply_cache><strong>reply_cache</strong></a>`\ (*mode*) -> int | None :html:`<a href="./vtf-iodata-decpm#user-content-#decprivatemode-reply_cache">¶</a>`
+    *staticmethod* **reply_cache**\ (*mode*) -> int | None       :html:`<a id=#decprivatemode-reply_cache href="./vtf-iodata-decpm#user-content-#decprivatemode-reply_cache">¶</a>`
 
         Query a reply value for `mode` from the `__ReplyCache__`_. Returns the reply value or None.
 
@@ -436,13 +436,13 @@ Handler
 -------
 
 
-*class* decpm.\ :html:`<a id=#decpmhandler><strong>DECPMHandler</strong></a>`\  :html:`<a href="./vtf-iodata-decpm#user-content-#decpmhandler">¶</a>`
+*class* decpm.\ **DECPMHandler**\        :html:`<a id=#decpmhandler href="./vtf-iodata-decpm#user-content-#decpmhandler">¶</a>`
 
     Handler for DEC private modes.
 
     **mode**: int
 
-    :html:`<a id=#decpmhandler-__init__><strong>__init__</strong></a>`\ (*mode*, *atexit=None*) :html:`<a href="./vtf-iodata-decpm#user-content-#decpmhandler-__init__">¶</a>`
+    **__init__**\ (*mode*, *atexit=None*)       :html:`<a id=#decpmhandler-__init__ href="./vtf-iodata-decpm#user-content-#decpmhandler-__init__">¶</a>`
 
         Create a handler for DEC Private `mode`. See DECPrivateMode_ for a list of mode numbers.
 
@@ -450,22 +450,22 @@ Handler
         ``"h"`` or ``"l"``; if ``None`` is chosen, the registration is omitted.
 
 
-    :html:`<a id=#decpmhandler-high><strong>high</strong></a>`\ () -> CSI :html:`<a href="./vtf-iodata-decpm#user-content-#decpmhandler-high">¶</a>`
+    **high**\ () -> CSI       :html:`<a id=#decpmhandler-high href="./vtf-iodata-decpm#user-content-#decpmhandler-high">¶</a>`
     
         CSI ? { mode } h
     
 
-    :html:`<a id=#decpmhandler-highout><strong>highout</strong></a>`\ () -> None :html:`<a href="./vtf-iodata-decpm#user-content-#decpmhandler-highout">¶</a>`
+    **highout**\ () -> None       :html:`<a id=#decpmhandler-highout href="./vtf-iodata-decpm#user-content-#decpmhandler-highout">¶</a>`
     
         Output "``CSI ? { mode } h``" to stdout, then flush stdout.
     
 
-    :html:`<a id=#decpmhandler-low><strong>low</strong></a>`\ () -> CSI :html:`<a href="./vtf-iodata-decpm#user-content-#decpmhandler-low">¶</a>`
+    **low**\ () -> CSI       :html:`<a id=#decpmhandler-low href="./vtf-iodata-decpm#user-content-#decpmhandler-low">¶</a>`
     
         CSI ? { mode } l
     
 
-    :html:`<a id=#decpmhandler-lowout><strong>lowout</strong></a>`\ () -> None :html:`<a href="./vtf-iodata-decpm#user-content-#decpmhandler-lowout">¶</a>`
+    **lowout**\ () -> None       :html:`<a id=#decpmhandler-lowout href="./vtf-iodata-decpm#user-content-#decpmhandler-lowout">¶</a>`
     
         "``CSI ? { mode } l``" to stdout, then flush stdout.
     

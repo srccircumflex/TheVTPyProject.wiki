@@ -15,7 +15,7 @@ Objects
 =======
 
 
-*class* row.\ :html:`<a id=#_row><strong>_Row</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row">¶</a>`
+*class* row.\ **_Row**\        :html:`<a id=#_row href="./vtf-txb-_buffercomponents-row#user-content-#_row">¶</a>`
     
     Row object for the processing and editing of text.
 
@@ -96,27 +96,27 @@ Objects
     **visual_max**: int | None
 
 
-    :html:`<a id=#_row-__bool__><strong>__bool__</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-__bool__">¶</a>`
+    **__bool__**\ () -> bool       :html:`<a id=#_row-__bool__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__bool__">¶</a>`
     
         Whether written data is available.
     
 
-    :html:`<a id=#_row-__enter__><strong>__enter__</strong></a>`\ () -> _Row :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-__enter__">¶</a>`
+    **__enter__**\ () -> _Row       :html:`<a id=#_row-__enter__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__enter__">¶</a>`
     
         Start processing independently of the cache memory. (Called by its own methods)
     
 
-    :html:`<a id=#_row-__exit__><strong>__exit__</strong></a>`\ (\*\ *args*) -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-__exit__">¶</a>`
+    **__exit__**\ (\*\ *args*) -> None       :html:`<a id=#_row-__exit__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__exit__">¶</a>`
     
         Stop the cache independent processing and clears the cache memory. (Called by its own methods)
     
 
-    :html:`<a id=#_row-__getitem__><strong>__getitem__</strong></a>`\ (*item*) -> str :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-__getitem__">¶</a>`
+    **__getitem__**\ (*item*) -> str       :html:`<a id=#_row-__getitem__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__getitem__">¶</a>`
     
         eq. ``<str>[...]`` (``str.__getitem__``)
     
 
-    :html:`<a id=#_row-__hash__><strong>__hash__</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-__hash__">¶</a>`
+    **__hash__**\ () -> int       :html:`<a id=#_row-__hash__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__hash__">¶</a>`
 
         Calculated from:
             - class name
@@ -130,7 +130,7 @@ Objects
             - current content cursor position
             
 
-    :html:`<a id=#_row-__init__><strong>__init__</strong></a>`\ (*__buffer__*, *vis_maxsize*, *autowrap_points*, *jump_points*, *back_jump_points*, *tab_size*, *tab_to_blanks*) :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-__init__">¶</a>`
+    **__init__**\ (*__buffer__*, *vis_maxsize*, *autowrap_points*, *jump_points*, *back_jump_points*, *tab_size*, *tab_to_blanks*)       :html:`<a id=#_row-__init__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__init__">¶</a>`
     
         Create a new row.
 
@@ -158,42 +158,42 @@ Objects
                 the next tab stop.
 
 
-    :html:`<a id=#_row-__lt__><strong>__lt__</strong></a>`\ (*other*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-__lt__">¶</a>`
+    **__lt__**\ (*other*) -> bool       :html:`<a id=#_row-__lt__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__lt__">¶</a>`
     
         ``self.__row_num__ < other.__row_num__``
     
 
-    *classmethod* :html:`<a id=#_row-__newrow__><strong>__newrow__</strong></a>`\ (*baserow*, \**\ *kwargs*) -> _Row :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-__newrow__">¶</a>`
+    *classmethod* **__newrow__**\ (*baserow*, \**\ *kwargs*) -> _Row       :html:`<a id=#_row-__newrow__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__newrow__">¶</a>`
     
         Create a new row with the parameters from `baserow`.
         For the items of `kwargs` is a simple ``setattr`` loop used.
             
 
-    :html:`<a id=#_row-__str__><strong>__str__</strong></a>`\ () -> str :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-__str__">¶</a>`
+    **__str__**\ () -> str       :html:`<a id=#_row-__str__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__str__">¶</a>`
     
         row ``content`` + row ``end``
     
 
-    :html:`<a id=#_row-backspace><strong>backspace</strong></a>`\ () -> WriteItem | None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-backspace">¶</a>`
+    **backspace**\ () -> WriteItem | None       :html:`<a id=#_row-backspace href="./vtf-txb-_buffercomponents-row#user-content-#_row-backspace">¶</a>`
 
         Delete a character to the left of the cursor.
 
         Returns WriteItem_ if applicable in the row, otherwise ``None``.
             
 
-    :html:`<a id=#_row-delete><strong>delete</strong></a>`\ (*end=False*) -> WriteItem | None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-delete">¶</a>`
+    **delete**\ (*end=False*) -> WriteItem | None       :html:`<a id=#_row-delete href="./vtf-txb-_buffercomponents-row#user-content-#_row-delete">¶</a>`
     
         Delete a character to the right of the cursor or the row ending.
 
         Returns WriteItem_ if applicable in the row, otherwise ``None``.
             
 
-    :html:`<a id=#_row-inrow><strong>inrow</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-inrow">¶</a>`
+    **inrow**\ () -> bool       :html:`<a id=#_row-inrow href="./vtf-txb-_buffercomponents-row#user-content-#_row-inrow">¶</a>`
     
         Whether when the main/buffer cursor is in the row.
     
 
-    :html:`<a id=#_row-read_row_content><strong>read_row_content</strong></a>`\ (*start*, *stop*, *st_gt_end=True*) -> tuple[str, str | Literal[False] | None] :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-read_row_content">¶</a>`
+    **read_row_content**\ (*start*, *stop*, *st_gt_end=True*) -> tuple[str, str | Literal[False] | None]       :html:`<a id=#_row-read_row_content href="./vtf-txb-_buffercomponents-row#user-content-#_row-read_row_content">¶</a>`
     
         Read the area from `start` to `stop` in the row (negative indexing is NOT allowed).
     
@@ -203,14 +203,14 @@ Objects
         Returns: ( `<read content>`, `<read row end>` | ``False`` )
             
 
-    :html:`<a id=#_row-replace_tabs><strong>replace_tabs</strong></a>`\ (*start*, *stop*, *to_char=' '*) -> WriteItem | None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-replace_tabs">¶</a>`
+    **replace_tabs**\ (*start*, *stop*, *to_char=' '*) -> WriteItem | None       :html:`<a id=#_row-replace_tabs href="./vtf-txb-_buffercomponents-row#user-content-#_row-replace_tabs">¶</a>`
     
         Replace tab ranges `to_char` in the range from `start` to `stop` in the row (negative indexing is NOT allowed).
 
         Returns WriteItem_ if applicable in the row, otherwise ``None``.
             
 
-    :html:`<a id=#_row-shift><strong>shift</strong></a>`\ (*back=False*) -> WriteItem | None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-shift">¶</a>`
+    **shift**\ (*back=False*) -> WriteItem | None       :html:`<a id=#_row-shift href="./vtf-txb-_buffercomponents-row#user-content-#_row-shift">¶</a>`
 
         Write depending on the configuration of `tab_to_blanks` blanks or tabs when forward shifting,
         remove a tab or at most the equivalent number of blanks at the beginning of the line when `back` shifting.
@@ -218,7 +218,7 @@ Objects
         Returns WriteItem_ if applicable in the row, otherwise ``None``.
             
 
-    :html:`<a id=#_row-write><strong>write</strong></a>`\ (*string*, *sub_chars=False*, *force_sub_chars=False*, *sub_line=False*, *nbnl=False*) -> WriteItem :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-write">¶</a>`
+    **write**\ (*string*, *sub_chars=False*, *force_sub_chars=False*, *sub_line=False*, *nbnl=False*) -> WriteItem       :html:`<a id=#_row-write href="./vtf-txb-_buffercomponents-row#user-content-#_row-write">¶</a>`
     
         Write the first line from `string` and create an overflow object from the rest (WriteItem_)
         **[ ! ] CR ( "\\r" ) is not allowed**.
@@ -237,7 +237,7 @@ Objects
         Returns: WriteItem_
             
 
-    :html:`<a id=#_row-writelines><strong>writelines</strong></a>`\ (*lines*, *sub_chars=False*, *force_sub_chars=False*, *sub_line=False*, *nbnl=False*) -> WriteItem :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_row-writelines">¶</a>`
+    **writelines**\ (*lines*, *sub_chars=False*, *force_sub_chars=False*, *sub_line=False*, *nbnl=False*) -> WriteItem       :html:`<a id=#_row-writelines href="./vtf-txb-_buffercomponents-row#user-content-#_row-writelines">¶</a>`
     
         Write the first line from list `lines` and create an overflow object from the rest (WriteItem_)
         **[ ! ] CR ( "\\r" ) is not allowed**.
@@ -260,7 +260,7 @@ Components
 ----------
 
 
-*class* row.\ :html:`<a id=#_cursorcache><strong>_CursorCache</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursorcache">¶</a>`
+*class* row.\ **_CursorCache**\        :html:`<a id=#_cursorcache href="./vtf-txb-_buffercomponents-row#user-content-#_cursorcache">¶</a>`
 
     LRU-Cache for cursor (`_Cursors`_) translations.
 
@@ -268,22 +268,22 @@ Components
     is queried from TextBuffer_ (`__cursor_translation_cache_sizes__`_).
 
 
-    :html:`<a id=#_cursorcache-__enter__><strong>__enter__</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursorcache-__enter__">¶</a>`
+    **__enter__**\ () -> None       :html:`<a id=#_cursorcache-__enter__ href="./vtf-txb-_buffercomponents-row#user-content-#_cursorcache-__enter__">¶</a>`
 
         Independent processing.
 
 
-    :html:`<a id=#_cursorcache-__exit__><strong>__exit__</strong></a>`\ (\*\ *args*) -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursorcache-__exit__">¶</a>`
+    **__exit__**\ (\*\ *args*) -> None       :html:`<a id=#_cursorcache-__exit__ href="./vtf-txb-_buffercomponents-row#user-content-#_cursorcache-__exit__">¶</a>`
 
         Stops independent processing.
 
 
-    :html:`<a id=#_cursorcache-clear><strong>clear</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursorcache-clear">¶</a>`
+    **clear**\ () -> None       :html:`<a id=#_cursorcache-clear href="./vtf-txb-_buffercomponents-row#user-content-#_cursorcache-clear">¶</a>`
 
         Clear each method cache.
 
 
-*class* row.\ :html:`<a id=#_cursors><strong>_Cursors</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors">¶</a>`
+*class* row.\ **_Cursors**\        :html:`<a id=#_cursors href="./vtf-txb-_buffercomponents-row#user-content-#_cursors">¶</a>`
 
     Row Cursor processing.
 
@@ -333,7 +333,7 @@ Components
 
 
     | *@property*
-    | :html:`<a id=#_cursors-content_limit><strong>content_limit</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-content_limit">¶</a>`
+    | **content_limit**\ () -> int       :html:`<a id=#_cursors-content_limit href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-content_limit">¶</a>`
 
         Current maximum position of the content cursor.
 
@@ -341,12 +341,12 @@ Components
 
 
     | *@property*
-    | :html:`<a id=#_cursors-data_cursor><strong>data_cursor</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-data_cursor">¶</a>`
+    | **data_cursor**\ () -> int       :html:`<a id=#_cursors-data_cursor href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-data_cursor">¶</a>`
 
         The current cursor position in the totality of the data.
 
 
-    :html:`<a id=#_cursors-move><strong>move</strong></a>`\ (*__z*, *jump=False*, *border=False*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-move">¶</a>`
+    **move**\ (*__z*, *jump=False*, *border=False*) -> bool       :html:`<a id=#_cursors-move href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-move">¶</a>`
 
         Move the cursor of a `_Row`_ by a content-cursor-summand (integer).
         `Jump` to a predefined point or to the outermost `border` of the data,
@@ -357,7 +357,7 @@ Components
         this has an effect on the main cursor in the buffer.
 
 
-    :html:`<a id=#_cursors-new_cnt_cursor><strong>new_cnt_cursor</strong></a>`\ (*__z*, *jump=False*, *border=False*, *as_far=False*) -> int | None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-new_cnt_cursor">¶</a>`
+    **new_cnt_cursor**\ (*__z*, *jump=False*, *border=False*, *as_far=False*) -> int | None       :html:`<a id=#_cursors-new_cnt_cursor href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-new_cnt_cursor">¶</a>`
 
         Calculate and verify a new content-cursor position in the `_Row`_ by a content-cursor-summand (integer).
         `Jump` to a predefined point or to the outermost `border` of the data,
@@ -365,12 +365,12 @@ Components
         Return the new content-cursor when the position is in proportion to the data, otherwise ``None``.
 
 
-    :html:`<a id=#_cursors-reset><strong>reset</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-reset">¶</a>`
+    **reset**\ () -> None       :html:`<a id=#_cursors-reset href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-reset">¶</a>`
 
         Reset each value to 0.
 
 
-    :html:`<a id=#_cursors-set_by_cnt><strong>set_by_cnt</strong></a>`\ (*__n*) -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-set_by_cnt">¶</a>`
+    **set_by_cnt**\ (*__n*) -> None       :html:`<a id=#_cursors-set_by_cnt href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-set_by_cnt">¶</a>`
 
         Set the cursors by a content-cursor position (natural number).
 
@@ -381,7 +381,7 @@ Components
             - IndexError: if n is too large in relation to the row data
 
 
-    :html:`<a id=#_cursors-set_by_vis><strong>set_by_vis</strong></a>`\ (*__n*) -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-set_by_vis">¶</a>`
+    **set_by_vis**\ (*__n*) -> None       :html:`<a id=#_cursors-set_by_vis href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-set_by_vis">¶</a>`
 
         Set the cursors by a visual-cursor position (natural number).
 
@@ -392,7 +392,7 @@ Components
             - IndexError: if n is too large in relation to the row data
 
 
-    :html:`<a id=#_cursors-tool_cnt_to_seg_in_seg><strong>tool_cnt_to_seg_in_seg</strong></a>`\ (*__n*) -> tuple[int, int] :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-tool_cnt_to_seg_in_seg">¶</a>`
+    **tool_cnt_to_seg_in_seg**\ (*__n*) -> tuple[int, int]       :html:`<a id=#_cursors-tool_cnt_to_seg_in_seg href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-tool_cnt_to_seg_in_seg">¶</a>`
 
         Segment-cursors in relation to content-cursor.
 
@@ -402,7 +402,7 @@ Components
             - IndexError: if n is too large in relation to the row data
 
 
-    :html:`<a id=#_cursors-tool_cnt_to_vis><strong>tool_cnt_to_vis</strong></a>`\ (*__n*) -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-tool_cnt_to_vis">¶</a>`
+    **tool_cnt_to_vis**\ (*__n*) -> int       :html:`<a id=#_cursors-tool_cnt_to_vis href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-tool_cnt_to_vis">¶</a>`
 
         Visual-cursor in relation to content-cursor.
 
@@ -412,14 +412,14 @@ Components
             - IndexError: if n is too large in relation to the row data
 
 
-    :html:`<a id=#_cursors-tool_seg_in_seg_to_vis><strong>tool_seg_in_seg_to_vis</strong></a>`\ (*seg*, *in_seg*) -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-tool_seg_in_seg_to_vis">¶</a>`
+    **tool_seg_in_seg_to_vis**\ (*seg*, *in_seg*) -> int       :html:`<a id=#_cursors-tool_seg_in_seg_to_vis href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-tool_seg_in_seg_to_vis">¶</a>`
 
         Visual-cursor in relation to segment-cursors.
 
         `_CursorCache`_ slot: 1
 
 
-    :html:`<a id=#_cursors-tool_vis_to_cnt><strong>tool_vis_to_cnt</strong></a>`\ (*__n*) -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-tool_vis_to_cnt">¶</a>`
+    **tool_vis_to_cnt**\ (*__n*) -> int       :html:`<a id=#_cursors-tool_vis_to_cnt href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-tool_vis_to_cnt">¶</a>`
 
         Content-cursor in relation to visual-cursor, incl. incompletely enclosed tab.
 
@@ -429,7 +429,7 @@ Components
             - IndexError: if n is too large in relation to the row data
 
 
-    :html:`<a id=#_cursors-tool_vis_to_cnt_excl><strong>tool_vis_to_cnt_excl</strong></a>`\ (*__n*) -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-tool_vis_to_cnt_excl">¶</a>`
+    **tool_vis_to_cnt_excl**\ (*__n*) -> int       :html:`<a id=#_cursors-tool_vis_to_cnt_excl href="./vtf-txb-_buffercomponents-row#user-content-#_cursors-tool_vis_to_cnt_excl">¶</a>`
 
         Content-cursor in relation to visual-cursor, excl. incompletely enclosed tab.
 
@@ -439,81 +439,81 @@ Components
             - IndexError: if n is too large in relation to the row data
 
 
-*class* row.\ :html:`<a id=#_datacache><strong>_DataCache</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache">¶</a>`
+*class* row.\ **_DataCache**\        :html:`<a id=#_datacache href="./vtf-txb-_buffercomponents-row#user-content-#_datacache">¶</a>`
 
     Row Metadata Cache.
 
 
     | *@property*
-    | :html:`<a id=#_datacache-free_space><strong>free_space</strong></a>`\ () -> int | None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-free_space">¶</a>`
+    | **free_space**\ () -> int | None       :html:`<a id=#_datacache-free_space href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-free_space">¶</a>`
 
         Remaining content space in the row. Is an integer value only if a maximum is defined.
 
 
     | *@property*
-    | :html:`<a id=#_datacache-len_abscontent><strong>len_abscontent</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_abscontent">¶</a>`
+    | **len_abscontent**\ () -> int       :html:`<a id=#_datacache-len_abscontent href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_abscontent">¶</a>`
 
         The total content length at the end of the row (excl. line breaks).
 
 
     | *@property*
-    | :html:`<a id=#_datacache-len_absdata><strong>len_absdata</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_absdata">¶</a>`
+    | **len_absdata**\ () -> int       :html:`<a id=#_datacache-len_absdata href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_absdata">¶</a>`
 
         The total data length at the end of the row (incl. all line breaks).
 
 
     | *@property*
-    | :html:`<a id=#_datacache-len_absdata_excl><strong>len_absdata_excl</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_absdata_excl">¶</a>`
+    | **len_absdata_excl**\ () -> int       :html:`<a id=#_datacache-len_absdata_excl href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_absdata_excl">¶</a>`
 
         The total data length at the end of the row (incl. all line breaks, except the own).
 
 
     | *@property*
-    | :html:`<a id=#_datacache-len_content><strong>len_content</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_content">¶</a>`
+    | **len_content**\ () -> int       :html:`<a id=#_datacache-len_content href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_content">¶</a>`
 
         The string length.
 
 
     | *@property*
-    | :html:`<a id=#_datacache-len_visual><strong>len_visual</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_visual">¶</a>`
+    | **len_visual**\ () -> int       :html:`<a id=#_datacache-len_visual href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_visual">¶</a>`
 
         The visual length (incl. visual tab representation).
 
 
     | *@property*
-    | :html:`<a id=#_datacache-len_visual_incl><strong>len_visual_incl</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_visual_incl">¶</a>`
+    | **len_visual_incl**\ () -> int       :html:`<a id=#_datacache-len_visual_incl href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-len_visual_incl">¶</a>`
 
         The visual length (incl. visual tab representation) incl. linebreak.
 
 
     | *@property*
-    | :html:`<a id=#_datacache-raster><strong>raster</strong></a>`\ () -> list[str] :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-raster">¶</a>`
+    | **raster**\ () -> list[str]       :html:`<a id=#_datacache-raster href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-raster">¶</a>`
 
         The row data as tab separated raster.
 
 
     | *@property*
-    | :html:`<a id=#_datacache-visual_len_index><strong>visual_len_index</strong></a>`\ () -> list[int] :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-visual_len_index">¶</a>`
+    | **visual_len_index**\ () -> list[int]       :html:`<a id=#_datacache-visual_len_index href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-visual_len_index">¶</a>`
 
         The visual lengths of each segment.
 
 
-    :html:`<a id=#_datacache-__enter__><strong>__enter__</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-__enter__">¶</a>`
+    **__enter__**\ () -> None       :html:`<a id=#_datacache-__enter__ href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-__enter__">¶</a>`
 
         Independent processing.
 
 
-    :html:`<a id=#_datacache-__exit__><strong>__exit__</strong></a>`\ (\*\ *args*) -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-__exit__">¶</a>`
+    **__exit__**\ (\*\ *args*) -> None       :html:`<a id=#_datacache-__exit__ href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-__exit__">¶</a>`
 
         Stops independent processing.
 
 
-    :html:`<a id=#_datacache-change><strong>change</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-change">¶</a>`
+    **change**\ () -> None       :html:`<a id=#_datacache-change href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-change">¶</a>`
 
         Mark a change.
 
 
-    :html:`<a id=#_datacache-reset><strong>reset</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-reset">¶</a>`
+    **reset**\ () -> None       :html:`<a id=#_datacache-reset href="./vtf-txb-_buffercomponents-row#user-content-#_datacache-reset">¶</a>`
 
         Clear each field.
 

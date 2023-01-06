@@ -11,7 +11,7 @@ localhistory
 
 
 
-*class* localhistory.\ :html:`<a id=#_localhistory><strong>_LocalHistory</strong></a>`\  :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory">¶</a>`
+*class* localhistory.\ **_LocalHistory**\        :html:`<a id=#_localhistory href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory">¶</a>`
 
     Optional Buffer Component to support features around chronological progress of edits in the TextBuffer_.
 
@@ -87,18 +87,18 @@ localhistory
 
 
     | *@property*
-    | :html:`<a id=#_localhistory-lock><strong>lock</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-lock">¶</a>`
+    | **lock**\ () -> bool       :html:`<a id=#_localhistory-lock href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-lock">¶</a>`
 
         Whether the lock is engaged.
 
 
     | *@lock.setter*
-    | :html:`<a id=#_localhistory-lock><strong>lock</strong></a>`\ (*__val*) -> None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-lock">¶</a>`
+    | **lock**\ (*__val*) -> None       :html:`<a id=#_localhistory-lock href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-lock">¶</a>`
 
         Set the undo lock. Flush the redo memory when releasing the lock.
 
 
-    :html:`<a id=#_localhistory-__init__><strong>__init__</strong></a>`\ (\**\ *kwargs*) :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-__init__">¶</a>`
+    **__init__**\ (\**\ *kwargs*)       :html:`<a id=#_localhistory-__init__ href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-__init__">¶</a>`
 
         Create a new LocalHistory object.
 
@@ -144,7 +144,7 @@ localhistory
             - DatabaseTableError: if the database tables already exist in the destination.
 
 
-    :html:`<a id=#_localhistory-__new_db__><strong>__new_db__</strong></a>`\ (\**\ *kwargs*) -> _LocalHistory :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-__new_db__">¶</a>`
+    **__new_db__**\ (\**\ *kwargs*) -> _LocalHistory       :html:`<a id=#_localhistory-__new_db__ href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-__new_db__">¶</a>`
 
         Create a new ``_LocalHistory`` with the same parameters, except `from_db` is set to ``None`` by default.
         Parameters can be overwritten via `kwargs`.
@@ -155,13 +155,13 @@ localhistory
             - DatabaseTableError: if the database tables already exist in the destination.
             
 
-    :html:`<a id=#_localhistory-auto_commit><strong>auto_commit</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-auto_commit">¶</a>`
+    **auto_commit**\ () -> None       :html:`<a id=#_localhistory-auto_commit href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-auto_commit">¶</a>`
 
         Commit the connection if the chronological number of the last entry can be divided restless by
         ``__commit_quotient__`` (default = 10).
             
 
-    :html:`<a id=#_localhistory-backup><strong>backup</strong></a>`\ (*dst*) -> None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-backup">¶</a>`
+    **backup**\ (*dst*) -> None       :html:`<a id=#_localhistory-backup href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-backup">¶</a>`
     
         dst: str | SQLConnection | Literal['file:...<uri>']
 
@@ -174,7 +174,7 @@ localhistory
             - DatabaseTableError: if the database tables already exist in the destination.
             
 
-    :html:`<a id=#_localhistory-branch_fork><strong>branch_fork</strong></a>`\ (*__redo_hint=0*) -> ChunkLoad | None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-branch_fork">¶</a>`
+    **branch_fork**\ (*__redo_hint=0*) -> ChunkLoad | None       :html:`<a id=#_localhistory-branch_fork href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-branch_fork">¶</a>`
 
         Switch the branch fork.
         Execute ``redo`` `n` times or as many times as possible if the parameterization is
@@ -189,22 +189,22 @@ localhistory
             - DatabaseCorruptedError: Programming Error | Corrupted Data
             
 
-    :html:`<a id=#_localhistory-clamp_diff><strong>clamp_diff</strong></a>`\ () -> int :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clamp_diff">¶</a>`
+    **clamp_diff**\ () -> int       :html:`<a id=#_localhistory-clamp_diff href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clamp_diff">¶</a>`
 
         Returns the difference between the set id clamp and the chronological progress as an absolute integer.
             
 
-    :html:`<a id=#_localhistory-clamp_in_past><strong>clamp_in_past</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clamp_in_past">¶</a>`
+    **clamp_in_past**\ () -> bool       :html:`<a id=#_localhistory-clamp_in_past href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clamp_in_past">¶</a>`
 
         Returns whether the set id clamp is less than the chronological progress.
             
 
-    :html:`<a id=#_localhistory-clamp_is_diff><strong>clamp_is_diff</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clamp_is_diff">¶</a>`
+    **clamp_is_diff**\ () -> bool       :html:`<a id=#_localhistory-clamp_is_diff href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clamp_is_diff">¶</a>`
 
         Returns whether the set id clamp is different from the chronological progress.
             
 
-    :html:`<a id=#_localhistory-clamp_is_reachable><strong>clamp_is_reachable</strong></a>`\ () -> Literal[0, 1, 2] :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clamp_is_reachable">¶</a>`
+    **clamp_is_reachable**\ () -> Literal[0, 1, 2]       :html:`<a id=#_localhistory-clamp_is_reachable href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clamp_is_reachable">¶</a>`
 
         Returns whether the chronological id clamp is reachable.
 
@@ -215,13 +215,13 @@ localhistory
          - ``2``: reachable by ``branch_fork`` [+ ``redo``].
             
 
-    :html:`<a id=#_localhistory-clamp_set><strong>clamp_set</strong></a>`\ (\*, *dump_current=True*) -> None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clamp_set">¶</a>`
+    **clamp_set**\ (\*, *dump_current=True*) -> None       :html:`<a id=#_localhistory-clamp_set href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clamp_set">¶</a>`
     
         Sets the current chronological process id, for the comparison in ``clamp_is_diff``.
         Dumps the current history item if present and `dump_current` is ``True`` (default).
     
 
-    :html:`<a id=#_localhistory-clone><strong>clone</strong></a>`\ (*to_db*, *unlink_origin=False*, \**\ *kwargs*) -> _LocalHistory :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clone">¶</a>`
+    **clone**\ (*to_db*, *unlink_origin=False*, \**\ *kwargs*) -> _LocalHistory       :html:`<a id=#_localhistory-clone href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clone">¶</a>`
     
         Clone the database and metadata into a new ``_LocalHistory`` object.
         The standard parameterization is the same as the original and can be overridden via keyword arguments.
@@ -244,32 +244,32 @@ localhistory
             - DatabaseTableError: if the database tables already exist in the destination.
             
 
-    :html:`<a id=#_localhistory-dropall><strong>dropall</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-dropall">¶</a>`
+    **dropall**\ () -> None       :html:`<a id=#_localhistory-dropall href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-dropall">¶</a>`
     
         Delete all entries in the tables of the database and discard the indexes.
     
 
-    :html:`<a id=#_localhistory-dump_current_item><strong>dump_current_item</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-dump_current_item">¶</a>`
+    **dump_current_item**\ () -> bool       :html:`<a id=#_localhistory-dump_current_item href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-dump_current_item">¶</a>`
 
         Dump the currently held item if present and return whether an item was dumped.
 
 
-    :html:`<a id=#_localhistory-dump_metas><strong>dump_metas</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-dump_metas">¶</a>`
+    **dump_metas**\ () -> None       :html:`<a id=#_localhistory-dump_metas href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-dump_metas">¶</a>`
     
         Dump the metadata into the database and do commit.
     
 
-    :html:`<a id=#_localhistory-flush_redo><strong>flush_redo</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-flush_redo">¶</a>`
+    **flush_redo**\ () -> None       :html:`<a id=#_localhistory-flush_redo href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-flush_redo">¶</a>`
     
         Flush the redo memory [ and create a branch fork if configured ].
 
 
-    :html:`<a id=#_localhistory-lock_release><strong>lock_release</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-lock_release">¶</a>`
+    **lock_release**\ () -> None       :html:`<a id=#_localhistory-lock_release href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-lock_release">¶</a>`
     
         Set the undo lock. Flush the redo memory when releasing the lock.
     
 
-    :html:`<a id=#_localhistory-redo><strong>redo</strong></a>`\ () -> tuple[list[HistoryItem], ChunkLoad] | None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-redo">¶</a>`
+    **redo**\ () -> tuple[list[HistoryItem], ChunkLoad] | None       :html:`<a id=#_localhistory-redo href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-redo">¶</a>`
 
         Redo the last undone action in the buffer and create counterparts to the redo action for ``undo``.
         Can be executed in sequence.
@@ -281,7 +281,7 @@ localhistory
         or ``None`` when nothing has been processed.
             
 
-    :html:`<a id=#_localhistory-suit><strong>suit</strong></a>`\ (*mode="unite"*, *leave_active=False*) -> _Suit[_LocalHistory] :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-suit">¶</a>`
+    **suit**\ (*mode="unite"*, *leave_active=False*) -> _Suit[_LocalHistory]       :html:`<a id=#_localhistory-suit href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-suit">¶</a>`
     
         Dump a held history item if available. Then return a suit depending on mode.
 
@@ -302,7 +302,7 @@ localhistory
         new one is created, otherwise a dummy is returned.
 
 
-    :html:`<a id=#_localhistory-undo><strong>undo</strong></a>`\ () -> tuple[list[HistoryItem], ChunkLoad] | None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-undo">¶</a>`
+    **undo**\ () -> tuple[list[HistoryItem], ChunkLoad] | None       :html:`<a id=#_localhistory-undo href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-undo">¶</a>`
 
         Undo the last edit in the buffer and create counterparts to the undo action for ``redo``.
         Can be executed in sequence.
@@ -314,7 +314,7 @@ localhistory
         or ``None`` when nothing has been processed.
             
 
-    :html:`<a id=#_localhistory-unlink><strong>unlink</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-unlink">¶</a>`
+    **unlink**\ () -> None       :html:`<a id=#_localhistory-unlink href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-unlink">¶</a>`
 
         Execute the unlink function, depending on where the database is located, and remove the execution entry when
         exiting the Python interpreter. It can be assumed that the database will no longer exist and will be deleted

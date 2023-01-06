@@ -26,7 +26,7 @@ The tree object
 ---------------
 
 
-*class* syntaxtree.\ :html:`<a id=#syntaxtree><strong>SyntaxTree</strong></a>`\  :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree">¶</a>`
+*class* syntaxtree.\ **SyntaxTree**\        :html:`<a id=#syntaxtree href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree">¶</a>`
 
     Parser base object for designing an abstract syntax tree.
 
@@ -143,18 +143,18 @@ Contents
 
 
     | *@property*
-    | :html:`<a id=#syntaxtree-globals><strong>globals</strong></a>`\ () -> SyntaxGlobals :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-globals">¶</a>`
+    | **globals**\ () -> SyntaxGlobals       :html:`<a id=#syntaxtree-globals href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-globals">¶</a>`
 
         The SyntaxGlobals_.
 
 
     | *@property*
-    | :html:`<a id=#syntaxtree-root><strong>root</strong></a>`\ () -> SyntaxBranch :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-root">¶</a>`
+    | **root**\ () -> SyntaxBranch       :html:`<a id=#syntaxtree-root href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-root">¶</a>`
 
         The ``root`` - SyntaxBranch_
 
 
-    :html:`<a id=#syntaxtree-branch_growing><strong>branch_growing</strong></a>`\ (*string*, *has_end*, *_branches_*) -> list[SyntaxBranch] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-branch_growing">¶</a>`
+    **branch_growing**\ (*string*, *has_end*, *_branches_*) -> list[SyntaxBranch]       :html:`<a id=#syntaxtree-branch_growing href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-branch_growing">¶</a>`
 
         string: str
 
@@ -172,7 +172,7 @@ Contents
         if it is empty, the ``root`` is the current ``SyntaxBranch``.
 
 
-    :html:`<a id=#syntaxtree-map_globals><strong>map_globals</strong></a>`\ (*string*, *_out_*) -> list[SyntaxLeaf] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-map_globals">¶</a>`
+    **map_globals**\ (*string*, *_out_*) -> list[SyntaxLeaf]       :html:`<a id=#syntaxtree-map_globals href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-map_globals">¶</a>`
 
         string: str
 
@@ -184,7 +184,7 @@ Contents
 
 
 
-    :html:`<a id=#syntaxtree-map_leafs><strong>map_leafs</strong></a>`\ (*string*, *has_end*, *_branches_*, *_leaf_out_*) -> tuple[list[SyntaxBranch], list[SyntaxLeaf]] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-map_leafs">¶</a>`
+    **map_leafs**\ (*string*, *has_end*, *_branches_*, *_leaf_out_*) -> tuple[list[SyntaxBranch], list[SyntaxLeaf]]       :html:`<a id=#syntaxtree-map_leafs href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-map_leafs">¶</a>`
 
         string: str
 
@@ -206,7 +206,7 @@ Contents
 
 
 
-    :html:`<a id=#syntaxtree-map_tree><strong>map_tree</strong></a>`\ (*string*, *has_end*, *_branches_*, *_leaf_out_*) -> tuple[list[SyntaxBranch], list[SyntaxLeaf]] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-map_tree">¶</a>`
+    **map_tree**\ (*string*, *has_end*, *_branches_*, *_leaf_out_*) -> tuple[list[SyntaxBranch], list[SyntaxLeaf]]       :html:`<a id=#syntaxtree-map_tree href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-map_tree">¶</a>`
 
         string: str
 
@@ -231,25 +231,25 @@ Contents
 
 
 
-    :html:`<a id=#syntaxtree-purge_globals><strong>purge_globals</strong></a>`\ () -> SyntaxGlobals :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-purge_globals">¶</a>`
+    **purge_globals**\ () -> SyntaxGlobals       :html:`<a id=#syntaxtree-purge_globals href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-purge_globals">¶</a>`
 
         Reinitialize the current SyntaxGlobals_.
 
 
-    :html:`<a id=#syntaxtree-purge_root><strong>purge_root</strong></a>`\ () -> SyntaxBranch :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-purge_root">¶</a>`
+    **purge_root**\ () -> SyntaxBranch       :html:`<a id=#syntaxtree-purge_root href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-purge_root">¶</a>`
 
         Reinitialize the current ``root`` - SyntaxBranch_.
 
 
 
-    :html:`<a id=#syntaxtree-set_globals><strong>set_globals</strong></a>`\ (*__new_globals*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-set_globals">¶</a>`
+    **set_globals**\ (*__new_globals*) -> None       :html:`<a id=#syntaxtree-set_globals href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-set_globals">¶</a>`
 
         \__new_globals: SyntaxGlobals
 
         Set the SyntaxGlobals_.
 
 
-    :html:`<a id=#syntaxtree-set_root><strong>set_root</strong></a>`\ (*__new_root*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-set_root">¶</a>`
+    **set_root**\ (*__new_root*) -> None       :html:`<a id=#syntaxtree-set_root href="./vtf-txb-display-syntaxtree#user-content-#syntaxtree-set_root">¶</a>`
 
         \__new_root: SyntaxBranch
 
@@ -261,7 +261,7 @@ The tree components
 -------------------
 
 
-*class* syntaxtree.\ :html:`<a id=#syntaxbranch><strong>SyntaxBranch</strong></a>`\  :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch">¶</a>`
+*class* syntaxtree.\ **SyntaxBranch**\        :html:`<a id=#syntaxbranch href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch">¶</a>`
 
     Syntax branch object used by the SyntaxTree_.
 
@@ -401,7 +401,7 @@ The tree components
     **stop_pattern**: Pattern | str | None
 
 
-    :html:`<a id=#syntaxbranch-activate><strong>activate</strong></a>`\ (*node_leaf*, *parent*) -> SyntaxBranch :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-activate">¶</a>`
+    **activate**\ (*node_leaf*, *parent*) -> SyntaxBranch       :html:`<a id=#syntaxbranch-activate href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-activate">¶</a>`
 
         node_leaf: SyntaxLeaf
 
@@ -414,14 +414,14 @@ The tree components
         and the parent ``SyntaxBranch``.
 
 
-    :html:`<a id=#syntaxbranch-add_branch><strong>add_branch</strong></a>`\ (*branch*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-add_branch">¶</a>`
+    **add_branch**\ (*branch*) -> None       :html:`<a id=#syntaxbranch-add_branch href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-add_branch">¶</a>`
 
         branch: SyntaxBranch
 
         Add a fork to the branch.
 
 
-    :html:`<a id=#syntaxbranch-add_leaf><strong>add_leaf</strong></a>`\ (*pattern*, *leaf=lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart)*, *label=None*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-add_leaf">¶</a>`
+    **add_leaf**\ (*pattern*, *leaf=lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart)*, *label=None*) -> None       :html:`<a id=#syntaxbranch-add_leaf href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-add_leaf">¶</a>`
 
         pattern: Pattern | str
 
@@ -441,26 +441,26 @@ The tree components
         For later identification, each object can be used as a `label`.
 
 
-    :html:`<a id=#syntaxbranch-adopt_branches><strong>adopt_branches</strong></a>`\ (*branch*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-adopt_branches">¶</a>`
+    **adopt_branches**\ (*branch*) -> None       :html:`<a id=#syntaxbranch-adopt_branches href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-adopt_branches">¶</a>`
 
         branch: SyntaxBranch
 
         Add forks to the branch from another branch.
 
 
-    :html:`<a id=#syntaxbranch-adopt_leafs><strong>adopt_leafs</strong></a>`\ (*branch_or_globals*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-adopt_leafs">¶</a>`
+    **adopt_leafs**\ (*branch_or_globals*) -> None       :html:`<a id=#syntaxbranch-adopt_leafs href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-adopt_leafs">¶</a>`
 
         branch_or_globals: SyntaxBranch | SyntaxGlobals
 
         Add leaves from another branch to the branch.
 
 
-    :html:`<a id=#syntaxbranch-adopt_self><strong>adopt_self</strong></a>`\ () -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-adopt_self">¶</a>`
+    **adopt_self**\ () -> None       :html:`<a id=#syntaxbranch-adopt_self href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-adopt_self">¶</a>`
 
         Add to the branch itself for a recursion.
 
 
-    :html:`<a id=#syntaxbranch-branch_mapping><strong>branch_mapping</strong></a>`\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-branch_mapping">¶</a>`
+    **branch_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]       :html:`<a id=#syntaxbranch-branch_mapping href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-branch_mapping">¶</a>`
 
         string: str
 
@@ -476,7 +476,7 @@ The tree components
         This method is executed inside the parsing methods in the SyntaxTree_.
 
 
-    :html:`<a id=#syntaxbranch-leaf_mapping><strong>leaf_mapping</strong></a>`\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-leaf_mapping">¶</a>`
+    **leaf_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]       :html:`<a id=#syntaxbranch-leaf_mapping href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-leaf_mapping">¶</a>`
 
         string: str
 
@@ -492,7 +492,7 @@ The tree components
         This method is executed inside the parsing methods in the SyntaxTree_.
 
 
-    :html:`<a id=#syntaxbranch-poll_stop_pattern><strong>poll_stop_pattern</strong></a>`\ (*node_leaf=None*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-poll_stop_pattern">¶</a>`
+    **poll_stop_pattern**\ (*node_leaf=None*) -> None       :html:`<a id=#syntaxbranch-poll_stop_pattern href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-poll_stop_pattern">¶</a>`
 
         node_leaf: SyntaxLeaf
 
@@ -505,7 +505,7 @@ The tree components
             - AttributeError: ``node_leaf`` is not passed and ``__node_leaf__`` is not yet set in the object.
 
 
-    :html:`<a id=#syntaxbranch-remove_branches_by_attributes><strong>remove_branches_by_attributes</strong></a>`\ (*deep=False*, *_or_=False*, \**\ *attributes*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_branches_by_attributes">¶</a>`
+    **remove_branches_by_attributes**\ (*deep=False*, *_or_=False*, \**\ *attributes*) -> None       :html:`<a id=#syntaxbranch-remove_branches_by_attributes href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_branches_by_attributes">_¶</a>`
 
         deep: bool
 
@@ -515,7 +515,7 @@ The tree components
         Remove when all attribute conditions are satisfied `_or_` when only one attribute applies.
 
 
-    :html:`<a id=#syntaxbranch-remove_branches_by_label><strong>remove_branches_by_label</strong></a>`\ (*label*, *deep=False*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_branches_by_label">¶</a>`
+    **remove_branches_by_label**\ (*label*, *deep=False*) -> None       :html:`<a id=#syntaxbranch-remove_branches_by_label href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_branches_by_label">¶</a>`
 
         label: Any
 
@@ -524,7 +524,7 @@ The tree components
         Remove branch ramifications with `label` [, to the `deep` of all branches and ramifications].
 
 
-    :html:`<a id=#syntaxbranch-remove_leafs_by_label><strong>remove_leafs_by_label</strong></a>`\ (*label*, *deep=False*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_leafs_by_label">¶</a>`
+    **remove_leafs_by_label**\ (*label*, *deep=False*) -> None       :html:`<a id=#syntaxbranch-remove_leafs_by_label href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_leafs_by_label">¶</a>`
 
         label: Any
 
@@ -533,7 +533,7 @@ The tree components
         Remove ``SyntaxLeaf`` definitions with `label` [, in the `deep` of all branches and ramifications].
 
 
-    :html:`<a id=#syntaxbranch-remove_leafs_by_pattern><strong>remove_leafs_by_pattern</strong></a>`\ (*pattern*, *deep=False*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_leafs_by_pattern">¶</a>`
+    **remove_leafs_by_pattern**\ (*pattern*, *deep=False*) -> None       :html:`<a id=#syntaxbranch-remove_leafs_by_pattern href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-remove_leafs_by_pattern">¶</a>`
 
         pattern: Pattern | str
 
@@ -542,13 +542,13 @@ The tree components
         Remove ``SyntaxLeaf`` definitions with `pattern` [, in the `deep` of all branches and ramifications].
 
 
-    :html:`<a id=#syntaxbranch-snap><strong>snap</strong></a>`\ () -> SyntaxBranch :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-snap">¶</a>`
+    **snap**\ () -> SyntaxBranch       :html:`<a id=#syntaxbranch-snap href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-snap">¶</a>`
 
         Create a "deep copy" (snap) from the current attributes of the ``SyntaxBranch``.
         (Preservation should e.g. exist dependencies to the ``stop_pattern``).
 
 
-    :html:`<a id=#syntaxbranch-starts><strong>starts</strong></a>`\ (*string*, *relstart*, *parent*) -> SyntaxLeaf | None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-starts">¶</a>`
+    **starts**\ (*string*, *relstart*, *parent*) -> SyntaxLeaf | None       :html:`<a id=#syntaxbranch-starts href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-starts">¶</a>`
 
         string: str
 
@@ -562,7 +562,7 @@ The tree components
         `relative starting` point of a substring and the `parent`-``SyntaxBranch``.
 
 
-    :html:`<a id=#syntaxbranch-stops><strong>stops</strong></a>`\ (*string*, *relstart*) -> SyntaxLeaf | None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-stops">¶</a>`
+    **stops**\ (*string*, *relstart*) -> SyntaxLeaf | None       :html:`<a id=#syntaxbranch-stops href="./vtf-txb-display-syntaxtree#user-content-#syntaxbranch-stops">¶</a>`
 
         string: str
 
@@ -575,7 +575,7 @@ The tree components
 
 
 
-*class* syntaxtree.\ :html:`<a id=#syntaxglobals><strong>SyntaxGlobals</strong></a>`\  :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals">¶</a>`
+*class* syntaxtree.\ **SyntaxGlobals**\        :html:`<a id=#syntaxglobals href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals">¶</a>`
 
     A container for globally defined SyntaxLeaf_'s.
 
@@ -597,7 +597,7 @@ The tree components
     **leafs**: tuple[tuple[Pattern | str, Callable[ [SyntaxGlobals, Pattern | str, Match, int], SyntaxLeaf], Any], ...]
 
 
-    :html:`<a id=#syntaxglobals-add><strong>add</strong></a>`\ (*pattern*, *leaf=lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart)*, *label=None*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-add">¶</a>`
+    **add**\ (*pattern*, *leaf=lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart)*, *label=None*) -> None       :html:`<a id=#syntaxglobals-add href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-add">¶</a>`
 
         pattern: Pattern | str
 
@@ -609,7 +609,7 @@ The tree components
         Additionally, each object can be used as a `label` to remove definitions afterwards.
 
 
-    :html:`<a id=#syntaxglobals-mapping><strong>mapping</strong></a>`\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-mapping">¶</a>`
+    **mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]       :html:`<a id=#syntaxglobals-mapping href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-mapping">¶</a>`
 
         string: str
 
@@ -625,14 +625,14 @@ The tree components
         This method is executed inside the parsing methods in the SyntaxTree_.
 
 
-    :html:`<a id=#syntaxglobals-remove_by_label><strong>remove_by_label</strong></a>`\ (*label*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-remove_by_label">¶</a>`
+    **remove_by_label**\ (*label*) -> None       :html:`<a id=#syntaxglobals-remove_by_label href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-remove_by_label">¶</a>`
 
         label: Any
 
         Remove all definitions with `label`.
 
 
-    :html:`<a id=#syntaxglobals-remove_by_pattern><strong>remove_by_pattern</strong></a>`\ (*pattern*) -> None :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-remove_by_pattern">¶</a>`
+    **remove_by_pattern**\ (*pattern*) -> None       :html:`<a id=#syntaxglobals-remove_by_pattern href="./vtf-txb-display-syntaxtree#user-content-#syntaxglobals-remove_by_pattern">¶</a>`
 
         pattern: Pattern | str
 
@@ -640,7 +640,7 @@ The tree components
 
 
 
-*class* syntaxtree.\ :html:`<a id=#syntaxleaf><strong>SyntaxLeaf</strong></a>`\  :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf">¶</a>`
+*class* syntaxtree.\ **SyntaxLeaf**\        :html:`<a id=#syntaxleaf href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf">¶</a>`
 
     The syntax leaf object is generated as the result of a parse by SyntaxTree_ and is used for further
     processing.
@@ -675,27 +675,27 @@ The tree components
 
 
     | *@property*
-    | :html:`<a id=#syntaxleaf-end><strong>end</strong></a>`\ () -> int :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-end">¶</a>`
+    | **end**\ () -> int       :html:`<a id=#syntaxleaf-end href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-end">¶</a>`
 
 
     | *@property*
-    | :html:`<a id=#syntaxleaf-span><strong>span</strong></a>`\ () -> tuple[int, int] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-span">¶</a>`
+    | **span**\ () -> tuple[int, int]       :html:`<a id=#syntaxleaf-span href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-span">¶</a>`
 
 
     | *@property*
-    | :html:`<a id=#syntaxleaf-start><strong>start</strong></a>`\ () -> int :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-start">¶</a>`
+    | **start**\ () -> int       :html:`<a id=#syntaxleaf-start href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-start">¶</a>`
 
 
     | *@property*
-    | :html:`<a id=#syntaxleaf-total_end><strong>total_end</strong></a>`\ () -> int :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-total_end">¶</a>`
+    | **total_end**\ () -> int       :html:`<a id=#syntaxleaf-total_end href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-total_end">¶</a>`
 
 
     | *@property*
-    | :html:`<a id=#syntaxleaf-total_span><strong>total_span</strong></a>`\ () -> tuple[int, int] :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-total_span">¶</a>`
+    | **total_span**\ () -> tuple[int, int]       :html:`<a id=#syntaxleaf-total_span href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-total_span">¶</a>`
 
 
     | *@property*
-    | :html:`<a id=#syntaxleaf-total_start><strong>total_start</strong></a>`\ () -> int :html:`<a href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-total_start">¶</a>`
+    | **total_start**\ () -> int       :html:`<a id=#syntaxleaf-total_start href="./vtf-txb-display-syntaxtree#user-content-#syntaxleaf-total_start">¶</a>`
 
 
 ****

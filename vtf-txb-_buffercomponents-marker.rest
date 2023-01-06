@@ -14,7 +14,7 @@ marker
 Objects
 =======
 
-*class* marker.\ :html:`<a id=#_marker><strong>_Marker</strong></a>`\ (Iterable[_Marking | list[int, int]]) :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker">¶</a>`
+*class* marker.\ **_Marker**\ (Iterable[_Marking | list[int, int]])       :html:`<a id=#_marker href="./vtf-txb-_buffercomponents-marker#user-content-#_marker">¶</a>`
 
     Optional Buffer Component for creating, editing and processing data markings in the buffer.
     This also extends the functionality of ``cursor_move`` in TextBuffer_.
@@ -44,37 +44,37 @@ Objects
 
 
     | *@property*
-    | :html:`<a id=#_marker-multy_mode><strong>multy_mode</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-multy_mode">¶</a>`
+    | **multy_mode**\ () -> bool       :html:`<a id=#_marker-multy_mode href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-multy_mode">¶</a>`
 
         Whether the multiple-sticky-marks-mode is enabled.
 
 
     | *@multy_mode.setter*
-    | :html:`<a id=#_marker-multy_mode><strong>multy_mode</strong></a>`\ (*__set*) -> None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-multy_mode">¶</a>`
+    | **multy_mode**\ (*__set*) -> None       :html:`<a id=#_marker-multy_mode href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-multy_mode">¶</a>`
 
         Enable or disable the multiple-sticky-marks-mode.
 
 
     | *@property*
-    | :html:`<a id=#_marker-backjump_mode><strong>backjump_mode</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-backjump_mode">¶</a>`
+    | **backjump_mode**\ () -> bool       :html:`<a id=#_marker-backjump_mode href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-backjump_mode">¶</a>`
 
         Whether the backjump-mode is enabled.
 
 
     | *@backjump_mode.setter*
-    | :html:`<a id=#_marker-backjump_mode><strong>backjump_mode</strong></a>`\ (*__set*) -> None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-backjump_mode">¶</a>`
+    | **backjump_mode**\ (*__set*) -> None       :html:`<a id=#_marker-backjump_mode href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-backjump_mode">¶</a>`
 
         Enable or disable the backjump-mode.
 
 
-    :html:`<a id=#_marker-__init__><strong>__init__</strong></a>`\ (*__buffer__*, *multy_mode*, *backjump_mode*) :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-__init__">¶</a>`
+    **__init__**\ (*__buffer__*, *multy_mode*, *backjump_mode*)       :html:`<a id=#_marker-__init__ href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-__init__">¶</a>`
     
         Allow multiple sticky marks by `multy_mode`.
         Activate via `backjump_mode` the cursor back moving via ``cursor_move``
         when a marker is finished and the movement is opposite.
             
 
-    :html:`<a id=#_marker-add_marks><strong>add_marks</strong></a>`\ (\*\ *ranges*) :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-add_marks">¶</a>`
+    **add_marks**\ (\*\ *ranges*)       :html:`<a id=#_marker-add_marks href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-add_marks">¶</a>`
 
         Add complete markings. Remove overlapping markings with prioritization of
         the new ones to be added and sort the markings.
@@ -85,7 +85,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
             
 
-    :html:`<a id=#_marker-add_new><strong>add_new</strong></a>`\ (*anchor=None*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-add_new">¶</a>`
+    **add_new**\ (*anchor=None*) -> bool       :html:`<a id=#_marker-add_new href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-add_new">¶</a>`
 
         Add a new marking if the current one is not stopped.
         `anchor` is a data position can be specified optionally,
@@ -99,12 +99,12 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
 
 
-    :html:`<a id=#_marker-coord_snap><strong>coord_snap</strong></a>`\ () -> list[list[int, int]] :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-coord_snap">¶</a>`
+    **coord_snap**\ () -> list[list[int, int]]       :html:`<a id=#_marker-coord_snap href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-coord_snap">¶</a>`
     
         New sorted list from snapped (copied) coordinates.
     
 
-    :html:`<a id=#_marker-get_aimed_mark><strong>get_aimed_mark</strong></a>`\ (\*, *_pos=None*, *_get_index=False*, *_eq_start=True*, *_eq_end=False*) -> _Marking | int | None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-get_aimed_mark">¶</a>`
+    **get_aimed_mark**\ (\*, *_pos=None*, *_get_index=False*, *_eq_start=True*, *_eq_end=False*) -> _Marking | int | None       :html:`<a id=#_marker-get_aimed_mark href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-get_aimed_mark">¶</a>`
     
         Return the `_Marking`_ if the position is in its range.
 
@@ -118,13 +118,13 @@ Objects
         instead of the marking object.
     
 
-    :html:`<a id=#_marker-mark_jump_point><strong>mark_jump_point</strong></a>`\ (*trend*) -> int | None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-mark_jump_point">¶</a>`
+    **mark_jump_point**\ (*trend*) -> int | None       :html:`<a id=#_marker-mark_jump_point href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-mark_jump_point">¶</a>`
     
         Returns the nearest boundary position of a marker, based on the current cursor position in the direction
         of the `trend` (positive = forward, negative = backward).
     
 
-    :html:`<a id=#_marker-marked_remove><strong>marked_remove</strong></a>`\ (\*, *aimed=False*, *rows=False*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad] | None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_remove">¶</a>`
+    **marked_remove**\ (\*, *aimed=False*, *rows=False*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad] | None       :html:`<a id=#_marker-marked_remove href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_remove">¶</a>`
     
         Remove and return marked data (records the markings in __local_history__ beforehand).
 
@@ -165,7 +165,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
 
 
-    :html:`<a id=#_marker-marked_shift><strong>marked_shift</strong></a>`\ (\*, *aimed=False*, *backshift=False*, *unique_rows=True*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad] | None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_shift">¶</a>`
+    **marked_shift**\ (\*, *aimed=False*, *backshift=False*, *unique_rows=True*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad] | None       :html:`<a id=#_marker-marked_shift href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_shift">¶</a>`
 
         Shift marked rows.
 
@@ -217,7 +217,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
 
 
-    :html:`<a id=#_marker-marked_tab_replace><strong>marked_tab_replace</strong></a>`\ (\*, *aimed=False*, *row_pointing=True*, *to_chr=' '*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad] | None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_tab_replace">¶</a>`
+    **marked_tab_replace**\ (\*, *aimed=False*, *row_pointing=True*, *to_chr=' '*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad] | None       :html:`<a id=#_marker-marked_tab_replace href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_tab_replace">¶</a>`
     
         Replace marked tab spaces `to_chr` (default is to blanks).
 
@@ -263,7 +263,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
 
 
-    :html:`<a id=#_marker-pop_aimed_mark><strong>pop_aimed_mark</strong></a>`\ (\*, *_pos=None*, *_eq_start=True*, *_eq_end=False*) -> _Marking | None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-pop_aimed_mark">¶</a>`
+    **pop_aimed_mark**\ (\*, *_pos=None*, *_eq_start=True*, *_eq_end=False*) -> _Marking | None       :html:`<a id=#_marker-pop_aimed_mark href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-pop_aimed_mark">¶</a>`
     
         Remove and return the `_Marking`_ if the position is in its range.
 
@@ -279,7 +279,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
             
 
-    :html:`<a id=#_marker-purge><strong>purge</strong></a>`\ () -> list[list[int, int]] :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-purge">¶</a>`
+    **purge**\ () -> list[list[int, int]]       :html:`<a id=#_marker-purge href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-purge">¶</a>`
 
         Delete all markings.
 
@@ -289,7 +289,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
             
 
-    :html:`<a id=#_marker-reader><strong>reader</strong></a>`\ (\*, *aimed=False*, *bin_mode=False*, *endings=None*, *tabs_to_blanks=False*, *replace_tabs=None*) -> Reader | None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-reader">¶</a>`
+    **reader**\ (\*, *aimed=False*, *bin_mode=False*, *endings=None*, *tabs_to_blanks=False*, *replace_tabs=None*) -> Reader | None       :html:`<a id=#_marker-reader href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-reader">¶</a>`
     
         Factory method for the Reader_ of the marked areas.
 
@@ -312,7 +312,7 @@ Objects
         An ordinal replacement of tabs can be parameterized via `replace_tabs` with bytes.
 
 
-    :html:`<a id=#_marker-ready><strong>ready</strong></a>`\ (*_do_mark*, *_stop_jump_trend=None*) -> int | None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-ready">¶</a>`
+    **ready**\ (*_do_mark*, *_stop_jump_trend=None*) -> int | None       :html:`<a id=#_marker-ready href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-ready">¶</a>`
 
         Automation for the cursor movement.
 
@@ -325,7 +325,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
 
 
-    :html:`<a id=#_marker-set><strong>set</strong></a>`\ (*n*) -> None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-set">¶</a>`
+    **set**\ (*n*) -> None       :html:`<a id=#_marker-set href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-set">¶</a>`
     
         Set the second anchor of the current active marking and remove overlapping markings.
 
@@ -335,7 +335,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
             
 
-    :html:`<a id=#_marker-set_current><strong>set_current</strong></a>`\ (*__do_mark=True*) -> None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-set_current">¶</a>`
+    **set_current**\ (*__do_mark=True*) -> None       :html:`<a id=#_marker-set_current href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-set_current">¶</a>`
     
         Set the second anchor of the current active marking to the current cursor position if `__do_mark` is ``True``.
 
@@ -345,12 +345,12 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
             
 
-    :html:`<a id=#_marker-sorted_copy><strong>sorted_copy</strong></a>`\ () -> list[_Marking | list[int, int]] :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-sorted_copy">¶</a>`
+    **sorted_copy**\ () -> list[_Marking | list[int, int]]       :html:`<a id=#_marker-sorted_copy href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-sorted_copy">¶</a>`
     
         Sorted copy of the main list.
     
 
-    :html:`<a id=#_marker-stop><strong>stop</strong></a>`\ () -> None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-stop">¶</a>`
+    **stop**\ () -> None       :html:`<a id=#_marker-stop href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-stop">¶</a>`
 
         Stop the current active marking; clean or sort the marker (depending on ``multy_mode``).
 
@@ -364,7 +364,7 @@ Components
 ----------
 
 
-*class* marker.\ :html:`<a id=#_marking><strong>_Marking</strong></a>`\ (list) :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marking">¶</a>`
+*class* marker.\ **_Marking**\ (list)       :html:`<a id=#_marking href="./vtf-txb-_buffercomponents-marker#user-content-#_marking">¶</a>`
 
     The marking object implemented as a subclass of list: ``[`` `<start position>, <stop position>` ``]``
 
@@ -375,27 +375,27 @@ Components
     **trend**: None | int
 
 
-    :html:`<a id=#_marking-__bool__><strong>__bool__</strong></a>`\ () -> bool :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marking-__bool__">¶</a>`
+    **__bool__**\ () -> bool       :html:`<a id=#_marking-__bool__ href="./vtf-txb-_buffercomponents-marker#user-content-#_marking-__bool__">¶</a>`
     
         Whether the anchors are unequal.
     
 
-    :html:`<a id=#_marking-lapps><strong>lapps</strong></a>`\ (*item*) -> bool :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marking-lapps">¶</a>`
+    **lapps**\ (*item*) -> bool       :html:`<a id=#_marking-lapps href="./vtf-txb-_buffercomponents-marker#user-content-#_marking-lapps">¶</a>`
     
         Whether the markings overlap.
     
 
-    *classmethod* :html:`<a id=#_marking-make><strong>make</strong></a>`\ (*range_*) -> _Marking :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marking-make">¶</a>`
+    *classmethod* **make**\ (*range_*) -> _Marking       :html:`<a id=#_marking-make href="./vtf-txb-_buffercomponents-marker#user-content-#_marking-make">¶</a>`
     
         Create a new marker from the sequence `range_`.
     
 
-    :html:`<a id=#_marking-set><strong>set</strong></a>`\ (*pos*) -> None :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marking-set">¶</a>`
+    **set**\ (*pos*) -> None       :html:`<a id=#_marking-set href="./vtf-txb-_buffercomponents-marker#user-content-#_marking-set">¶</a>`
     
         Set the second anchor.
     
 
-    :html:`<a id=#_marking-snap><strong>snap</strong></a>`\ () -> list[int, int] :html:`<a href="./vtf-txb-_buffercomponents-marker#user-content-#_marking-snap">¶</a>`
+    **snap**\ () -> list[int, int]       :html:`<a id=#_marking-snap href="./vtf-txb-_buffercomponents-marker#user-content-#_marking-snap">¶</a>`
     
         Creates a new list from the current coordinates.
     
