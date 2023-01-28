@@ -437,7 +437,7 @@ vtermios.\ **mod_nonprocess**\ () -> ModItemsHandle | ModItem       :html:`<a id
         Disabled keystrokes:
              - INTR (Ctrl-C) by ``termios.ISIG``
              - SUSP (Ctrl-Z) by ``termios.ISIG``
-             - QUIT (Ctrl-\) by ``termios.ISIG``
+             - QUIT (Ctrl-\\) by ``termios.ISIG``
              - XON (Ctrl-Q) by ``termios.IXON``
              - XOFF (Ctrl-S) by ``termios.IXON``
 
@@ -565,7 +565,7 @@ Items
 
     **fileno**: int
 
-    **mod_targ**: Literal["in", "out", "ctrl", "local", "ctrl+C", "ctrl+Q", "ctrl+S", "ctrl+\"] | ...
+    **mod_targ**: Literal["in", "out", "ctrl", "local", "ctrl+C", "ctrl+Q", "ctrl+S", "ctrl+\\"] | ...
 
     **mod_value**: int
 

@@ -226,7 +226,7 @@ and the positioning of the cursor.
 
 About the structure of the control sequences. These always consist of a control character (which consists of two
 characters), a parameter part of defined or undefined length and a terminating character whose code area or as
-control character ("<ESC>\" ) is defined by the introductory control character at the beginning.
+control character ("<ESC>\\" ) is defined by the introductory control character at the beginning.
 
 Example using the "Select Graphic Rendition" (SGR) sequence for green text on white background:
 
