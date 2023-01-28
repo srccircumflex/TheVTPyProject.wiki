@@ -205,7 +205,7 @@ ANSI escape sequences - General
 
 
 ANSI escape sequences or ANSI escape codes are character sequences for screen control,
-preceded by the escape character (ASCII 27 "\x1b");
+preceded by the escape character (ASCII 27 "\\x1b");
 these control sequences were not understood by the terminals of that time and are not understood by today's
 emulators as the input of text, but are tapped by the system for an internal function.
 
