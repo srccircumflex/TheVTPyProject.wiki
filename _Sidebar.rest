@@ -3,6 +3,7 @@
     :align: center
     :width: 55
     :alt: VT-Python-Logo.png
+    :target: https://github.com/srccircumflex/TheVTPyProject/wiki
 
 ****
 
