@@ -27,7 +27,7 @@ Constants
     | 'DEFHMVWZ': None,
     | 'NO': lambda other: isFinal(other[-1:], ((0x40, 0x7e), 0x20)),
     | '[': lambda other: isFinal(other[-1:], ((0x40, 0x7e),)),
-    | 'PX]\^_': lambda other: isEscape27(other[-2:-1]) and other[-1:] == '\'
+    | 'PX]\^_': lambda other: isEscape27(other[-2:-1]) and other[-1:] == '\\'
     | }
 
     The structure of Fe sequences in the form:
