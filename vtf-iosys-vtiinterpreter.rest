@@ -87,10 +87,6 @@ The MainInterpreter
 
     **bound_esc_intro**: Callable[ [bytes], Any]
 
-    **bound_final_utf**: Callable[ [_BaseInterpreter, bytes], Any]
-
-    **bound_utf**: Callable[ [_BaseInterpreter, bytes], Any]
-
     **esc_sequences**: bool
 
 
