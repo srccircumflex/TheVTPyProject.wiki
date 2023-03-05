@@ -72,16 +72,16 @@ Structure of the data types
 |    **primarily output:**
 |
 |    *module* c1ctrl_
-|    ├─ *class* FsFpnF_
-|    └─ *class* Fe_
-|            ├── *class* CSI_
+|    ├─ *class* `FsFpnF`_
+|    └─ *class* `Fe`_
+|            ├── *class* `CSI`_
 |            │      ├── *class* SGRSeqs_    [w]_
 |            │      ├── *class* SGRReset_   [w]_
 |            │      └── *class* SGRWrap_    [w]_
-|            ├── *class* SS3_
-|            ├── *class* DCS_
-|            ├── *class* OSC_
-|            └── *class* APP_
+|            ├── *class* `SS3`_
+|            ├── *class* `DCS`_
+|            ├── *class* `OSC`_
+|            └── *class* `APP`_
 
 
 .. _FsFpnF:./vtf-iodata-c1ctrl#user-content-#fsfpnf
