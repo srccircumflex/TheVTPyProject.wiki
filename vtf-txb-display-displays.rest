@@ -101,7 +101,7 @@ Final Display Types
         Move the cursor in the TextBuffer_ by display part(s) on the x-axis.
             
 
-    *overload* **settings**\ (\*, *width=...*, *height=...*, *y_auto_scroll_distance=...*, *lapping=...*, *promptl_len=...*, *promptr_len=...*, *vis_overflow=...*, *vis_marked=...*, *vis_end=...*, *vis_nb_end=...*, *visendpos=...*, *vis_cursor=...*, *vis_anchor=...*, *vis_cursor_row=...*, *highlighter=...*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *stdcurpos=...*, *i_rowitem_generator=...*, *i_display_generator=...*, *i_before_framing=...*) -> None       :html:`<a id=#displaybrowsable-settings href="./vtf-txb-display-displays#user-content-#displaybrowsable-settings">¶</a>`
+    *overload* **settings**\ (\*, *width=...*, *height=...*, *y_auto_scroll_distance=...*, *lapping=...*, *prompt_factory=...*, *promptl_len=...*, *promptr_len=...*, *vis_overflow=...*, *vis_marked=...*, *vis_end=...*, *vis_nb_end=...*, *visendpos=...*, *vis_cursor=...*, *vis_anchor=...*, *vis_cursor_row=...*, *highlighter=...*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *stdcurpos=...*, *i_rowitem_generator=...*, *i_display_generator=...*, *i_before_framing=...*) -> None       :html:`<a id=#displaybrowsable-settings href="./vtf-txb-display-displays#user-content-#displaybrowsable-settings">¶</a>`
 
     **settings**\ (\**\ *kwargs*) -> None       :html:`<a id=#displaybrowsable-settings href="./vtf-txb-display-displays#user-content-#displaybrowsable-settings">¶</a>`
     
@@ -136,7 +136,7 @@ Final Display Types
         The characteristic row-framing method for completing `_DisplayBase`_.
 
 
-    *overload* **settings**\ (\*, *width=...*, *height=...*, *y_auto_scroll_distance=...*, *lapping=...*, *promptl_len=...*, *promptr_len=...*, *vis_overflow=...*, *vis_marked=...*, *vis_end=...*, *vis_nb_end=...*, *visendpos=...*, *vis_cursor=...*, *vis_anchor=...*, *vis_cursor_row=...*, *highlighter=...*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *stdcurpos=...*, *i_rowitem_generator=...*, *i_display_generator=...*, *i_before_framing=...*) -> None       :html:`<a id=#displayscrollable-settings href="./vtf-txb-display-displays#user-content-#displayscrollable-settings">¶</a>`
+    *overload* **settings**\ (\*, *width=...*, *height=...*, *y_auto_scroll_distance=...*, *lapping=...*, *prompt_factory=...*, *promptl_len=...*, *promptr_len=...*, *vis_overflow=...*, *vis_marked=...*, *vis_end=...*, *vis_nb_end=...*, *visendpos=...*, *vis_cursor=...*, *vis_anchor=...*, *vis_cursor_row=...*, *highlighter=...*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *stdcurpos=...*, *i_rowitem_generator=...*, *i_display_generator=...*, *i_before_framing=...*) -> None       :html:`<a id=#displayscrollable-settings href="./vtf-txb-display-displays#user-content-#displayscrollable-settings">¶</a>`
 
     **settings**\ (\**\ *kwargs*) -> None       :html:`<a id=#displayscrollable-settings href="./vtf-txb-display-displays#user-content-#displayscrollable-settings">¶</a>`
 
@@ -170,11 +170,11 @@ Final Display Types
         Raises TypeError.
     
 
-    *overload* **settings**\ (\*, *height=...*, *y_auto_scroll_distance=...*, *vis_marked=...*, *vis_end=...*, *vis_nb_end=...*, *visendpos=...*, *vis_cursor=...*, *vis_anchor=...*, *vis_cursor_row=...*, *highlighter=...*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *i_rowitem_generator=...*, *i_display_generator=...*, *i_before_framing=...*) -> None       :html:`<a id=#displaystatic-settings href="./vtf-txb-display-displays#user-content-#displaystatic-settings">¶</a>`
+    *overload* **settings**\ (\*, *height=...*, *y_auto_scroll_distance=...*, *prompt_factory=...*, *vis_marked=...*, *vis_end=...*, *vis_nb_end=...*, *visendpos=...*, *vis_cursor=...*, *vis_anchor=...*, *vis_cursor_row=...*, *highlighter=...*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *i_rowitem_generator=...*, *i_display_generator=...*, *i_before_framing=...*) -> None       :html:`<a id=#displaystatic-settings href="./vtf-txb-display-displays#user-content-#displaystatic-settings">¶</a>`
     
     **settings**\ (\**\ *kwargs*) -> None       :html:`<a id=#displaystatic-settings href="./vtf-txb-display-displays#user-content-#displaystatic-settings">¶</a>`
 
-        Change the `_DisplayBase`_ settings.
+        Change the `_DisplayBase`_ | DisplayStatic_ settings.
     
     
     
@@ -429,3 +429,4 @@ Display Base
 .. _\_DisplayBase: ./vtf-txb-display-displays#user-content-#_displaybase
 .. _DisplayBrowsable: ./vtf-txb-display-displays#user-content-#displaybrowsable
 .. _DisplayScrollable: ./vtf-txb-display-displays#user-content-#displayscrollable
+.. _DisplayStatic: ./vtf-txb-display-displays#user-content-#displaystatic
