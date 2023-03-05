@@ -84,6 +84,17 @@ Structure of the data types
 |            └── *class* APP_
 
 
+.. _FsFpnF:./vtf-iodata-c1ctrl#user-content-#fsfpnf
+.. _Fe:./vtf-iodata-c1ctrl#user-content-#fe
+.. _CSI:./vtf-iodata-c1ctrl#user-content-#csi
+.. _SGRSeqs: ./vtf-iodata-sgr#user-content-#sgrseqs
+.. _SGRWrap: ./vtf-iodata-sgr#user-content-#sgrwrap
+.. _SGRReset: ./vtf-iodata-sgr#user-content-#sgrreset
+.. _SS3:./vtf-iodata-c1ctrl#user-content-#ss3
+.. _DCS:./vtf-iodata-c1ctrl#user-content-#dcs
+.. _OSC:./vtf-iodata-c1ctrl#user-content-#osc
+.. _APP:./vtf-iodata-c1ctrl#user-content-#app
+
 The creation of other output types is implemented via static factory methods in categorized modules and classes.
 
 |    **Output escape sequences factories:**
@@ -976,17 +987,6 @@ UTF-8 Table
 .. _ReplyDECPM: ./vtf-iodata-replies#user-content-#replydecpm
 .. _ReplyWindow: ./vtf-iodata-replies#user-content-#replywindow
 .. _ReplyOSColor: ./vtf-iodata-replies#user-content-#replyoscolor
-
-.. _FsFpnF:./vtf-iodata-c1ctrl#user-content-#fsfpnf
-.. _Fe:./vtf-iodata-c1ctrl#user-content-#fe
-.. _CSI:./vtf-iodata-c1ctrl#user-content-#csi
-.. _SGRSeqs: ./vtf-iodata-sgr#user-content-#sgrseqs
-.. _SGRWrap: ./vtf-iodata-sgr#user-content-#sgrwrap
-.. _SGRReset: ./vtf-iodata-sgr#user-content-#sgrreset
-.. _SS3:./vtf-iodata-c1ctrl#user-content-#ss3
-.. _DCS:./vtf-iodata-c1ctrl#user-content-#dcs
-.. _OSC:./vtf-iodata-c1ctrl#user-content-#osc
-.. _APP:./vtf-iodata-c1ctrl#user-content-#app
 
 .. _cursor: ./vtf-iodata-cursor
 .. _CursorSave: ./vtf-iodata-cursor#user-content-#cursorsave
