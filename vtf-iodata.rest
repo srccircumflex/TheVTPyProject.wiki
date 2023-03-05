@@ -72,28 +72,16 @@ Structure of the data types
 |    **primarily output:**
 |
 |    *module* c1ctrl_
-|    ├─ *class* `FsFpnF`_
-|    └─ *class* `Fe`_
-|            ├── *class* `CSI`_
+|    ├─ *class* FsFpnF_
+|    └─ *class* Fe_
+|            ├── *class* CSI_
 |            │      ├── *class* SGRSeqs_    [w]_
 |            │      ├── *class* SGRReset_   [w]_
 |            │      └── *class* SGRWrap_    [w]_
-|            ├── *class* `SS3`_
-|            ├── *class* `DCS`_
-|            ├── *class* `OSC`_
-|            └── *class* `APP`_
-
-
-.. _FsFpnF:./vtf-iodata-c1ctrl#user-content-#fsfpnf
-.. _Fe:./vtf-iodata-c1ctrl#user-content-#fe
-.. _CSI:./vtf-iodata-c1ctrl#user-content-#csi
-.. _SGRSeqs: ./vtf-iodata-sgr#user-content-#sgrseqs
-.. _SGRWrap: ./vtf-iodata-sgr#user-content-#sgrwrap
-.. _SGRReset: ./vtf-iodata-sgr#user-content-#sgrreset
-.. _SS3:./vtf-iodata-c1ctrl#user-content-#ss3
-.. _DCS:./vtf-iodata-c1ctrl#user-content-#dcs
-.. _OSC:./vtf-iodata-c1ctrl#user-content-#osc
-.. _APP:./vtf-iodata-c1ctrl#user-content-#app
+|            ├── *class* SS3_
+|            ├── *class* DCS_
+|            ├── *class* OSC_
+|            └── *class* APP_
 
 The creation of other output types is implemented via static factory methods in categorized modules and classes.
 
@@ -987,6 +975,17 @@ UTF-8 Table
 .. _ReplyDECPM: ./vtf-iodata-replies#user-content-#replydecpm
 .. _ReplyWindow: ./vtf-iodata-replies#user-content-#replywindow
 .. _ReplyOSColor: ./vtf-iodata-replies#user-content-#replyoscolor
+
+.. _FsFpnF: ./vtf-iodata-c1ctrl#user-content-#fsfpnf
+.. _Fe: ./vtf-iodata-c1ctrl#user-content-#fe
+.. _CSI: ./vtf-iodata-c1ctrl#user-content-#csi
+.. _SGRSeqs: ./vtf-iodata-sgr#user-content-#sgrseqs
+.. _SGRWrap: ./vtf-iodata-sgr#user-content-#sgrwrap
+.. _SGRReset: ./vtf-iodata-sgr#user-content-#sgrreset
+.. _SS3: ./vtf-iodata-c1ctrl#user-content-#ss3
+.. _DCS: ./vtf-iodata-c1ctrl#user-content-#dcs
+.. _OSC: ./vtf-iodata-c1ctrl#user-content-#osc
+.. _APP: ./vtf-iodata-c1ctrl#user-content-#app
 
 .. _cursor: ./vtf-iodata-cursor
 .. _CursorSave: ./vtf-iodata-cursor#user-content-#cursorsave
