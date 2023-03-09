@@ -5,6 +5,28 @@ Version List
 ############
 
 
+[v] 2023.03.09-1
+================
+
+Change of the default value of *thread_smoothness* from ``0.03`` to ``0.003``.
+
+    io.Input.\ |input-__init__|_ ,
+    io.InputSuper.\ |inputsuper-__init__|_ ,
+    modem.InputRouter.\ |inputrouter-__init__|_
+
+Shortcut file textbuffer.items added (uniform structuring).
+textbuffer.items <-> textbuffer._buffercomponents.items
+
+
+|_i_vtframework|_
+
+    - |_i_vtframework.textbuffer|_
+
+        - |_i_vtframework.textbuffer.items|_ (shortcut to _buffercomponents.items)
+        - |_i_vtframework.textbuffer._buffercomponents|_
+
+            - |_i_vtframework.textbuffer._buffercomponents.items|_
+
 [v] 2023.03.05-2
 ================
 
@@ -203,6 +225,16 @@ interface in the terminal (emulator):
             - |_i_vtframework.textbuffer.display.syntaxtree|_
 
 
+
+
+.. |input-__init__| replace:: __init__
+.. |inputsuper-__init__| replace:: __init__
+.. |inputrouter-__init__| replace:: __init__
+.. _input-__init__: ./vtf-io-io#user-content-#input-__init__
+.. _inputsuper-__init__: ./vtf-io-io#user-content-#inputsuper-__init__
+.. _inputrouter-__init__: ./vtf-io-modem#user-content-#inputrouter-__init__
+
+
 .. |displaybrowsable-settings| replace:: settings
 .. |displayscrollable-settings| replace:: settings
 .. |displaystatic-settings| replace:: settings
@@ -239,6 +271,7 @@ interface in the terminal (emulator):
 .. |_i_vtframework.textbuffer.bufferreader| replace:: bufferreader
 .. |_i_vtframework.textbuffer.chunkiter| replace:: chunkiter
 .. |_i_vtframework.textbuffer.exceptions| replace:: exceptions
+.. |_i_vtframework.textbuffer.items| replace:: items
 .. |_i_vtframework.textbuffer._buffercomponents| replace:: _buffercomponents
 .. |_i_vtframework.textbuffer._buffercomponents._sql| replace:: _sql
 .. |_i_vtframework.textbuffer._buffercomponents._suit| replace:: _suit
@@ -287,6 +320,7 @@ interface in the terminal (emulator):
 .. _\_i_vtframework.textbuffer.bufferreader: ./wiki-index#user-content-#vtframework-textbuffer-bufferreader
 .. _\_i_vtframework.textbuffer.chunkiter: ./wiki-index#user-content-#vtframework-textbuffer-chunkiter
 .. _\_i_vtframework.textbuffer.exceptions: ./wiki-index#user-content-#vtframework-textbuffer-exceptions
+.. _\_i_vtframework.textbuffer.items: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-items
 .. _\_i_vtframework.textbuffer._buffercomponents: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents
 .. _\_i_vtframework.textbuffer._buffercomponents._sql: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-_sql
 .. _\_i_vtframework.textbuffer._buffercomponents._suit: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-_suit

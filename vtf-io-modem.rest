@@ -38,7 +38,7 @@ Objects
     **__binder__**: Binder
 
 
-    **__init__**\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *mod=True*, *find_all_bindings=False*, *find_instance_bindings_only=False*, *find_class_bindings_first=False*, *use_alter_bindings=False*)       :html:`<a id=#inputmodem-__init__ href="./vtf-io-modem#user-content-#inputmodem-__init__">¶</a>`
+    **__init__**\ (*thread_smoothness=.003*, *thread_block=False*, *thread_spam=SpamHandle()*, *mod=True*, *find_all_bindings=False*, *find_instance_bindings_only=False*, *find_class_bindings_first=False*, *use_alter_bindings=False*)       :html:`<a id=#inputmodem-__init__ href="./vtf-io-modem#user-content-#inputmodem-__init__">¶</a>`
     
 
     **run**\ () -> None       :html:`<a id=#inputmodem-run href="./vtf-io-modem#user-content-#inputmodem-run">¶</a>`
@@ -74,7 +74,7 @@ Objects
     **__binder__**: Binder
 
 
-    **__init__**\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *manual_esc_tt=.8*, *manual_esc_finals=(0xa, 0xd, 0x1b)*, *find_all_bindings=False*, *find_instance_bindings_only=False*, *find_class_bindings_first=False*, *use_alter_bindings=False*)       :html:`<a id=#inputsupermodem-__init__ href="./vtf-io-modem#user-content-#inputsupermodem-__init__">¶</a>`
+    **__init__**\ (*thread_smoothness=.003*, *thread_block=False*, *thread_spam=SpamHandle()*, *manual_esc_tt=.8*, *manual_esc_finals=(0xa, 0xd, 0x1b)*, *find_all_bindings=False*, *find_instance_bindings_only=False*, *find_class_bindings_first=False*, *use_alter_bindings=False*)       :html:`<a id=#inputsupermodem-__init__ href="./vtf-io-modem#user-content-#inputsupermodem-__init__">¶</a>`
 
 
     **run**\ () -> None       :html:`<a id=#inputsupermodem-run href="./vtf-io-modem#user-content-#inputsupermodem-run">¶</a>`
@@ -144,7 +144,7 @@ Objects
             - KeyError(entry)
 
 
-    **__init__**\ (*thread_smoothness=.03*, *thread_block=False*, \**\ *modems*)       :html:`<a id=#inputrouter-__init__ href="./vtf-io-modem#user-content-#inputrouter-__init__">¶</a>`
+    **__init__**\ (*thread_smoothness=.003*, *thread_block=False*, \**\ *modems*)       :html:`<a id=#inputrouter-__init__ href="./vtf-io-modem#user-content-#inputrouter-__init__">¶</a>`
     
         The thread loop can be slowed down for a smoother run over `thread_smoothness`. If `thread_block` is
         ``True``, this parameter is ignored and blocking read from stdin is enabled.

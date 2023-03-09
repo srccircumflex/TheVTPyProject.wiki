@@ -48,6 +48,7 @@ Module Structure
         - |_i_vtframework.textbuffer.bufferreader|_
         - |_i_vtframework.textbuffer.chunkiter|_
         - |_i_vtframework.textbuffer.exceptions|_
+        - |_i_vtframework.textbuffer.items|_ (shortcut to _buffercomponents.items)
         - |_i_vtframework.textbuffer._buffercomponents|_
 
             - |_i_vtframework.textbuffer._buffercomponents._sql|_
@@ -100,6 +101,7 @@ Module Structure
 .. |_i_vtframework.textbuffer.bufferreader| replace:: bufferreader
 .. |_i_vtframework.textbuffer.chunkiter| replace:: chunkiter
 .. |_i_vtframework.textbuffer.exceptions| replace:: exceptions
+.. |_i_vtframework.textbuffer.items| replace:: items
 .. |_i_vtframework.textbuffer._buffercomponents| replace:: _buffercomponents
 .. |_i_vtframework.textbuffer._buffercomponents._sql| replace:: _sql
 .. |_i_vtframework.textbuffer._buffercomponents._suit| replace:: _suit
@@ -148,6 +150,7 @@ Module Structure
 .. _\_i_vtframework.textbuffer.bufferreader: ./wiki-index#user-content-#vtframework-textbuffer-bufferreader
 .. _\_i_vtframework.textbuffer.chunkiter: ./wiki-index#user-content-#vtframework-textbuffer-chunkiter
 .. _\_i_vtframework.textbuffer.exceptions: ./wiki-index#user-content-#vtframework-textbuffer-exceptions
+.. _\_i_vtframework.textbuffer.items: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-items
 .. _\_i_vtframework.textbuffer._buffercomponents: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents
 .. _\_i_vtframework.textbuffer._buffercomponents._sql: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-_sql
 .. _\_i_vtframework.textbuffer._buffercomponents._suit: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-_suit

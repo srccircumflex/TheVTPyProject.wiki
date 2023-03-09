@@ -102,7 +102,7 @@ Stdin readers
     **__exit__**\ (*exc_type*, *exc_val*, *exc_tb*) -> None       :html:`<a id=#input-__exit__ href="./vtf-io-io#user-content-#input-__exit__">¶</a>`
 
 
-    **__init__**\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *mod=True*)       :html:`<a id=#input-__init__ href="./vtf-io-io#user-content-#input-__init__">¶</a>`
+    **__init__**\ (*thread_smoothness=.003*, *thread_block=False*, *thread_spam=SpamHandle()*, *mod=True*)       :html:`<a id=#input-__init__ href="./vtf-io-io#user-content-#input-__init__">¶</a>`
 
         The thread loop can be slowed down for a smoother run over `thread_smoothness`. If `thread_block` is
         ``True``, this parameter is ignored and blocking read from stdin is enabled.
@@ -196,7 +196,7 @@ Stdin readers
     **__exit__**\ (*exc_type*, *exc_val*, *exc_tb*) -> None       :html:`<a id=#inputsuper-__exit__ href="./vtf-io-io#user-content-#inputsuper-__exit__">¶</a>`
 
 
-    **__init__**\ (*thread_smoothness=.03*, *thread_block=False*, *thread_spam=SpamHandle()*, *manual_esc_tt=.8*, *manual_esc_interpreter=False*, *manual_esc_finals=(0xa, 0xd, 0x1b)*)       :html:`<a id=#inputsuper-__init__ href="./vtf-io-io#user-content-#inputsuper-__init__">¶</a>`
+    **__init__**\ (*thread_smoothness=.003*, *thread_block=False*, *thread_spam=SpamHandle()*, *manual_esc_tt=.8*, *manual_esc_interpreter=False*, *manual_esc_finals=(0xa, 0xd, 0x1b)*)       :html:`<a id=#inputsuper-__init__ href="./vtf-io-io#user-content-#inputsuper-__init__">¶</a>`
 
         Additional parameters:
             `manual_esc_tt` (typing time): sets the time allowed between keystrokes. (Note: if the parameter is ``0``, pressing ESC will create ``<ManualESC(intro="\x1b")> == ManualESC()`` immediately.
