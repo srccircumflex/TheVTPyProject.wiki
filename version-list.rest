@@ -1,0 +1,307 @@
+.. role:: html(raw)
+   :format: html
+
+Version List
+############
+
+
+[v] 2023.03.05-2
+================
+
+The configuration of the *prompt_factory* can now be changed even after initiation.
+
+    DisplayBrowsable.\ |displaybrowsable-settings|_
+    DisplayScrollable.\ |displayscrollable-settings|_
+    DisplayStatic.\ |displaystatic-settings|_
+
+
+[v] 2023.03.05-1
+================
+
+Fixed the bug where a row is not displayed at a certain cursor position. Editing the *lapping*\ -property.
+
+    vtframework.textbuffer.display.\ |_i_vtframework.textbuffer.display.displays|_
+
+
+[v] 2023.02.21-1
+================
+
+Reduction of initiallization of objects during interpreatation of input sequences.
+
+    vtframework.iosys.\ |_i_vtframework.iosys.vtiinterpreter|_
+
+
+[v] 2023.01.04-3 (Initial Commit)
+=================================
+
+First mid-level objects for implementing input widgets:
+
+    vtframework.\ |_i_vtframework.textbuffer|_
+
+    - Complex data buffer for dynamic editing of text.
+
+        vtframework.textbuffer.buffer.\ |_i_vtframework.textbuffer.TextBuffer|_
+
+        Standard components
+            - Data type for storing and processing the data of a single row.
+
+                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.row|_
+
+            - Cursor coordinate memory.
+
+                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.globcursor|_
+
+            - Calculation object for the amount of characters under the buffer object.
+
+                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.eofmetas|_
+
+        Extending component objects
+            - Object for chronological storage and processing of edits to the buffer (*undo/redo*).
+
+                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.localhistory|_
+
+            - Object for storage and processing of defined data areas in the buffer (*markings*).
+
+                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.marker|_
+
+            - Object for swapping data chunks from the buffer object to the working memory or hard disk storage.
+
+                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.swap|_
+
+            - Utility object for data limiting in the buffer object (Also used for swap).
+
+                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.trimmer|_
+
+        Utilities
+            - Independent io-object to read from a buffer.
+
+                vtframework.textbuffer.buffer.\ |_i_vtframework.textbuffer.ChunkBuffer|_
+
+            - A restricted editable buffer from a swap chunk in memory.
+
+                vtframework.textbuffer.\ |_i_vtframework.textbuffer.chunkiter|_
+
+            - An object to iterate through defined areas of the buffer across the boundaries to the swap.
+
+                vtframework.textbuffer.\ |_i_vtframework.textbuffer.bufferreader|_
+
+    - Objects for the visual representation of the buffer on stdout.
+
+        vtframework.textbuffer.\ |_i_vtframework.textbuffer.display|_
+
+        - Main objects for visual representation.
+
+            vtframework.textbuffer.display.\ |_i_vtframework.textbuffer.display.displays|_
+
+        - Syntax highlighter objects.
+
+            vtframework.textbuffer.display.\ |_i_vtframework.textbuffer.display.highlightertree|_ ,
+            vtframework.textbuffer.display.\ |_i_vtframework.textbuffer.display.syntaxtree|_
+
+
+[v] 2023.01.04-2 (Initial Commit)
+=================================
+
+The development form includes the implementation of basic requirements for the realization of a text-based user
+interface in the terminal (emulator):
+
+    - Functions for modifying the emulator attributes (communication ports) under Linux and Windows.
+
+        vtframework.iosys.\ |_i_vtframework.iosys.vtermios|_
+
+    - Objects which read, process and interpret the input sequences via the stdin stream.
+
+        vtframework.io.\ |_i_vtframework.io.io|_ ,
+        vtframework.io.\ |_i_vtframework.io.binder|_ ,
+        vtframework.io.\ |_i_vtframework.io.modem|_ ,
+        vtframework.iosys.\ |_i_vtframework.iosys.vtiinterpreter|_
+
+    - Data types for categorization and as containers for the input data.
+
+        vtframework.iodata.\ |_i_vtframework.iodata.chars|_ ,
+        vtframework.iodata.\ |_i_vtframework.iodata.keys|_ ,
+        vtframework.iodata.\ |_i_vtframework.iodata.mouse|_ ,
+        vtframework.iodata.\ |_i_vtframework.iodata.replies|_
+
+    - Basics for the processing of escape sequences.
+
+        vtframework.iodata.\ |_i_vtframework.iodata.esccontainer|_ ,
+        vtframework.iodata.\ |_i_vtframework.iodata.c1ctrl|_ ,
+        vtframework.iodata.\ |_i_vtframework.iodata.eval|_
+
+    - Further data types for output sequences for character, cursor and emulator control.
+
+        vtframework.iodata.\ |_i_vtframework.iodata.cursor|_ ,
+        vtframework.iodata.\ |_i_vtframework.iodata.decpm|_ ,
+        vtframework.iodata.\ |_i_vtframework.iodata.os|_ ,
+        vtframework.iodata.\ |_i_vtframework.iodata.requests|_ ,
+        vtframework.iodata.\ |_i_vtframework.iodata.sgr|_ ,
+        vtframework.iodata.\ |_i_vtframework.iodata.textctrl|_
+
+
+
+[v] 2023.01.04-1 (Initial Commit)
+=================================
+
+|_i_vtframework|_
+
+    - |_i_vtframework.io|_
+
+        - |_i_vtframework.io.binder|_
+        - |_i_vtframework.io.io|_
+        - |_i_vtframework.io.modem|_
+
+    - |_i_vtframework.iodata|_
+
+        - |_i_vtframework.iodata.c1ctrl|_
+        - |_i_vtframework.iodata.chars|_
+        - |_i_vtframework.iodata.cursor|_
+        - |_i_vtframework.iodata.decpm|_
+        - |_i_vtframework.iodata.esccontainer|_
+        - |_i_vtframework.iodata.eval|_
+        - |_i_vtframework.iodata.keys|_
+        - |_i_vtframework.iodata.mouse|_
+        - |_i_vtframework.iodata.os|_
+        - |_i_vtframework.iodata.replies|_
+        - |_i_vtframework.iodata.requests|_
+        - |_i_vtframework.iodata.sgr|_
+        - |_i_vtframework.iodata.textctrl|_
+
+    - |_i_vtframework.iosys|_
+
+        - |_i_vtframework.iosys.gates|_
+        - |_i_vtframework.iosys.vtermios|_
+        - |_i_vtframework.iosys.vtiinterpreter|_
+
+    - |_i_vtframework.textbuffer|_
+
+        - buffer.\ |_i_vtframework.textbuffer.ChunkBuffer|_
+        - buffer.\ |_i_vtframework.textbuffer.TextBuffer|_
+        - |_i_vtframework.textbuffer.bufferreader|_
+        - |_i_vtframework.textbuffer.chunkiter|_
+        - |_i_vtframework.textbuffer.exceptions|_
+        - |_i_vtframework.textbuffer._buffercomponents|_
+
+            - |_i_vtframework.textbuffer._buffercomponents._sql|_
+            - |_i_vtframework.textbuffer._buffercomponents._suit|_
+            - |_i_vtframework.textbuffer._buffercomponents.eofmetas|_
+            - |_i_vtframework.textbuffer._buffercomponents.globcursor|_
+            - |_i_vtframework.textbuffer._buffercomponents.items|_
+            - |_i_vtframework.textbuffer._buffercomponents.localhistory|_
+            - |_i_vtframework.textbuffer._buffercomponents.marker|_
+            - |_i_vtframework.textbuffer._buffercomponents.nullcomponent|_
+            - |_i_vtframework.textbuffer._buffercomponents.row|_
+            - |_i_vtframework.textbuffer._buffercomponents.swap|_
+            - |_i_vtframework.textbuffer._buffercomponents.trimmer|_
+
+        - |_i_vtframework.textbuffer.display|_
+
+            - |_i_vtframework.textbuffer.display.displays|_
+            - |_i_vtframework.textbuffer.display.highlighters|_
+            - |_i_vtframework.textbuffer.display.highlightertree|_
+            - |_i_vtframework.textbuffer.display.items|_
+            - |_i_vtframework.textbuffer.display.syntaxtree|_
+
+
+.. |displaybrowsable-settings| replace:: settings
+.. |displayscrollable-settings| replace:: settings
+.. |displaystatic-settings| replace:: settings
+.. _displaybrowsable-settings: ./vtf-txb-display-displays#user-content-#displaybrowsable-settings
+.. _displayscrollable-settings: ./vtf-txb-display-displays#user-content-#displayscrollable-settings
+.. _displaystatic-settings: ./vtf-txb-display-displays#user-content-#displaystatic-settings
+
+.. |_i_vtframework| replace:: vtframework
+.. |_i_vtframework.io| replace:: io
+.. |_i_vtframework.io.binder| replace:: binder
+.. |_i_vtframework.io.io| replace:: io
+.. |_i_vtframework.io.modem| replace:: modem
+.. |_i_vtframework.iodata| replace:: iodata
+.. |_i_vtframework.iodata.c1ctrl| replace:: c1ctrl
+.. |_i_vtframework.iodata.chars| replace:: chars
+.. |_i_vtframework.iodata.cursor| replace:: cursor
+.. |_i_vtframework.iodata.decpm| replace:: decpm
+.. |_i_vtframework.iodata.esccontainer| replace:: esccontainer
+.. |_i_vtframework.iodata.eval| replace:: eval
+.. |_i_vtframework.iodata.keys| replace:: keys
+.. |_i_vtframework.iodata.mouse| replace:: mouse
+.. |_i_vtframework.iodata.os| replace:: os
+.. |_i_vtframework.iodata.replies| replace:: replies
+.. |_i_vtframework.iodata.requests| replace:: requests
+.. |_i_vtframework.iodata.sgr| replace:: sgr
+.. |_i_vtframework.iodata.textctrl| replace:: textctrl
+.. |_i_vtframework.iosys| replace:: iosys
+.. |_i_vtframework.iosys.gates| replace:: gates
+.. |_i_vtframework.iosys.vtermios| replace:: vtermios
+.. |_i_vtframework.iosys.vtiinterpreter| replace:: vtiinterpreter
+.. |_i_vtframework.textbuffer| replace:: textbuffer
+.. |_i_vtframework.textbuffer.ChunkBuffer| replace:: ChunkBuffer
+.. |_i_vtframework.textbuffer.TextBuffer| replace:: TextBuffer
+.. |_i_vtframework.textbuffer.bufferreader| replace:: bufferreader
+.. |_i_vtframework.textbuffer.chunkiter| replace:: chunkiter
+.. |_i_vtframework.textbuffer.exceptions| replace:: exceptions
+.. |_i_vtframework.textbuffer._buffercomponents| replace:: _buffercomponents
+.. |_i_vtframework.textbuffer._buffercomponents._sql| replace:: _sql
+.. |_i_vtframework.textbuffer._buffercomponents._suit| replace:: _suit
+.. |_i_vtframework.textbuffer._buffercomponents.eofmetas| replace:: eofmetas
+.. |_i_vtframework.textbuffer._buffercomponents.globcursor| replace:: globcursor
+.. |_i_vtframework.textbuffer._buffercomponents.items| replace:: items
+.. |_i_vtframework.textbuffer._buffercomponents.localhistory| replace:: localhistory
+.. |_i_vtframework.textbuffer._buffercomponents.marker| replace:: marker
+.. |_i_vtframework.textbuffer._buffercomponents.nullcomponent| replace:: nullcomponent
+.. |_i_vtframework.textbuffer._buffercomponents.row| replace:: row
+.. |_i_vtframework.textbuffer._buffercomponents.swap| replace:: swap
+.. |_i_vtframework.textbuffer._buffercomponents.trimmer| replace:: trimmer
+.. |_i_vtframework.textbuffer.display| replace:: display
+.. |_i_vtframework.textbuffer.display.displays| replace:: displays
+.. |_i_vtframework.textbuffer.display.highlighters| replace:: highlighters
+.. |_i_vtframework.textbuffer.display.highlightertree| replace:: highlightertree
+.. |_i_vtframework.textbuffer.display.items| replace:: items
+.. |_i_vtframework.textbuffer.display.syntaxtree| replace:: syntaxtree
+
+.. _\_i_vtframework: ./wiki-index#user-content-#vtframework
+.. _\_i_vtframework.io: ./wiki-index#user-content-#vtframework-io
+.. _\_i_vtframework.io.binder: ./wiki-index#user-content-#vtframework-io-binder
+.. _\_i_vtframework.io.io: ./wiki-index#user-content-#vtframework-io-io
+.. _\_i_vtframework.io.modem: ./wiki-index#user-content-#vtframework-io-modem
+.. _\_i_vtframework.iodata: ./wiki-index#user-content-#vtframework-iodata
+.. _\_i_vtframework.iodata.c1ctrl: ./wiki-index#user-content-#vtframework-iodata-c1ctrl
+.. _\_i_vtframework.iodata.chars: ./wiki-index#user-content-#vtframework-iodata-chars
+.. _\_i_vtframework.iodata.cursor: ./wiki-index#user-content-#vtframework-iodata-cursor
+.. _\_i_vtframework.iodata.decpm: ./wiki-index#user-content-#vtframework-iodata-decpm
+.. _\_i_vtframework.iodata.esccontainer: ./wiki-index#user-content-#vtframework-iodata-esccontainer
+.. _\_i_vtframework.iodata.eval: ./wiki-index#user-content-#vtframework-iodata-eval
+.. _\_i_vtframework.iodata.keys: ./wiki-index#user-content-#vtframework-iodata-keys
+.. _\_i_vtframework.iodata.mouse: ./wiki-index#user-content-#vtframework-iodata-mouse
+.. _\_i_vtframework.iodata.os: ./wiki-index#user-content-#vtframework-iodata-os
+.. _\_i_vtframework.iodata.replies: ./wiki-index#user-content-#vtframework-iodata-replies
+.. _\_i_vtframework.iodata.requests: ./wiki-index#user-content-#vtframework-iodata-requests
+.. _\_i_vtframework.iodata.sgr: ./wiki-index#user-content-#vtframework-iodata-sgr
+.. _\_i_vtframework.iodata.textctrl: ./wiki-index#user-content-#vtframework-iodata-textctrl
+.. _\_i_vtframework.iosys: ./wiki-index#user-content-#vtframework-iosys
+.. _\_i_vtframework.iosys.gates: ./wiki-index#user-content-#vtframework-iosys-gates
+.. _\_i_vtframework.iosys.vtermios: ./wiki-index#user-content-#vtframework-iosys-vtermios
+.. _\_i_vtframework.iosys.vtiinterpreter: ./wiki-index#user-content-#vtframework-iosys-vtiinterpreter
+.. _\_i_vtframework.textbuffer: ./wiki-index#user-content-#vtframework-textbuffer
+.. _\_i_vtframework.textbuffer.ChunkBuffer: ./wiki-index#user-content-#vtframework-textbuffer-chunkbuffer
+.. _\_i_vtframework.textbuffer.TextBuffer: ./wiki-index#user-content-#vtframework-textbuffer-textbuffer-textbuffer
+.. _\_i_vtframework.textbuffer.bufferreader: ./wiki-index#user-content-#vtframework-textbuffer-bufferreader
+.. _\_i_vtframework.textbuffer.chunkiter: ./wiki-index#user-content-#vtframework-textbuffer-chunkiter
+.. _\_i_vtframework.textbuffer.exceptions: ./wiki-index#user-content-#vtframework-textbuffer-exceptions
+.. _\_i_vtframework.textbuffer._buffercomponents: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents
+.. _\_i_vtframework.textbuffer._buffercomponents._sql: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-_sql
+.. _\_i_vtframework.textbuffer._buffercomponents._suit: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-_suit
+.. _\_i_vtframework.textbuffer._buffercomponents.eofmetas: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-eofmetas
+.. _\_i_vtframework.textbuffer._buffercomponents.globcursor: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-globcursor
+.. _\_i_vtframework.textbuffer._buffercomponents.items: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-items
+.. _\_i_vtframework.textbuffer._buffercomponents.localhistory: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-localhistory
+.. _\_i_vtframework.textbuffer._buffercomponents.marker: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-marker
+.. _\_i_vtframework.textbuffer._buffercomponents.nullcomponent: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-nullcomponent
+.. _\_i_vtframework.textbuffer._buffercomponents.row: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-row
+.. _\_i_vtframework.textbuffer._buffercomponents.swap: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-swap
+.. _\_i_vtframework.textbuffer._buffercomponents.trimmer: ./wiki-index#user-content-#vtframework-textbuffer-_buffercomponents-trimmer
+.. _\_i_vtframework.textbuffer.display: ./wiki-index#user-content-#vtframework-textbuffer-display
+.. _\_i_vtframework.textbuffer.display.displays: ./wiki-index#user-content-#vtframework-textbuffer-display-displays
+.. _\_i_vtframework.textbuffer.display.highlighters: ./wiki-index#user-content-#vtframework-textbuffer-display-highlighters
+.. _\_i_vtframework.textbuffer.display.highlightertree: ./wiki-index#user-content-#vtframework-textbuffer-display-highlightertree
+.. _\_i_vtframework.textbuffer.display.items: ./wiki-index#user-content-#vtframework-textbuffer-display-items
+.. _\_i_vtframework.textbuffer.display.syntaxtree: ./wiki-index#user-content-#vtframework-textbuffer-display-syntaxtree

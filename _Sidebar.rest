@@ -8,18 +8,17 @@
 ****
 
 - HOME_
-
-****
-
 - `Framework Root`_
 
 ****
 
 - INDEX_
+- `Version List`_
 
 ****
 
 
 .. _HOME: ./Home
-.. _INDEX: ./WIKI-INDEX
 .. _Framework Root: ./vtframework
+.. _INDEX: ./WIKI-INDEX
+.. _Version List: ./version-list
