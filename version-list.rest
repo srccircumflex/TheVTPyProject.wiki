@@ -10,8 +10,8 @@ Version List
 
 The configuration of the *prompt_factory* can now be changed even after initiation.
 
-    DisplayBrowsable.\ |displaybrowsable-settings|_
-    DisplayScrollable.\ |displayscrollable-settings|_
+    DisplayBrowsable.\ |displaybrowsable-settings|_ ,
+    DisplayScrollable.\ |displayscrollable-settings|_ ,
     DisplayStatic.\ |displaystatic-settings|_
 
 
