@@ -46,7 +46,7 @@ geocalc
         - `base_spec`: ``None``
             If ``None`` is passed, the total size passed is returned during the calculation.
 
-        - `base_spec`: ``Callable[[int], int]``
+        - `base_spec`: ``Callable[ [int], int]``
             Own functions for the calculation can be passed as executable object, this receives the total size
             during the call and must return the calculated size.
 
@@ -85,13 +85,13 @@ geocalc
 
     **__grid_char_range__**: tuple[int, int]
 
-    **comp_remain**: tuple[Callable[[int, int], int | None], ...]
+    **comp_remain**: tuple[Callable[ [int, int], int | None], ...]
 
     **size**: int
 
-    **sizing**: Callable[[int], int]
+    **sizing**: Callable[ [int], int]
 
-    **spec**: int | tuple[float, float] | tuple[float, float, range, int] | tuple[float, float, int, range] | tuple[float, float, int] | tuple[float, float, range] | Callable[[int], int] | None
+    **spec**: int | tuple[float, float] | tuple[float, float, range, int] | tuple[float, float, int, range] | tuple[float, float, int] | tuple[float, float, range] | Callable[ [int], int] | None
 
 
     **__call__**\ (*_size*, *_remain*) -> int    :html:`<a id=#geocalculator-__call__ href="./vtf-video-geocalc#user-content-#geocalculator-__call__">_¶</a>`

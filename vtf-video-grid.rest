@@ -39,12 +39,6 @@ Module contents
 
     **__y_rows__**: set[int, ...]
 
-    **_cursor_position_in_cell**: Callable[[], tuple[int, int]]
-
-    **_cursor_position_in_grid**: Callable[[], tuple[int, int]]
-
-    **_cursor_position_in_window**: Callable[[], tuple[int, int]]
-
     **boundary_cells**: dict[Literal["N", "O", "S", "E"], tuple[Cell | NullCell, ...]]
 
     **cell_anchor**: tuple[int, int]
