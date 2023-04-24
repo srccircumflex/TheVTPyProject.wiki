@@ -345,7 +345,7 @@ Objects
             **UNDO_REDO** = 126
 
 
-    *classmethod* **from_db**\ (*dbrow*) -> HistoryItem       :html:`<a id=#historyitem-from_db href="./vtf-txb-_buffercomponents-items#user-content-#historyitem-from_db">¶</a>`
+    *classmethod* **from_db**\ (*dbrow*) -> HistoryItem_       :html:`<a id=#historyitem-from_db href="./vtf-txb-_buffercomponents-items#user-content-#historyitem-from_db">¶</a>`
 
         Create the item from a db row.
                 
@@ -405,3 +405,5 @@ Objects
 
 .. _WriteItem.Overflow: ./vtf-txb-_buffercomponents-items#user-content-#writeitem-overflow
 .. _WriteItem: ./vtf-txb-_buffercomponents-items#user-content-#writeitem
+
+.. _HistoryItem: ./vtf-txb-_buffercomponents-items#user-content-#historyitem

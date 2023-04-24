@@ -193,7 +193,7 @@ buffer
     
 
     | *@property*
-    | **current_row**\ () -> _Row       :html:`<a id=#textbuffer-current_row href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-current_row">¶</a>`
+    | **current_row**\ () -> `_Row`_       :html:`<a id=#textbuffer-current_row href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-current_row">¶</a>`
 
         The row where the cursor is located.
 
@@ -202,7 +202,7 @@ buffer
               (after an edit a buffer indexing and cursor navigation should always be done).
 
 
-    **backspace**\ () -> tuple[WriteItem, ChunkLoad] | None       :html:`<a id=#textbuffer-backspace href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-backspace">¶</a>`
+    **backspace**\ () -> tuple[WriteItem_, ChunkLoad_] | None       :html:`<a id=#textbuffer-backspace href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-backspace">¶</a>`
 
         Delete the character to the left of the cursor;
         return ``None`` if there is none, ( WriteItem_, ChunkLoad_ )
@@ -223,7 +223,7 @@ buffer
             - AssertionError: __local_history__ lock is engaged.
             
 
-    **cursor_move**\ (\*, *z_row=None*, *z_column=None*, *jump=False*, *mark_jump=False*, *border=False*, *as_far=False*, *mark=False*, *cross=True*) -> ChunkLoad | None       :html:`<a id=#textbuffer-cursor_move href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-cursor_move">¶</a>`
+    **cursor_move**\ (\*, *z_row=None*, *z_column=None*, *jump=False*, *mark_jump=False*, *border=False*, *as_far=False*, *mark=False*, *cross=True*) -> ChunkLoad_ | None       :html:`<a id=#textbuffer-cursor_move href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-cursor_move">¶</a>`
     
         Move the cursor and return ChunkLoad_ if the cursor was moved, otherwise ``None``.
 
@@ -293,7 +293,7 @@ buffer
         Return whether the cursor was set.
             
 
-    **delete**\ () -> tuple[WriteItem, ChunkLoad] | None       :html:`<a id=#textbuffer-delete href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-delete">¶</a>`
+    **delete**\ () -> tuple[WriteItem_, ChunkLoad_] | None       :html:`<a id=#textbuffer-delete href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-delete">¶</a>`
 
         Delete the character to the right of the cursor;
         return ``None`` if there is none, ( WriteItem_, ChunkLoad_ )
@@ -326,7 +326,7 @@ buffer
             - DatabaseTableError: if the database tables already exist in the destination.
             
 
-    **find**\ (*regex*, *end=False*, \*, *all=False*, *reverse=False*) -> list[tuple[_Row, Match]]       :html:`<a id=#textbuffer-find href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-find">¶</a>`
+    **find**\ (*regex*, *end=False*, \*, *all=False*, *reverse=False*) -> list[tuple[`_Row`_, Match]]       :html:`<a id=#textbuffer-find href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-find">¶</a>`
     
         Find the regular expression, starting from the current row, before the cursor or find `reverse`.
 
@@ -339,7 +339,7 @@ buffer
         The return value for matches is:  ( `_Row`_, ``re.Match`` )
             
 
-    **goto_chunk**\ (*position_id*, *autofill=False*) -> ChunkLoad       :html:`<a id=#textbuffer-goto_chunk href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-goto_chunk">¶</a>`
+    **goto_chunk**\ (*position_id*, *autofill=False*) -> ChunkLoad_       :html:`<a id=#textbuffer-goto_chunk href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-goto_chunk">¶</a>`
     
         Dump the currently loaded chunks then load a specific chunk.
         Record the current position in ``__local_history__`` beforehand.
@@ -358,7 +358,7 @@ buffer
             - CursorChunkLoadError: if the position is not available.
 
 
-    **goto_data**\ (*__n*) -> ChunkLoad       :html:`<a id=#textbuffer-goto_data href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-goto_data">¶</a>`
+    **goto_data**\ (*__n*) -> ChunkLoad_       :html:`<a id=#textbuffer-goto_data href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-goto_data">¶</a>`
 
         Go to data point n.
         Record the current position in ``__local_history__`` beforehand.
@@ -384,7 +384,7 @@ buffer
             - AssertionError: __local_history__ lock is engaged.
             
 
-    **goto_line**\ (*__n=0*, \*, *to_bottom=False*, *as_far=False*) -> ChunkLoad       :html:`<a id=#textbuffer-goto_line href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-goto_line">¶</a>`
+    **goto_line**\ (*__n=0*, \*, *to_bottom=False*, *as_far=False*) -> ChunkLoad_       :html:`<a id=#textbuffer-goto_line href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-goto_line">¶</a>`
 
         Go to the beginning of the line with number n, as far as possible instead of raising the
         ``CursorChunkLoadError`` or to the last one.
@@ -407,7 +407,7 @@ buffer
             - CursorNegativeIndexingError: when a negative value is passed and `as_far` is False.
             
 
-    **goto_row**\ (*__n=0*, \*, *to_bottom=False*, *as_far=False*) -> ChunkLoad       :html:`<a id=#textbuffer-goto_row href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-goto_row">¶</a>`
+    **goto_row**\ (*__n=0*, \*, *to_bottom=False*, *as_far=False*) -> ChunkLoad_       :html:`<a id=#textbuffer-goto_row href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-goto_row">¶</a>`
     
         Go to the beginning of the row with number n, as far as possible instead of raising the
         ``CursorChunkLoadError`` or to the last one.
@@ -466,7 +466,7 @@ buffer
         ``(abs_dat,  abs_cnt,  row_num,  lin_num)``
             
 
-    **init_localhistory**\ (*maximal_items*, *items_chunk_size*, *maximal_items_action*, *undo_lock*, *branch_forks*, *db_path*, *unlink_atexit*) -> TextBuffer       :html:`<a id=#textbuffer-init_localhistory href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-init_localhistory">¶</a>`
+    **init_localhistory**\ (*maximal_items*, *items_chunk_size*, *maximal_items_action*, *undo_lock*, *branch_forks*, *db_path*, *unlink_atexit*) -> TextBuffer_       :html:`<a id=#textbuffer-init_localhistory href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-init_localhistory">¶</a>`
     
         Initialize local history ( `_LocalHistory`_ ).
 
@@ -514,7 +514,7 @@ buffer
             - DatabaseTableError: if the database tables already exist in the destination.
             
 
-    **init_marker**\ (*multy_marks*, *backjump_mode*) -> TextBuffer       :html:`<a id=#textbuffer-init_marker href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-init_marker">¶</a>`
+    **init_marker**\ (*multy_marks*, *backjump_mode*) -> TextBuffer_       :html:`<a id=#textbuffer-init_marker href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-init_marker">¶</a>`
     
         Initialize markers ( `_Marker`_ ).
 
@@ -529,7 +529,7 @@ buffer
             >>> TextBuffer.__marker__.marked_remove()
 
 
-    **init_rowmax__drop**\ (*rows_maximal*, *chunk_size*, *keep_top_row_size*, *action*) -> TextBuffer       :html:`<a id=#textbuffer-init_rowmax__drop href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-init_rowmax__drop">¶</a>`
+    **init_rowmax__drop**\ (*rows_maximal*, *chunk_size*, *keep_top_row_size*, *action*) -> TextBuffer_       :html:`<a id=#textbuffer-init_rowmax__drop href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-init_rowmax__drop">¶</a>`
     
         Set the upper limit of rows in the current buffer and drop the cut chunks into `action` ( `_Trimmer`_ ).
 
@@ -537,7 +537,7 @@ buffer
         - ValueError: The quotient of `rows_maximal` - 1 and `chunk_size` - 1 is around 0.
             
 
-    **init_rowmax__restrict**\ (*rows_maximal*, *last_row_maxsize*) -> TextBuffer       :html:`<a id=#textbuffer-init_rowmax__restrict href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-init_rowmax__restrict">¶</a>`
+    **init_rowmax__restrict**\ (*rows_maximal*, *last_row_maxsize*) -> TextBuffer_       :html:`<a id=#textbuffer-init_rowmax__restrict href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-init_rowmax__restrict">¶</a>`
     
         Limit the size of the buffer so that no further entries remain ( `_Trimmer`_ ).
 
@@ -545,7 +545,7 @@ buffer
             - ConfigurationError: Trimmer already initialized.
             
 
-    **init_rowmax__swap**\ (*rows_maximal*, *chunk_size*, *load_distance*, *keep_top_row_size*, *db_path*, *unlink_atexit*) -> TextBuffer       :html:`<a id=#textbuffer-init_rowmax__swap href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-init_rowmax__swap">¶</a>`
+    **init_rowmax__swap**\ (*rows_maximal*, *chunk_size*, *load_distance*, *keep_top_row_size*, *db_path*, *unlink_atexit*) -> TextBuffer_       :html:`<a id=#textbuffer-init_rowmax__swap href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-init_rowmax__swap">¶</a>`
     
         Set the upper limit of rows in the current buffer and initialize a swap for the cut chunks
         ( `_Trimmer`_ <-> `_Swap`_ ).
@@ -583,7 +583,7 @@ buffer
             - DatabaseTableError: if the database tables already exist in the destination.
 
 
-    **reader**\ (\*, *bin_mode=False*, *endings=None*, *tabs_to_blanks=False*, *replace_tabs=None*, *progress=0*, *dat_ranges=None*) -> Reader       :html:`<a id=#textbuffer-reader href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-reader">¶</a>`
+    **reader**\ (\*, *bin_mode=False*, *endings=None*, *tabs_to_blanks=False*, *replace_tabs=None*, *progress=0*, *dat_ranges=None*) -> Reader_       :html:`<a id=#textbuffer-reader href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-reader">¶</a>`
     
         Factory method for Reader_.
             
@@ -595,7 +595,7 @@ buffer
         [+] __local_history__ [+] __swap__ [+] __marker__ [+] __highlighter__.prep_by_none
             
 
-    **remove**\ (*coords*, *coord_type*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad]       :html:`<a id=#textbuffer-remove href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-remove">¶</a>`
+    **remove**\ (*coords*, *coord_type*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad_]       :html:`<a id=#textbuffer-remove href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-remove">¶</a>`
     
         Remove data from the buffer and return it. Adjust the cursor accordingly.
 
@@ -635,11 +635,11 @@ buffer
             - AssertionError: __local_history__ lock is engaged.
             
 
-    *overload* **resize**\ (\*, *size_top_row=...*, *size_future_row=...*, *trimmer__rows_maximal=...*, *trimmer__chunk_size=...*) -> ChunkLoad       :html:`<a id=#textbuffer-resize href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-resize">¶</a>`
+    *overload* **resize**\ (\*, *size_top_row=...*, *size_future_row=...*, *trimmer__rows_maximal=...*, *trimmer__chunk_size=...*) -> ChunkLoad_       :html:`<a id=#textbuffer-resize href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-resize">¶</a>`
 
-    *overload* **resize**\ (\*, *size_top_row=...*, *size_future_row=...*, *trimmer__rows_maximal=...*, *trimmer__last_row_maxsize=...*) -> ChunkLoad       :html:`<a id=#textbuffer-resize href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-resize">¶</a>`
+    *overload* **resize**\ (\*, *size_top_row=...*, *size_future_row=...*, *trimmer__rows_maximal=...*, *trimmer__last_row_maxsize=...*) -> ChunkLoad_       :html:`<a id=#textbuffer-resize href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-resize">¶</a>`
 
-    **resize**\ (\**\ *kwargs*) -> ChunkLoad       :html:`<a id=#textbuffer-resize href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-resize">¶</a>`
+    **resize**\ (\**\ *kwargs*) -> ChunkLoad_       :html:`<a id=#textbuffer-resize href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-resize">¶</a>`
     
         Change the parameterization of the maximum lengths of the rows and perform an adjustment.
 
@@ -654,7 +654,7 @@ buffer
         [+] __marker__.adjust [+] __glob_cursor__.adjust
             
 
-    **rowwork**\ (*coords*, *coord_type*, *worker*, *goto*, *unique_rows=False*) -> tuple[list[tuple[list[int, int] | int, list[WriteItem | None]]], ChunkLoad] | None       :html:`<a id=#textbuffer-rowwork href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-rowwork">¶</a>`
+    **rowwork**\ (*coords*, *coord_type*, *worker*, *goto*, *unique_rows=False*) -> tuple[list[tuple[list[int, int] | int, list[WriteItem_ | None]]], ChunkLoad_] | None       :html:`<a id=#textbuffer-rowwork href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-rowwork">¶</a>`
     
         **[ ADVANCED USAGE ]**
 
@@ -710,7 +710,7 @@ buffer
             - CursorNegativeIndexingError: when a negative value is passed.
 
 
-    **shift_rows**\ (*coords*, *coord_type*, \*, *backshift=False*, *unique_rows=True*) -> tuple[list[tuple[list[int, int] | int, list[WriteItem | None]]], ChunkLoad] | None       :html:`<a id=#textbuffer-shift_rows href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-shift_rows">¶</a>`
+    **shift_rows**\ (*coords*, *coord_type*, \*, *backshift=False*, *unique_rows=True*) -> tuple[list[tuple[list[int, int] | int, list[WriteItem_ | None]]], ChunkLoad_] | None       :html:`<a id=#textbuffer-shift_rows href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-shift_rows">¶</a>`
     
         Shift rows.
 
@@ -770,7 +770,7 @@ buffer
             - AssertionError: __local_history__ lock is engaged.
             
 
-    **tab_replace**\ (*coords*, *coord_type*, \*, *to_char=" "*) -> tuple[list[tuple[list[int, int] | int, list[WriteItem | None]]], ChunkLoad] | None       :html:`<a id=#textbuffer-tab_replace href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-tab_replace">¶</a>`
+    **tab_replace**\ (*coords*, *coord_type*, \*, *to_char=" "*) -> tuple[list[tuple[list[int, int] | int, list[WriteItem_ | None]]], ChunkLoad_] | None       :html:`<a id=#textbuffer-tab_replace href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-tab_replace">¶</a>`
     
         Replace tab spaces in `coords` (of type `coord_type`) `to_char`. Adjust the cursor accordingly.
 
@@ -811,7 +811,7 @@ buffer
             - AssertionError: __local_history__ lock is engaged.
 
 
-    **write**\ (*string*, \*, *sub_chars=False*, *force_sub_chars=False*, *sub_line=False*, *associate_lines=False*, *nbnl=False*, *move_cursor=True*) -> tuple[WriteItem, ChunkLoad]       :html:`<a id=#textbuffer-write href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-write">¶</a>`
+    **write**\ (*string*, \*, *sub_chars=False*, *force_sub_chars=False*, *sub_line=False*, *associate_lines=False*, *nbnl=False*, *move_cursor=True*) -> tuple[WriteItem_, ChunkLoad_]       :html:`<a id=#textbuffer-write href="./vtf-textbuffer-TextBuffer#user-content-#textbuffer-write">¶</a>`
     
         Write on the position of the cursor **[ ! ] CR ( "\\r" ) is not allowed**.
 
@@ -873,3 +873,5 @@ buffer
 .. _WriteItem: ./vtf-txb-_buffercomponents-items#user-content-#writeitem
 .. _WriteItem.Overflow: ./vtf-txb-_buffercomponents-items#user-content-#writeitem-overflow
 .. _\_DisplayBase: ./vtf-txb-display-displays#user-content-#_displaybase
+
+.. _TextBuffer: ./vtf-textbuffer-TextBuffer#user-content-#textbuffer

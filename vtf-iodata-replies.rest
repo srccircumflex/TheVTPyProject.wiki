@@ -42,7 +42,7 @@ Functions
 =========
 
 
-replies.\ **Eval**\ (*x*) -> Reply | Type[Reply]       :html:`<a id=#eval href="./vtf-iodata-replies#user-content-#eval">¶</a>`
+replies.\ **Eval**\ (*x*) -> Reply_ | Type[Reply_]       :html:`<a id=#eval href="./vtf-iodata-replies#user-content-#eval">¶</a>`
 
     Return a Reply_ object or type from a representative sting.
 
@@ -88,7 +88,7 @@ Datatypes
         origin sequence
 
 
-    **__contains__**\ (*name*)       :html:`<a id=#reply-__contains__ href="./vtf-iodata-replies#user-content-#reply-__contains__">¶</a>`
+    **__contains__**\ (*name*) -> bool       :html:`<a id=#reply-__contains__ href="./vtf-iodata-replies#user-content-#reply-__contains__">¶</a>`
     
         Return whether the reply type contains the value with `name`.
         Not case sensitive and spaces are converted to ``"_"``.
@@ -96,13 +96,13 @@ Datatypes
         >>> "id" in <ReplyCKS>
     
 
-    **__eq__**\ (*other*)       :html:`<a id=#reply-__eq__ href="./vtf-iodata-replies#user-content-#reply-__eq__">¶</a>`
+    **__eq__**\ (*other*) -> bool       :html:`<a id=#reply-__eq__ href="./vtf-iodata-replies#user-content-#reply-__eq__">¶</a>`
     
         Return whether `other` is the same kind of instance and the defined parameters of the
         reference object correlate with those of the `other` one.
     
 
-    **__getitem__**\ (*name*)       :html:`<a id=#reply-__getitem__ href="./vtf-iodata-replies#user-content-#reply-__getitem__">¶</a>`
+    **__getitem__**\ (*name*) -> Any       :html:`<a id=#reply-__getitem__ href="./vtf-iodata-replies#user-content-#reply-__getitem__">¶</a>`
     
         Get the reply value by `name`. Not case sensitive and spaces are converted to ``"_"``.
 
@@ -144,7 +144,7 @@ Datatypes
             - TypeError: SEQS of reference objects are None
     
 
-    *staticmethod* **eval**\ (*x*) -> Reply       :html:`<a id=#reply-eval href="./vtf-iodata-replies#user-content-#reply-eval">¶</a>`
+    *staticmethod* **eval**\ (*x*) -> Reply_       :html:`<a id=#reply-eval href="./vtf-iodata-replies#user-content-#reply-eval">¶</a>`
     
         Create a `Reply` object from a representative sting of a `Reply` object.
 
@@ -153,7 +153,7 @@ Datatypes
     
 
 
-*class* replies.\ **ReplyCKS**\ (Reply)       :html:`<a id=#replycks href="./vtf-iodata-replies#user-content-#replycks">¶</a>`
+*class* replies.\ **ReplyCKS**\ (Reply_)       :html:`<a id=#replycks href="./vtf-iodata-replies#user-content-#replycks">¶</a>`
 
     [DECCKSR] Memory Checksum Report
     
@@ -177,7 +177,7 @@ Datatypes
 
 
 
-*class* replies.\ **ReplyCP**\ (Reply)       :html:`<a id=#replycp href="./vtf-iodata-replies#user-content-#replycp">¶</a>`
+*class* replies.\ **ReplyCP**\ (Reply_)       :html:`<a id=#replycp href="./vtf-iodata-replies#user-content-#replycp">¶</a>`
 
     [CPR] Cursor Position Report | [DECXCPR] Extended Cursor Position
     
@@ -205,7 +205,7 @@ Datatypes
         or as a range ( ``tuple(<start>, <stop>)`` ).
 
 
-*class* replies.\ **ReplyDA**\ (Reply)       :html:`<a id=#replyda href="./vtf-iodata-replies#user-content-#replyda">¶</a>`
+*class* replies.\ **ReplyDA**\ (Reply_)       :html:`<a id=#replyda href="./vtf-iodata-replies#user-content-#replyda">¶</a>`
 
     [DA1] Primary Device Attributes
     
@@ -278,7 +278,7 @@ Datatypes
         the comparison becomes true if every value from it is present in the object.
 
 
-*class* replies.\ **ReplyDECPM**\ (Reply)       :html:`<a id=#replydecpm href="./vtf-iodata-replies#user-content-#replydecpm">¶</a>`
+*class* replies.\ **ReplyDECPM**\ (Reply_)       :html:`<a id=#replydecpm href="./vtf-iodata-replies#user-content-#replydecpm">¶</a>`
 
     [DECRQM] Request DEC Mode [DECRPM]
 
@@ -311,7 +311,7 @@ Datatypes
         To represent a selection of possible values, these can be represented by a tuple.
 
         
-*class* replies.\ **ReplyOSColor**\ (Reply)       :html:`<a id=#replyoscolor href="./vtf-iodata-replies#user-content-#replyoscolor">¶</a>`
+*class* replies.\ **ReplyOSColor**\ (Reply_)       :html:`<a id=#replyoscolor href="./vtf-iodata-replies#user-content-#replyoscolor">¶</a>`
 
     [OSC] Operating System Command Color Palette Reply
 
@@ -370,7 +370,7 @@ Datatypes
 
 
 
-*class* replies.\ **ReplyTIC**\ (Reply)       :html:`<a id=#replytic href="./vtf-iodata-replies#user-content-#replytic">¶</a>`
+*class* replies.\ **ReplyTIC**\ (Reply_)       :html:`<a id=#replytic href="./vtf-iodata-replies#user-content-#replytic">¶</a>`
 
     [DA2] Secondary Device Attributes
 
@@ -422,7 +422,7 @@ Datatypes
         ( ``(<int>, <int>, ...)`` ) to represent a selection of possible values.
 
 
-*class* replies.\ **ReplyTID**\ (Reply)       :html:`<a id=#replytid href="./vtf-iodata-replies#user-content-#replytid">¶</a>`
+*class* replies.\ **ReplyTID**\ (Reply_)       :html:`<a id=#replytid href="./vtf-iodata-replies#user-content-#replytid">¶</a>`
 
     [DA3] Tertiary Device Attributes
 
@@ -444,7 +444,7 @@ Datatypes
         otherwise the expected values must be parameterized by strings.
         
 
-*class* replies.\ **ReplyWindow**\ (Reply)       :html:`<a id=#replywindow href="./vtf-iodata-replies#user-content-#replywindow">¶</a>`
+*class* replies.\ **ReplyWindow**\ (Reply_)       :html:`<a id=#replywindow href="./vtf-iodata-replies#user-content-#replywindow">¶</a>`
 
     [XTWINOPS] Extended Window Options
 

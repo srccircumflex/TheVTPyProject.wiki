@@ -22,7 +22,7 @@ Objects
 =======
 
 
-*class* modem.\ **InputModem**\ (Input)       :html:`<a id=#inputmodem href="./vtf-io-modem#user-content-#inputmodem">¶</a>`
+*class* modem.\ **InputModem**\ (Input_)       :html:`<a id=#inputmodem href="./vtf-io-modem#user-content-#inputmodem">¶</a>`
 
     ``Input`` type as an overall concept for processing inputs via stdin.
 
@@ -58,7 +58,7 @@ Objects
             
 
 
-*class* modem.\ **InputSuperModem**\ (InputSuper)       :html:`<a id=#inputsupermodem href="./vtf-io-modem#user-content-#inputsupermodem">¶</a>`
+*class* modem.\ **InputSuperModem**\ (InputSuper_)       :html:`<a id=#inputsupermodem href="./vtf-io-modem#user-content-#inputsupermodem">¶</a>`
 
     ``InputSuper`` type as an overall concept for processing inputs via stdin.
 
@@ -136,7 +136,7 @@ Objects
             - KeyError(entry)
 
 
-    **__getitem__**\ (*entry*) -> InputModem | InputSuperModem       :html:`<a id=#inputrouter-__getitem__ href="./vtf-io-modem#user-content-#inputrouter-__getitem__">¶</a>`
+    **__getitem__**\ (*entry*) -> InputModem_ | InputSuperModem_       :html:`<a id=#inputrouter-__getitem__ href="./vtf-io-modem#user-content-#inputrouter-__getitem__">¶</a>`
 
         ``modem = router[modem entry]``
 
@@ -168,12 +168,12 @@ Objects
         ``Iterable[entry keys]``
     
 
-    **modems**\ () -> Iterable[InputModem | InputSuperModem]       :html:`<a id=#inputrouter-modems href="./vtf-io-modem#user-content-#inputrouter-modems">¶</a>`
+    **modems**\ () -> Iterable[InputModem_ | InputSuperModem_]       :html:`<a id=#inputrouter-modems href="./vtf-io-modem#user-content-#inputrouter-modems">¶</a>`
     
         ``Iterable[modems]``
     
 
-    **pop_table_entry**\ (*entry*) -> InputModem | InputSuperModem | None       :html:`<a id=#inputrouter-pop_table_entry href="./vtf-io-modem#user-content-#inputrouter-pop_table_entry">¶</a>`
+    **pop_table_entry**\ (*entry*) -> InputModem_ | InputSuperModem_ | None       :html:`<a id=#inputrouter-pop_table_entry href="./vtf-io-modem#user-content-#inputrouter-pop_table_entry">¶</a>`
 
         Pop an entry from the table. Returns the modem entry or ``None``.
 
@@ -217,7 +217,7 @@ Objects
         set ``current_modem``
     
 
-    **table_items**\ () -> Iterable[tuple[Hashable, InputModem | InputSuperModem]]       :html:`<a id=#inputrouter-table_items href="./vtf-io-modem#user-content-#inputrouter-table_items">¶</a>`
+    **table_items**\ () -> Iterable[tuple[Hashable, InputModem_ | InputSuperModem_]]       :html:`<a id=#inputrouter-table_items href="./vtf-io-modem#user-content-#inputrouter-table_items">¶</a>`
     
         ``Iterable[(entry key, modem)]``
     

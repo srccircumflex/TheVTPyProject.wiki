@@ -145,7 +145,7 @@ Functions
 =========
 
 
-keys.\ **Eval**\ (*x*) -> Key | Type[Key]       :html:`<a id=#eval href="./vtf-iodata-keys#user-content-#eval">¶</a>`
+keys.\ **Eval**\ (*x*) -> Key_ | Type[Key_]       :html:`<a id=#eval href="./vtf-iodata-keys#user-content-#eval">¶</a>`
 
     Return a Key_ object or type from a representative sting.
 
@@ -222,16 +222,16 @@ Datatypes
         special
 
 
-    *staticmethod* **eval**\ (*x*) -> Key       :html:`<a id=#key-eval href="./vtf-iodata-keys#user-content-#key-eval">¶</a>`
+    *staticmethod* **eval**\ (*x*) -> Key_       :html:`<a id=#key-eval href="./vtf-iodata-keys#user-content-#key-eval">¶</a>`
 
-        Create a Key object from a representative sting of a Key object.
+        Create a Key_ object from a representative sting of a Key_ object.
 
         :raises:
             - ValueError(exception) on errors with the original exception as argument.
 
 
 
-*class* keys.\ **Ctrl**\ (Key)       :html:`<a id=#ctrl href="./vtf-iodata-keys#user-content-#ctrl">¶</a>`
+*class* keys.\ **Ctrl**\ (Key_)       :html:`<a id=#ctrl href="./vtf-iodata-keys#user-content-#ctrl">¶</a>`
 
     ASCII Control Character
 
@@ -338,7 +338,7 @@ Datatypes
 
 
 
-*class* keys.\ **DelIns**\ (Key)       :html:`<a id=#delins href="./vtf-iodata-keys#user-content-#delins">¶</a>`
+*class* keys.\ **DelIns**\ (Key_)       :html:`<a id=#delins href="./vtf-iodata-keys#user-content-#delins">¶</a>`
 
     Delete, Insert and Backspace Object
 
@@ -387,7 +387,7 @@ Datatypes
 
 
 
-*class* keys.\ **EscEsc**\ (Key)       :html:`<a id=#escesc href="./vtf-iodata-keys#user-content-#escesc">¶</a>`
+*class* keys.\ **EscEsc**\ (Key_)       :html:`<a id=#escesc href="./vtf-iodata-keys#user-content-#escesc">¶</a>`
 
     ESC double
 
@@ -413,7 +413,7 @@ Datatypes
 
 
 
-*class* keys.\ **FKey**\ (Key)       :html:`<a id=#fkey href="./vtf-iodata-keys#user-content-#fkey">¶</a>`
+*class* keys.\ **FKey**\ (Key_)       :html:`<a id=#fkey href="./vtf-iodata-keys#user-content-#fkey">¶</a>`
 
     Function Key Object
 
@@ -455,7 +455,7 @@ Datatypes
     
 
 
-*class* keys.\ **KeyPad**\ (Key)       :html:`<a id=#keypad href="./vtf-iodata-keys#user-content-#keypad">¶</a>`
+*class* keys.\ **KeyPad**\ (Key_)       :html:`<a id=#keypad href="./vtf-iodata-keys#user-content-#keypad">¶</a>`
 
     Keypad Object  **## untested ##**
 
@@ -482,7 +482,7 @@ Datatypes
     
 
 
-*class* keys.\ **Meta**\ (Key)       :html:`<a id=#meta href="./vtf-iodata-keys#user-content-#meta">¶</a>`
+*class* keys.\ **Meta**\ (Key_)       :html:`<a id=#meta href="./vtf-iodata-keys#user-content-#meta">¶</a>`
 
     Meta/Alt Character
 
@@ -526,7 +526,7 @@ Datatypes
 
 
 
-*class* keys.\ **ModKey**\ (Key)       :html:`<a id=#modkey href="./vtf-iodata-keys#user-content-#modkey">¶</a>`
+*class* keys.\ **ModKey**\ (Key_)       :html:`<a id=#modkey href="./vtf-iodata-keys#user-content-#modkey">¶</a>`
 
     Modify Other Keys Object  **## untested ##**
 
@@ -568,7 +568,7 @@ Datatypes
 
 
 
-*class* keys.\ **NavKey**\ (Key)       :html:`<a id=#navkey href="./vtf-iodata-keys#user-content-#navkey">¶</a>`
+*class* keys.\ **NavKey**\ (Key_)       :html:`<a id=#navkey href="./vtf-iodata-keys#user-content-#navkey">¶</a>`
 
     Navigational Key Object
 

@@ -63,120 +63,120 @@ Factory Classes
      ; `microsoft/console-virtual-terminal-sequences/tabs`_
 
 
-    *staticmethod* **back**\ (*n=1*) -> str       :html:`<a id=#cursornavigate-back href="./vtf-iodata-cursor#user-content-#cursornavigate-back">¶</a>`
+    *staticmethod* **back**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-back href="./vtf-iodata-cursor#user-content-#cursornavigate-back">¶</a>`
     
         CSI { n } D
     
 
-    *staticmethod* **column**\ (*n=1*) -> CSI       :html:`<a id=#cursornavigate-column href="./vtf-iodata-cursor#user-content-#cursornavigate-column">¶</a>`
+    *staticmethod* **column**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-column href="./vtf-iodata-cursor#user-content-#cursornavigate-column">¶</a>`
     
         CSI { n } G
 
         to character position n -- absolute (CHA)
 
 
-    *staticmethod* **down**\ (*n=1*) -> CSI       :html:`<a id=#cursornavigate-down href="./vtf-iodata-cursor#user-content-#cursornavigate-down">¶</a>`
+    *staticmethod* **down**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-down href="./vtf-iodata-cursor#user-content-#cursornavigate-down">¶</a>`
     
         CSI { n } B
     
 
-    *staticmethod* **forward**\ (*n=1*) -> CSI       :html:`<a id=#cursornavigate-forward href="./vtf-iodata-cursor#user-content-#cursornavigate-forward">¶</a>`
+    *staticmethod* **forward**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-forward href="./vtf-iodata-cursor#user-content-#cursornavigate-forward">¶</a>`
     
         CSI { n } C
     
 
-    *staticmethod* **line_absolute**\ (*n=1*) -> CSI       :html:`<a id=#cursornavigate-line_absolute href="./vtf-iodata-cursor#user-content-#cursornavigate-line_absolute">¶</a>`
+    *staticmethod* **line_absolute**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-line_absolute href="./vtf-iodata-cursor#user-content-#cursornavigate-line_absolute">¶</a>`
 
         CSI { n } d
 
         to line position n -- absolute (VPA).
 
 
-    *staticmethod* **line_relative**\ (*n=1*) -> CSI       :html:`<a id=#cursornavigate-line_relative href="./vtf-iodata-cursor#user-content-#cursornavigate-line_relative">¶</a>`
+    *staticmethod* **line_relative**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-line_relative href="./vtf-iodata-cursor#user-content-#cursornavigate-line_relative">¶</a>`
     
         CSI { n } e
 
         to line position n -- relative (VPR).
             
 
-    *staticmethod* **next_index**\ () -> Fe       :html:`<a id=#cursornavigate-next_index href="./vtf-iodata-cursor#user-content-#cursornavigate-next_index">¶</a>`
+    *staticmethod* **next_index**\ () -> Fe_       :html:`<a id=#cursornavigate-next_index href="./vtf-iodata-cursor#user-content-#cursornavigate-next_index">¶</a>`
     
         ESC D
 
         Index (IND) 0x84.
             
 
-    *staticmethod* **nextline**\ (*n=1*) -> CSI       :html:`<a id=#cursornavigate-nextline href="./vtf-iodata-cursor#user-content-#cursornavigate-nextline">¶</a>`
+    *staticmethod* **nextline**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-nextline href="./vtf-iodata-cursor#user-content-#cursornavigate-nextline">¶</a>`
     
         CSI { n } E
     
         to next line n (CNL)
             
 
-    *staticmethod* **position**\ (*x=1*, *y=1*) -> CSI       :html:`<a id=#cursornavigate-position href="./vtf-iodata-cursor#user-content-#cursornavigate-position">¶</a>`
+    *staticmethod* **position**\ (*x=1*, *y=1*) -> CSI_       :html:`<a id=#cursornavigate-position href="./vtf-iodata-cursor#user-content-#cursornavigate-position">¶</a>`
 
         CSI { y } ; { x } H
 
         to x/y-position (CUP)
             
 
-    *staticmethod* **positionf**\ (*x=1*, *y=1*) -> CSI       :html:`<a id=#cursornavigate-positionf href="./vtf-iodata-cursor#user-content-#cursornavigate-positionf">¶</a>`
+    *staticmethod* **positionf**\ (*x=1*, *y=1*) -> CSI_       :html:`<a id=#cursornavigate-positionf href="./vtf-iodata-cursor#user-content-#cursornavigate-positionf">¶</a>`
     
         CSI { y } ; { x } f
 
         to x/y-position (HVP)
             
 
-    *staticmethod* **preline**\ (*n=1*) -> CSI       :html:`<a id=#cursornavigate-preline href="./vtf-iodata-cursor#user-content-#cursornavigate-preline">¶</a>`
+    *staticmethod* **preline**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-preline href="./vtf-iodata-cursor#user-content-#cursornavigate-preline">¶</a>`
 
         CSI { n } F
 
         to preceding line n (CPL)
             
 
-    *staticmethod* **reverse_index**\ () -> Fe       :html:`<a id=#cursornavigate-reverse_index href="./vtf-iodata-cursor#user-content-#cursornavigate-reverse_index">¶</a>`
+    *staticmethod* **reverse_index**\ () -> Fe_       :html:`<a id=#cursornavigate-reverse_index href="./vtf-iodata-cursor#user-content-#cursornavigate-reverse_index">¶</a>`
     
         ESC M
 
         Reverse Index (RI) 0x8d
             
 
-    *staticmethod* **tab_all_clear**\ () -> CSI       :html:`<a id=#cursornavigate-tab_all_clear href="./vtf-iodata-cursor#user-content-#cursornavigate-tab_all_clear">¶</a>`
+    *staticmethod* **tab_all_clear**\ () -> CSI_       :html:`<a id=#cursornavigate-tab_all_clear href="./vtf-iodata-cursor#user-content-#cursornavigate-tab_all_clear">¶</a>`
     
         CSI 3 g
 
         clear all tab stops (TBC)
             
 
-    *staticmethod* **tab_back**\ (*n=1*) -> CSI       :html:`<a id=#cursornavigate-tab_back href="./vtf-iodata-cursor#user-content-#cursornavigate-tab_back">¶</a>`
+    *staticmethod* **tab_back**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-tab_back href="./vtf-iodata-cursor#user-content-#cursornavigate-tab_back">¶</a>`
 
         CSI { n } Z
 
         n backwards tabulation (CBT)
             
 
-    *staticmethod* **tab_column_clear**\ () -> CSI       :html:`<a id=#cursornavigate-tab_column_clear href="./vtf-iodata-cursor#user-content-#cursornavigate-tab_column_clear">¶</a>`
+    *staticmethod* **tab_column_clear**\ () -> CSI_       :html:`<a id=#cursornavigate-tab_column_clear href="./vtf-iodata-cursor#user-content-#cursornavigate-tab_column_clear">¶</a>`
     
         CSI 0 g
 
         Clear the tab stop in the current column, if there is one (TBC).
             
 
-    *staticmethod* **tab_forward**\ (*n=1*) -> CSI       :html:`<a id=#cursornavigate-tab_forward href="./vtf-iodata-cursor#user-content-#cursornavigate-tab_forward">¶</a>`
+    *staticmethod* **tab_forward**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-tab_forward href="./vtf-iodata-cursor#user-content-#cursornavigate-tab_forward">¶</a>`
 
         CSI { n } I
 
         n forwards tabulation (CHT)
             
 
-    *staticmethod* **tab_stop_set**\ () -> Fe       :html:`<a id=#cursornavigate-tab_stop_set href="./vtf-iodata-cursor#user-content-#cursornavigate-tab_stop_set">¶</a>`
+    *staticmethod* **tab_stop_set**\ () -> Fe_       :html:`<a id=#cursornavigate-tab_stop_set href="./vtf-iodata-cursor#user-content-#cursornavigate-tab_stop_set">¶</a>`
 
         ESC H
 
         Set a tab stop in the current column (HTS).
 
 
-    *staticmethod* **up**\ (*n=1*) -> CSI       :html:`<a id=#cursornavigate-up href="./vtf-iodata-cursor#user-content-#cursornavigate-up">¶</a>`
+    *staticmethod* **up**\ (*n=1*) -> CSI_       :html:`<a id=#cursornavigate-up href="./vtf-iodata-cursor#user-content-#cursornavigate-up">¶</a>`
     
         CSI { n } A
 
@@ -206,12 +206,12 @@ Factory Classes
      ; `microsoft/console-virtual-terminal-sequences/cursor-positioning`_
 
 
-    *staticmethod* **restore**\ (*Fp_=True*) -> FsFpnF | CSI       :html:`<a id=#cursorsave-restore href="./vtf-iodata-cursor#user-content-#cursorsave-restore">¶</a>`
+    *staticmethod* **restore**\ (*Fp_=True*) -> FsFpnF_ | CSI_       :html:`<a id=#cursorsave-restore href="./vtf-iodata-cursor#user-content-#cursorsave-restore">¶</a>`
     
         ESC 8  |  CSI u
     
 
-    *staticmethod* **save**\ (*Fp_=True*) -> FsFpnF | CSI       :html:`<a id=#cursorsave-save href="./vtf-iodata-cursor#user-content-#cursorsave-save">¶</a>`
+    *staticmethod* **save**\ (*Fp_=True*) -> FsFpnF_ | CSI_       :html:`<a id=#cursorsave-save href="./vtf-iodata-cursor#user-content-#cursorsave-save">¶</a>`
     
         ESC 7  |  CSI s
 
@@ -235,43 +235,43 @@ Factory Classes
 
 
     | *@__STYLE_GATE__(CSI.new_nul)*
-    | *staticmethod* **blinking_bar**\ () -> CSI       :html:`<a id=#cursorstyle-blinking_bar href="./vtf-iodata-cursor#user-content-#cursorstyle-blinking_bar">¶</a>`
+    | *staticmethod* **blinking_bar**\ () -> CSI_       :html:`<a id=#cursorstyle-blinking_bar href="./vtf-iodata-cursor#user-content-#cursorstyle-blinking_bar">¶</a>`
     
         CSI 5 SP q
 
 
     | *@__STYLE_GATE__(CSI.new_nul)*
-    | *staticmethod* **blinking_block**\ () -> CSI       :html:`<a id=#cursorstyle-blinking_block href="./vtf-iodata-cursor#user-content-#cursorstyle-blinking_block">¶</a>`
+    | *staticmethod* **blinking_block**\ () -> CSI_       :html:`<a id=#cursorstyle-blinking_block href="./vtf-iodata-cursor#user-content-#cursorstyle-blinking_block">¶</a>`
     
         CSI 0 SP q
     
 
     | *@__STYLE_GATE__(CSI.new_nul)*
-    | *staticmethod* **blinking_underline**\ () -> CSI       :html:`<a id=#cursorstyle-blinking_underline href="./vtf-iodata-cursor#user-content-#cursorstyle-blinking_underline">¶</a>`
+    | *staticmethod* **blinking_underline**\ () -> CSI_       :html:`<a id=#cursorstyle-blinking_underline href="./vtf-iodata-cursor#user-content-#cursorstyle-blinking_underline">¶</a>`
     
         CSI 3 SP q
     
 
     | *@__STYLE_GATE__(CSI.new_nul)*
-    | *staticmethod* **default**\ () -> CSI       :html:`<a id=#cursorstyle-default href="./vtf-iodata-cursor#user-content-#cursorstyle-default">¶</a>`
+    | *staticmethod* **default**\ () -> CSI_       :html:`<a id=#cursorstyle-default href="./vtf-iodata-cursor#user-content-#cursorstyle-default">¶</a>`
     
         CSI 1 SP q
     
 
     | *@__STYLE_GATE__(CSI.new_nul)*
-    | *staticmethod* **steady_bar**\ () -> CSI       :html:`<a id=#cursorstyle-steady_bar href="./vtf-iodata-cursor#user-content-#cursorstyle-steady_bar">¶</a>`
+    | *staticmethod* **steady_bar**\ () -> CSI_       :html:`<a id=#cursorstyle-steady_bar href="./vtf-iodata-cursor#user-content-#cursorstyle-steady_bar">¶</a>`
     
         CSI 6 SP q
             
 
     | *@__STYLE_GATE__(CSI.new_nul)*
-    | *staticmethod* **steady_block**\ () -> CSI       :html:`<a id=#cursorstyle-steady_block href="./vtf-iodata-cursor#user-content-#cursorstyle-steady_block">¶</a>`
+    | *staticmethod* **steady_block**\ () -> CSI_       :html:`<a id=#cursorstyle-steady_block href="./vtf-iodata-cursor#user-content-#cursorstyle-steady_block">¶</a>`
     
         CSI 2 SP q
     
 
     | *@__STYLE_GATE__(CSI.new_nul)*
-    | *staticmethod* **steady_underline**\ () -> CSI       :html:`<a id=#cursorstyle-steady_underline href="./vtf-iodata-cursor#user-content-#cursorstyle-steady_underline">¶</a>`
+    | *staticmethod* **steady_underline**\ () -> CSI_       :html:`<a id=#cursorstyle-steady_underline href="./vtf-iodata-cursor#user-content-#cursorstyle-steady_underline">¶</a>`
     
         CSI 4 SP q
 
@@ -293,19 +293,19 @@ Factory Classes
      ; `microsoft/console-virtual-terminal-sequences/scrolling-margins`_
 
 
-    *staticmethod* **down**\ (*n=1*) -> CSI       :html:`<a id=#scroll-down href="./vtf-iodata-cursor#user-content-#scroll-down">¶</a>`
+    *staticmethod* **down**\ (*n=1*) -> CSI_       :html:`<a id=#scroll-down href="./vtf-iodata-cursor#user-content-#scroll-down">¶</a>`
     
         CSI { n } T
     
 
-    *staticmethod* **set_region**\ (*top=0*, *bottom=0*) -> CSI       :html:`<a id=#scroll-set_region href="./vtf-iodata-cursor#user-content-#scroll-set_region">¶</a>`
+    *staticmethod* **set_region**\ (*top=0*, *bottom=0*) -> CSI_       :html:`<a id=#scroll-set_region href="./vtf-iodata-cursor#user-content-#scroll-set_region">¶</a>`
     
         CSI { top } ; { bottom } r
     
         set scrolling region (default 0/0 eq. full window)
     
 
-    *staticmethod* **up**\ (*n=1*) -> CSI       :html:`<a id=#scroll-up href="./vtf-iodata-cursor#user-content-#scroll-up">¶</a>`
+    *staticmethod* **up**\ (*n=1*) -> CSI_       :html:`<a id=#scroll-up href="./vtf-iodata-cursor#user-content-#scroll-up">¶</a>`
     
         CSI { n } S
 
@@ -338,3 +338,7 @@ Factory Classes
 .. _CursorSave: ./vtf-iodata-cursor#user-content-#cursorsave
 .. _CursorStyle: ./vtf-iodata-cursor#user-content-#cursorstyle
 .. _Scroll: ./vtf-iodata-cursor#user-content-#scroll
+
+.. _CSI: ./vtf-iodata-c1ctrl#user-content-#csi
+.. _Fe: ./vtf-iodata-c1ctrl#user-content-#fe
+.. _FsFpnF: ./vtf-iodata-c1ctrl#user-content-#fsfpnf

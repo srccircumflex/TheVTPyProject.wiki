@@ -101,7 +101,7 @@ trimmer
     **morph**: Literal["swp", "res", "drp"]
 
 
-    **__call__**\ () -> tuple[list[list[_Row]], list[list[_Row]]] | None       :html:`<a id=#_trimmer-__call__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__call__">¶</a>`
+    **__call__**\ () -> tuple[list[list[`_Row`_]], list[list[`_Row`_]]] | None       :html:`<a id=#_trimmer-__call__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__call__">¶</a>`
 
         Automation. Execute the trim.
 
@@ -120,7 +120,7 @@ trimmer
     **__init__**\ (*__buffer__*, *rows_max*, \*, *drop__dump=None*, *drop__chunk_size=None*, *drop__keep_top_row_size=False*, *drop__poll=lambda: (None, None, None, None)*, *drop__demand=lambda: (None, None, None, None)*, *restrictive=None*, *restrictive__last_row_maxsize=None*, *swap__chunk_size=None*, *swap__keep_top_row_size=None*)       :html:`<a id=#_trimmer-__init__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-__init__">¶</a>`
 
 
-    **action__demand__**\ () -> tuple[list[list[_Row]] | None, list[list[_Row]] | None, int | None, int | None]       :html:`<a id=#_trimmer-action__demand__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-action__demand__">¶</a>`
+    **action__demand__**\ () -> tuple[list[list[`_Row`_]] | None, list[list[`_Row`_]] | None, int | None, int | None]       :html:`<a id=#_trimmer-action__demand__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-action__demand__">¶</a>`
 
         Should return: (
             - `<`\ `_Row`_\ `chunk's cut from top>` | ``None``,
@@ -130,7 +130,7 @@ trimmer
         )
 
 
-    **action__poll__**\ () -> tuple[list[list[_Row]] | None, list[list[_Row]] | None, int | None, int | None]       :html:`<a id=#_trimmer-action__poll__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-action__poll__">¶</a>`
+    **action__poll__**\ () -> tuple[list[list[`_Row`_]] | None, list[list[`_Row`_]] | None, int | None, int | None]       :html:`<a id=#_trimmer-action__poll__ href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-action__poll__">¶</a>`
 
         Should return: (
             - `<`\ `_Row`_\ `chunk's cut from top>` | ``None``,
@@ -150,7 +150,7 @@ trimmer
             
     
 
-    **suit**\ (*all_=True*, \*, *_trim=True*, *_call=True*, *_fill=True*, *leave_active=False*) -> _Suit[_Trimmer]       :html:`<a id=#_trimmer-suit href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-suit">¶</a>`
+    **suit**\ (*all_=True*, \*, *_trim=True*, *_call=True*, *_fill=True*, *leave_active=False*) -> `_Suit`_\ [`_Trimmer`_]       :html:`<a id=#_trimmer-suit href="./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer-suit">¶</a>`
 
         Create a context manager to selectively disable trimmer interfaces within the suit (by default all are active).
 
@@ -175,3 +175,5 @@ trimmer
 .. _\_Marker: ./vtf-txb-_buffercomponents-marker#user-content-#_marker
 .. _\_GlobCursor: ./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor
 .. _TextBuffer: ./vtf-textbuffer-TextBuffer
+.. _\_Trimmer: ./vtf-txb-_buffercomponents-trimmer#user-content-#_trimmer
+.. _\_Suit: ./vtf-txb-_buffercomponents-_suit#user-content-#_suit

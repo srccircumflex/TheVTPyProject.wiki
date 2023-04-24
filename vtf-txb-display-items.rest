@@ -18,6 +18,57 @@ Objects
 
 
 
+*class* items.\ **DisplayCoordTarget**\ (NamedTuple)       :html:`<a id=#displaycoordtarget href="./vtf-txb-display-items#user-content-#displaycoordtarget">¶</a>`
+
+    The translation of a visual coordinate to the `_Row`_ (`row`) and the content data point
+    (`cnt_cursor`). Includes a reference to the DisplayBrowsable_ | DisplayScrollable_ | DisplayStatic_ object
+    (`display`) and the `DisplayRowItem`_ (`row_item`) from the cache of the currently displayed area; can be ``None``
+    if the coordinate points to an area outside the display. `x_as_far` and `y_as_far` indicates whether the
+    corresponding coordinate is the closest possible point.
+
+    The item includes first methods for processing the item in the TextBuffer_:
+        - ``set_cursor``
+        - ``word_coord``
+        - ``mark_word``
+
+
+    **display**: _DisplayBase
+
+    **row_item**: DisplayRowItem | None
+
+    **row**: _Row
+
+    **cnt_cursor**: int
+
+    **x_as_far**: bool
+
+    **y_as_far**: bool
+
+
+    **__eq__**\ (*other*) -> bool       :html:`<a id=#displaycoordtarget-__eq__ href="./vtf-txb-display-items#user-content-#displaycoordtarget-__eq__">¶</a>`
+
+        Return whether the `_Row`_'s and cursor positions of the items match.
+
+
+    **mark_word**\ (*a_delimiter*, *b_delimiter=None*) -> tuple[int, int]       :html:`<a id=#displaycoordtarget-mark-word href="./vtf-txb-display-items#user-content-#displaycoordtarget-mark_word">¶</a>`
+
+        Create a marker on the string pointed to and return the data coordinate ``(<data-start>, <data-stop>)``.
+        Start and end of the word is defined by regex patterns `a_delimiter` and `b_delimiter`.
+        If `b_delimiter` is ``None``, `b_delimiter` is equal to `a_delimiter`.
+
+
+    **set_cursor**\ (*mark=False*) -> bool       :html:`<a id=#displaycoordtarget-set_cursor href="./vtf-txb-display-items#user-content-#displaycoordtarget-set_cursor">¶</a>`
+
+        Set the cursor to the position. Return whether the cursor was set.
+
+
+    **word_coord**\ (*a_delimiter*, *b_delimiter=None*) -> tuple[int, int]       :html:`<a id=#displaycoordtarget-word_coord href="./vtf-txb-display-items#user-content-#displaycoordtarget-word_coord">¶</a>`
+
+        Return the data coordinate of the string pointed to ``(<data-start>, <data-stop>)``.
+        Start and end of the word is defined by regex patterns `a_delimiter` and `b_delimiter`.
+        If `b_delimiter` is ``None``, `b_delimiter` is equal to `a_delimiter`.
+
+
 *class* items.\ **DisplayItem**\ (NamedTuple)       :html:`<a id=#displayitem href="./vtf-txb-display-items#user-content-#displayitem">¶</a>`
 
     The display rows (list[DisplayRowItem_]) and relative cursor coordinates.
@@ -53,17 +104,40 @@ Objects
     - `display_pointer`: ``int``: relative x position of the cursor to the left display edge.
     - `part_cursor`: ``int``: relative x position of the cursor to the left frame edge.
     - `vis_slice`: ``tuple[int, int | None] | None``: visual slice for `_Row`_.
+    - `len_l_prompts`: ``int``: sum of the space on the left side for prompt and overflow character.
+    - `len_r_prompts`: ``int``: sum of the space on the right side for prompt and overflow character.
+    - `content_width`: ``int``: the width of the shown content of the `_Row`_.
+      Is always ``-1`` when using DisplayStatic_.
+    - `part_id`: ``int``: the type designation of the area shown:
+        - ``0`` ( Basic area )
+            The characters of the row do not span the size of the displayed area.
+        - ``1`` ( First area )
+            The number of characters in the row is larger than the space in the display
+            and the area at the left end is displayed.
+        - ``2`` ( Middle area )
+            ... and neither the area at the left end nor the area at the right end is displayed.
+        - ``3`` ( Last area )
+            ... and the area at the right end is displayed.
+        - ``4`` ( Out of range )
     - `part_form`: ``EscSegment | None``: Frame format.
     - `lr_prompt`: ``tuple[`` EscSegment_ ``|`` EscContainer_ ``, EscSegment | EscContainer ]``: left/right prompt.
         
 
+    **content_width**: int
+
     **display_pointer**: int
+
+    **len_l_prompts**: int
+
+    **len_r_prompts**: int
 
     **lr_prompt**: Sequence[EscSegment | EscContainer, EscSegment | EscContainer] = ('', '')
 
     **part_cursor**: int
 
     **part_form**: EscSegment | None = None
+
+    **part_id**: Literal[0, 1, 2, 3, 4]
 
     **vis_slice**: tuple[int, int | None] | None
 
@@ -103,6 +177,8 @@ Objects
 :Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
 
 
+.. _TextBuffer: ./vtf-textbuffer-TextBuffer#user-content-#textbuffer
+
 .. _displays: ./vtf-txb-display-displays
 .. _\_Row: ./vtf-txb-_buffercomponents-row#user-content-#_row
 .. _\_GlobCursor: ./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor
@@ -110,6 +186,9 @@ Objects
 .. _EscContainer: ./vtf-iodata-esccontainer#user-content-#esccontainer
 .. _EscSegment: ./vtf-iodata-esccontainer#user-content-#escsegment
 
+.. _DisplayBrowsable: ./vtf-txb-display-displays#user-content-#displaybrowsable
+.. _DisplayScrollable: ./vtf-txb-display-displays#user-content-#displayscrollable
+.. _DisplayStatic: ./vtf-txb-display-displays#user-content-#displaystatic
 .. _DisplayRowItem: ./vtf-txb-display-items#user-content-#displayrowitem
 .. _RowFrameItem: ./vtf-txb-display-items#user-content-#rowframeitem
 .. _VisRowItem: ./vtf-txb-display-items#user-content-#visrowitem

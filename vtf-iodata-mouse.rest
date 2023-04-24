@@ -99,7 +99,7 @@ Containers
 Functions
 =========
 
-mouse.\ **Eval**\ (*x*) -> Mouse | Type[Mouse]       :html:`<a id=#eval href="./vtf-iodata-mouse#user-content-#eval">¶</a>`
+mouse.\ **Eval**\ (*x*) -> Mouse_ | Type[Mouse_]       :html:`<a id=#eval href="./vtf-iodata-mouse#user-content-#eval">¶</a>`
 
     Return a Mouse_ object or type from a representative sting.
 
@@ -238,7 +238,7 @@ Datatypes
         special
     
 
-    *staticmethod* **eval**\ (*x*) -> Mouse       :html:`<a id=#mouse-eval href="./vtf-iodata-mouse#user-content-#mouse-eval">¶</a>`
+    *staticmethod* **eval**\ (*x*) -> Mouse_       :html:`<a id=#mouse-eval href="./vtf-iodata-mouse#user-content-#mouse-eval">¶</a>`
     
         Create a ``Mouse`` object from a representative sting of a ``Mouse`` object.
     

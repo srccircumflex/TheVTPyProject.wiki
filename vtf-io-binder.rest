@@ -61,7 +61,7 @@ Objects
         Returns whether something was executed.
     
 
-    **__getitem__**\ (*class_or_instance*) -> Binding       :html:`<a id=#binder-__getitem__ href="./vtf-io-binder#user-content-#binder-__getitem__">¶</a>`
+    **__getitem__**\ (*class_or_instance*) -> Binding_       :html:`<a id=#binder-__getitem__ href="./vtf-io-binder#user-content-#binder-__getitem__">¶</a>`
     
         Returns Binding_ to `class_or_instance`.
 
@@ -80,7 +80,7 @@ Objects
         `alter_bindings`.
 
 
-    **bind**\ (*class_or_instance*, *func*, *mode="x"*, *_index=0*) -> BindItem | None       :html:`<a id=#binder-bind href="./vtf-io-binder#user-content-#binder-bind">¶</a>`
+    **bind**\ (*class_or_instance*, *func*, *mode="x"*, *_index=0*) -> BindItem_ | None       :html:`<a id=#binder-bind href="./vtf-io-binder#user-content-#binder-bind">¶</a>`
 
         Bind the execution of `func` to the Binding_ / BindingT_, in `mode`:
             - ``"a"`` (append):
@@ -102,7 +102,7 @@ Objects
             - ``None`` in ``"~"`` mode or if the alternate Bindings are in use.
 
 
-    **bindchain**\ (*class_or_instance*, \*\ *funcs*, *mode="x"*, *_index=0*) -> BindChainItem | None       :html:`<a id=#binder-bindchain href="./vtf-io-binder#user-content-#binder-bindchain">¶</a>`
+    **bindchain**\ (*class_or_instance*, \*\ *funcs*, *mode="x"*, *_index=0*) -> BindChainItem_ | None       :html:`<a id=#binder-bindchain href="./vtf-io-binder#user-content-#binder-bindchain">¶</a>`
 
         Bind the execution of the chain `funcs` to the Binding_ / BindingT_, in `mode`:
             - ``"a"`` (append):
@@ -125,13 +125,13 @@ Objects
             - ``None`` in ``"~"`` mode or if the alternate Bindings are in use.
             
 
-    **get_binding**\ (*class_or_instance*) -> Binding | None       :html:`<a id=#binder-get_binding href="./vtf-io-binder#user-content-#binder-get_binding">¶</a>`
+    **get_binding**\ (*class_or_instance*) -> Binding_ | None       :html:`<a id=#binder-get_binding href="./vtf-io-binder#user-content-#binder-get_binding">¶</a>`
 
         Returns the Binding_ to `class_or_instance` or None.
     
 
     | *@lru_cache(20)*
-    | **get_match**\ (*item*) -> tuple[list[Binding], list[Binding]] | tuple[list[Binding]] | None       :html:`<a id=#binder-get_match href="./vtf-io-binder#user-content-#binder-get_match">¶</a>`
+    | **get_match**\ (*item*) -> tuple[list[Binding_], list[Binding_]] | tuple[list[Binding_]] | None       :html:`<a id=#binder-get_match href="./vtf-io-binder#user-content-#binder-get_match">¶</a>`
     
         Return the bindings for `item` or None.
         Positive result can be a one-tuple or double-tuple;
@@ -180,7 +180,7 @@ Handler
         Returns the comparison result and the function return value.
 
 
-    **__eq__**\ (*other*)       :html:`<a id=#binder-__eq__ href="./vtf-io-binder#user-content-#binder-__eq__">¶</a>`
+    **__eq__**\ (*other*) -> bool       :html:`<a id=#binder-__eq__ href="./vtf-io-binder#user-content-#binder-__eq__">¶</a>`
 
 
     **__init__**\ (*class_or_instance*)       :html:`<a id=#binder-__init__ href="./vtf-io-binder#user-content-#binder-__init__">¶</a>`
@@ -189,12 +189,12 @@ Handler
         or object (``Key | Mouse | Reply | Char | EscSegment``).
 
 
-    **__len__**\ ()       :html:`<a id=#binder-__len__ href="./vtf-io-binder#user-content-#binder-__len__">¶</a>`
+    **__len__**\ () -> int       :html:`<a id=#binder-__len__ href="./vtf-io-binder#user-content-#binder-__len__">¶</a>`
 
         Number of bound functions, excl. protected.
 
 
-    **bind**\ (*__f*, *mode="x"*, *_index=0*) -> BindItem | None       :html:`<a id=#binder-bind href="./vtf-io-binder#user-content-#binder-bind">¶</a>`
+    **bind**\ (*__f*, *mode="x"*, *_index=0*) -> BindItem_ | None       :html:`<a id=#binder-bind href="./vtf-io-binder#user-content-#binder-bind">¶</a>`
 
         Bind the execution of `func` to the Binding_ / BindingT_, in `mode`:
             - ``"a"`` (append):
@@ -228,7 +228,7 @@ Handler
 
 
 
-*class* binder.\ **BindingT**\ (Binding)       :html:`<a id=#bindingt href="./vtf-io-binder#user-content-#bindingt">¶</a>`
+*class* binder.\ **BindingT**\ (Binding_)       :html:`<a id=#bindingt href="./vtf-io-binder#user-content-#bindingt">¶</a>`
 
     A more resource efficient version of Binding_.
     Replaces the handling of bound functions with a dictionary and order-list with a tuple.
@@ -285,7 +285,7 @@ Items
 """""
 
 
-*class* binder.\ **BindChainItem**\ (tuple[BindItem])       :html:`<a id=#bindchainitem href="./vtf-io-binder#user-content-#bindchainitem">¶</a>`
+*class* binder.\ **BindChainItem**\ (tuple[BindItem_])       :html:`<a id=#bindchainitem href="./vtf-io-binder#user-content-#bindchainitem">¶</a>`
 
     A container and manager for multiple BindItem_'s. Returned by `Binder.bindchain()`_.
 

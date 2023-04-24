@@ -16,6 +16,8 @@ reference objects from this module. (see also vtiinterpreter_, binder_ and input
 All data types that are primarily available as output types are subclasses of EscSegment_;
 this in itself is a subclass of ``str`` and contains special features for handling escape sequences.
 
+New since version [v] 2023.04.24-2:
+    EscSegment and EscContainer both additionally inherit from type EscString_.
 
 Structure of the data types
 ===========================
@@ -24,8 +26,8 @@ Structure of the data types
 |    **output basic type:**
 |
 |    *module* |modulesccontainer|_
-|    ├─ *class* EscSegment_
-|    └─ *class* EscContainer_
+|    ├─ *class* EscSegment_\ (EscString_)
+|    └─ *class* EscContainer_\ (EscString_)
 |
 |    **primarily input:**
 |
@@ -930,6 +932,8 @@ UTF-8 Table
 :Date:              06 Nov 2022
 :Version:           0.1
 :Author:            Adrian Hoefflin [srccircumflex]
+
+.. _EscString: ./vtf-iodata-esccontainer#user-content-#escstring
 
 .. _vtiinterpreter: ./vtf-iosys-vtiinterpreter
 .. _binder: ./vtf-io-binder

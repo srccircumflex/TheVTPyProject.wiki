@@ -14,7 +14,7 @@ marker
 Objects
 =======
 
-*class* marker.\ **_Marker**\ (Iterable[_Marking | list[int, int]])       :html:`<a id=#_marker href="./vtf-txb-_buffercomponents-marker#user-content-#_marker">¶</a>`
+*class* marker.\ **_Marker**\ (Iterable[`_Marking`_ | list[int, int]])       :html:`<a id=#_marker href="./vtf-txb-_buffercomponents-marker#user-content-#_marker">¶</a>`
 
     Optional Buffer Component for creating, editing and processing data markings in the buffer.
     This also extends the functionality of ``cursor_move`` in TextBuffer_.
@@ -74,7 +74,7 @@ Objects
         when a marker is finished and the movement is opposite.
             
 
-    **add_marks**\ (\*\ *ranges*)       :html:`<a id=#_marker-add_marks href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-add_marks">¶</a>`
+    **add_marks**\ (\*\ *ranges*) -> None       :html:`<a id=#_marker-add_marks href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-add_marks">¶</a>`
 
         Add complete markings. Remove overlapping markings with prioritization of
         the new ones to be added and sort the markings.
@@ -104,7 +104,7 @@ Objects
         New sorted list from snapped (copied) coordinates.
     
 
-    **get_aimed_mark**\ (\*, *_pos=None*, *_get_index=False*, *_eq_start=True*, *_eq_end=False*) -> _Marking | int | None       :html:`<a id=#_marker-get_aimed_mark href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-get_aimed_mark">¶</a>`
+    **get_aimed_mark**\ (\*, *_pos=None*, *_get_index=False*, *_eq_start=True*, *_eq_end=False*) -> `_Marking`_ | int | None       :html:`<a id=#_marker-get_aimed_mark href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-get_aimed_mark">¶</a>`
     
         Return the `_Marking`_ if the position is in its range.
 
@@ -124,7 +124,7 @@ Objects
         of the `trend` (positive = forward, negative = backward).
     
 
-    **marked_remove**\ (\*, *aimed=False*, *rows=False*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad] | None       :html:`<a id=#_marker-marked_remove href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_remove">¶</a>`
+    **marked_remove**\ (\*, *aimed=False*, *rows=False*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad_] | None       :html:`<a id=#_marker-marked_remove href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_remove">¶</a>`
     
         Remove and return marked data (records the markings in __local_history__ beforehand).
 
@@ -165,7 +165,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
 
 
-    **marked_shift**\ (\*, *aimed=False*, *backshift=False*, *unique_rows=True*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad] | None       :html:`<a id=#_marker-marked_shift href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_shift">¶</a>`
+    **marked_shift**\ (\*, *aimed=False*, *backshift=False*, *unique_rows=True*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad_] | None       :html:`<a id=#_marker-marked_shift href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_shift">¶</a>`
 
         Shift marked rows.
 
@@ -217,7 +217,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
 
 
-    **marked_tab_replace**\ (\*, *aimed=False*, *row_pointing=True*, *to_chr=' '*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad] | None       :html:`<a id=#_marker-marked_tab_replace href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_tab_replace">¶</a>`
+    **marked_tab_replace**\ (\*, *aimed=False*, *row_pointing=True*, *to_chr=' '*) -> tuple[list[tuple[int, list[tuple[list[str], str | Literal[False] | None]]]], ChunkLoad_] | None       :html:`<a id=#_marker-marked_tab_replace href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-marked_tab_replace">¶</a>`
     
         Replace marked tab spaces `to_chr` (default is to blanks).
 
@@ -263,7 +263,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
 
 
-    **pop_aimed_mark**\ (\*, *_pos=None*, *_eq_start=True*, *_eq_end=False*) -> _Marking | None       :html:`<a id=#_marker-pop_aimed_mark href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-pop_aimed_mark">¶</a>`
+    **pop_aimed_mark**\ (\*, *_pos=None*, *_eq_start=True*, *_eq_end=False*) -> `_Marking`_ | None       :html:`<a id=#_marker-pop_aimed_mark href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-pop_aimed_mark">¶</a>`
     
         Remove and return the `_Marking`_ if the position is in its range.
 
@@ -289,7 +289,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
             
 
-    **reader**\ (\*, *aimed=False*, *bin_mode=False*, *endings=None*, *tabs_to_blanks=False*, *replace_tabs=None*) -> Reader | None       :html:`<a id=#_marker-reader href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-reader">¶</a>`
+    **reader**\ (\*, *aimed=False*, *bin_mode=False*, *endings=None*, *tabs_to_blanks=False*, *replace_tabs=None*) -> Reader_ | None       :html:`<a id=#_marker-reader href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-reader">¶</a>`
     
         Factory method for the Reader_ of the marked areas.
 
@@ -345,7 +345,7 @@ Objects
             - AssertionError: __local_history__ lock is engaged.
             
 
-    **sorted_copy**\ () -> list[_Marking | list[int, int]]       :html:`<a id=#_marker-sorted_copy href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-sorted_copy">¶</a>`
+    **sorted_copy**\ () -> list[`_Marking`_ | list[int, int]]       :html:`<a id=#_marker-sorted_copy href="./vtf-txb-_buffercomponents-marker#user-content-#_marker-sorted_copy">¶</a>`
     
         Sorted copy of the main list.
     

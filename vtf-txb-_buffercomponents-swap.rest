@@ -72,7 +72,7 @@ Objects
     **sql_cursor**: _sql.SQLTSCursor
 
 
-    **__call__**\ () -> tuple[list[list[_Row]] | None, list[list[_Row]] | None, int | None, int | None]       :html:`<a id=#_swap-__call__ href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-__call__">¶</a>`
+    **__call__**\ () -> tuple[list[list[`_Row`_]] | None, list[list[`_Row`_]] | None, int | None, int | None]       :html:`<a id=#_swap-__call__ href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-__call__">¶</a>`
 
         Automation. Load the next chunk when the cursor is in the load distance.
 
@@ -128,7 +128,7 @@ Objects
             - DatabaseTableError: if the database tables already exist in the destination.
             
 
-    **__new_db__**\ (\**\ *kwargs*) -> _Swap       :html:`<a id=#_swap-__new_db__ href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-__new_db__">¶</a>`
+    **__new_db__**\ (\**\ *kwargs*) -> `_Swap`_       :html:`<a id=#_swap-__new_db__ href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-__new_db__">¶</a>`
 
         Create a new ``_Swap`` with the same parameters, except `from_db` is set to ``None`` by default.
         Parameters can be overwritten via `kwargs`.
@@ -140,7 +140,7 @@ Objects
             - DatabaseTableError: if the database tables already exist in the destination.
             
 
-    **auto_fill**\ () -> tuple[list[list[_Row]] | None, list[list[_Row]] | None, int | None, int | None]       :html:`<a id=#_swap-auto_fill href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-auto_fill">¶</a>`
+    **auto_fill**\ () -> tuple[list[list[`_Row`_]] | None, list[list[`_Row`_]] | None, int | None, int | None]       :html:`<a id=#_swap-auto_fill href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-auto_fill">¶</a>`
 
         Fill the buffer with chunks up to the upper limit. Then remove the overhang.
 
@@ -165,7 +165,7 @@ Objects
             - DatabaseTableError: if the database tables already exist in the destination.
             
 
-    **chunk_buffer**\ (*position_id*, \*, *sandbox=False*, *delete_empty=False*) -> ChunkBuffer       :html:`<a id=#_swap-chunk_buffer href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-chunk_buffer">¶</a>`
+    **chunk_buffer**\ (*position_id*, \*, *sandbox=False*, *delete_empty=False*) -> ChunkBuffer_       :html:`<a id=#_swap-chunk_buffer href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-chunk_buffer">¶</a>`
     
         Fabricate an ChunkBuffer_.
         Use the sandbox mode and do not overwrite the actual data if `sandbox` is ``True``.
@@ -173,7 +173,7 @@ Objects
         and `delete_empty` is set to ``True`` (is ignored in `sandbox` mode).
             
 
-    **clone**\ (*to_db*, *with_current_buffer=False*, *unlink_origin=False*, \**\ *kwargs*) -> _Swap       :html:`<a id=#_swap-clone href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-clone">¶</a>`
+    **clone**\ (*to_db*, *with_current_buffer=False*, *unlink_origin=False*, \**\ *kwargs*) -> `_Swap`_       :html:`<a id=#_swap-clone href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-clone">¶</a>`
     
         Clone the database and metadata into a new ``_Swap`` object, and include the currently loaded chunks in
         ``TextBuffer`` if `with_current_buffer` is set to ``True``.
@@ -207,12 +207,12 @@ Objects
         Include the `_MetaIndex`_ if `index_too` is ``True``.
             
 
-    **get_by_slot**\ (*slot*) -> ChunkData       :html:`<a id=#_swap-get_by_slot href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-get_by_slot">¶</a>`
+    **get_by_slot**\ (*slot*) -> ChunkData_       :html:`<a id=#_swap-get_by_slot href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-get_by_slot">¶</a>`
     
         Return the chunk of `slot` from the swap as ChunkData_.
             
 
-    **get_chunk**\ (*position_id*) -> ChunkData       :html:`<a id=#_swap-get_chunk href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-get_chunk">¶</a>`
+    **get_chunk**\ (*position_id*) -> ChunkData_       :html:`<a id=#_swap-get_chunk href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-get_chunk">¶</a>`
     
         Read and return the chunk of the `position_id` from the swap as ChunkData_.
     
@@ -266,7 +266,7 @@ Objects
             - KeyError: if the position is not present.
             
 
-    **suit**\ (*mode="commit"*, *leave_active=False*) -> _Suit[_Swap] | _Suit[`_Trimmer`_]       :html:`<a id=#_swap-suit href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-suit">¶</a>`
+    **suit**\ (*mode="commit"*, *leave_active=False*) -> `_Suit`_\ [`_Swap`_] | `_Suit`_\ [`_Trimmer`_]       :html:`<a id=#_swap-suit href="./vtf-txb-_buffercomponents-swap#user-content-#_swap-suit">¶</a>`
     
         Return a `_Suit`_ depending on mode.
 
@@ -308,7 +308,7 @@ Components
 ----------
 
 
-*class* swap.\ **_MetaIndex**\ (dict[int, ChunkMetaItem], ContextManager)       :html:`<a id=#_metaindex href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex">¶</a>`
+*class* swap.\ **_MetaIndex**\ (dict[int, ChunkMetaItem_], ContextManager)       :html:`<a id=#_metaindex href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex">¶</a>`
 
     An index for storing, processing, and adjusting metadata associated with chunks.
     The metadata is stored as ChunkMetaItem_ at the slot number.
@@ -372,7 +372,7 @@ Components
         Return the differences: ``( <dif_dat>, <dif_cnt>, <dif_row>, <dif_lin> )``
 
 
-    **copy**\ () -> _MetaIndex       :html:`<a id=#_metaindex-copy href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-copy">¶</a>`
+    **copy**\ () -> `_MetaIndex`_       :html:`<a id=#_metaindex-copy href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-copy">¶</a>`
 
         Create a deepcopy and return a new ``_MetaIndex``
 
@@ -393,7 +393,7 @@ Components
         Return the differences: ``( <dif_dat>, <dif_cnt>, <dif_row>, <dif_lin> )``
 
 
-    **get_by_slot**\ (*slot*) -> ChunkMetaItem       :html:`<a id=#_metaindex-get_by_slot href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-get_by_slot">¶</a>`
+    **get_by_slot**\ (*slot*) -> ChunkMetaItem_       :html:`<a id=#_metaindex-get_by_slot href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-get_by_slot">¶</a>`
 
         Return the ChunkMetaItem_ on `slot`
 
@@ -411,12 +411,12 @@ Components
         The currently loaded chunks in the buffer are indicated by key ``None``.
 
 
-    **get_metaitem**\ (*position_id*) -> ChunkMetaItem       :html:`<a id=#_metaindex-get_metaitem href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-get_metaitem">¶</a>`
+    **get_metaitem**\ (*position_id*) -> ChunkMetaItem_       :html:`<a id=#_metaindex-get_metaitem href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-get_metaitem">¶</a>`
 
         Return the ChunkMetaItem_ for `position_id`
 
 
-    **pop**\ (*slot*) -> ChunkMetaItem       :html:`<a id=#_metaindex-pop href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-pop">¶</a>`
+    **pop**\ (*slot*) -> ChunkMetaItem_       :html:`<a id=#_metaindex-pop href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-pop">¶</a>`
 
         The original pop method.
 
@@ -425,12 +425,12 @@ Components
         Overwritten when shadow mode is active.
 
 
-    **pop_by_slot**\ (*slot*) -> ChunkMetaItem       :html:`<a id=#_metaindex-pop_by_slot href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-pop_by_slot">¶</a>`
+    **pop_by_slot**\ (*slot*) -> ChunkMetaItem_       :html:`<a id=#_metaindex-pop_by_slot href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-pop_by_slot">¶</a>`
 
         The interface method to pop ChunkMetaItem_'s by the `slot`-number.
 
 
-    **pop_metaitem**\ (*position_id*) -> ChunkMetaItem       :html:`<a id=#_metaindex-pop_metaitem href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-pop_metaitem">¶</a>`
+    **pop_metaitem**\ (*position_id*) -> ChunkMetaItem_       :html:`<a id=#_metaindex-pop_metaitem href="./vtf-txb-_buffercomponents-swap#user-content-#_metaindex-pop_metaitem">¶</a>`
 
         The interface method to pop ChunkMetaItem_'s by the `position_id`.
 

@@ -169,7 +169,7 @@ Syntax tree derivatives
             
 
     | *@property*
-    | **globals**\ () -> HighlighterGlobals       :html:`<a id=#_highlighttreeadvanced-globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-globals">¶</a>`
+    | **globals**\ () -> HighlighterGlobals_       :html:`<a id=#_highlighttreeadvanced-globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-globals">¶</a>`
 
         The HighlighterGlobals_.
             
@@ -195,18 +195,18 @@ Syntax tree derivatives
         the ``root`` is the current ``HighlighterBranch``.
             
 
-    **purge_globals**\ () -> HighlighterGlobals       :html:`<a id=#_highlighttreeadvanced-purge_globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-purge_globals">¶</a>`
+    **purge_globals**\ () -> HighlighterGlobals_       :html:`<a id=#_highlighttreeadvanced-purge_globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-purge_globals">¶</a>`
     
         Reinitialize the current HighlighterGlobals_.
             
 
-    **purge_root**\ () -> HighlighterBranch       :html:`<a id=#_highlighttreeadvanced-purge_root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-purge_root">¶</a>`
+    **purge_root**\ () -> HighlighterBranch_       :html:`<a id=#_highlighttreeadvanced-purge_root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-purge_root">¶</a>`
     
         Reinitialize the current HighlighterBranch_.
             
 
     | *@property*
-    | **root**\ () -> HighlighterBranch       :html:`<a id=#_highlighttreeadvanced-root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-root">¶</a>`
+    | **root**\ () -> HighlighterBranch_       :html:`<a id=#_highlighttreeadvanced-root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeadvanced-root">¶</a>`
     
         The root-`HighlighterBranch`_.
             
@@ -231,7 +231,7 @@ Syntax tree derivatives
     
 
     | *@property*
-    | **globals**\ () -> HighlighterGlobals       :html:`<a id=#_highlighttreeregex-globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-globals">¶</a>`
+    | **globals**\ () -> HighlighterGlobals_       :html:`<a id=#_highlighttreeregex-globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-globals">¶</a>`
     
         The HighlighterGlobals_.
             
@@ -254,18 +254,18 @@ Syntax tree derivatives
         Raises AttributeError.
     
 
-    **purge_globals**\ () -> HighlighterGlobals       :html:`<a id=#_highlighttreeregex-purge_globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-purge_globals">¶</a>`
+    **purge_globals**\ () -> HighlighterGlobals_       :html:`<a id=#_highlighttreeregex-purge_globals href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-purge_globals">¶</a>`
     
         Reinitialize the current HighlighterGlobals_.
             
 
-    **purge_root**\ () -> _SyntaxBranch       :html:`<a id=#_highlighttreeregex-purge_root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-purge_root">¶</a>`
+    **purge_root**\ () -> `_SyntaxBranch`_       :html:`<a id=#_highlighttreeregex-purge_root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-purge_root">¶</a>`
     
         Raises AttributeError.
     
 
     | *@property*
-    | **root**\ () -> _SyntaxBranch       :html:`<a id=#_highlighttreeregex-root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-root">¶</a>`
+    | **root**\ () -> `_SyntaxBranch`_       :html:`<a id=#_highlighttreeregex-root href="./vtf-txb-display-highlightertree#user-content-#_highlighttreeregex-root">¶</a>`
     
         Raises AttributeError.
     

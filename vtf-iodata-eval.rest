@@ -10,7 +10,7 @@ eval
 ####
 
 
-eval.\ **Eval**\ (*x*) -> Char | Key | Mouse | Reply | Type[Char | Key | Mouse | Reply]       :html:`<a id=#eval href="./vtf-iodata-eval#user-content-#eval">¶</a>`
+eval.\ **Eval**\ (*x*) -> Char_ | Key_ | Mouse_ | Reply_ | Type[Char_ | Key_ | Mouse_ | Reply_]       :html:`<a id=#eval href="./vtf-iodata-eval#user-content-#eval">¶</a>`
 
     The central Eval function.
     Returns the input type or the object from a representational string.
@@ -31,3 +31,8 @@ eval.\ **Eval**\ (*x*) -> Char | Key | Mouse | Reply | Type[Char | Key | Mouse |
 :Version:           0.1
 :Author:            Adrian Hoefflin [srccircumflex]
 :Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+.. _Char: ./vtf-iodata-chars#user-content-#char
+.. _Key: ./vtf-iodata-keys#user-content-#key
+.. _Mouse: ./vtf-iodata-mouse#user-content-#mouse
+.. _Reply: ./vtf-iodata-replies#user-content-#reply

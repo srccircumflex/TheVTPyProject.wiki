@@ -68,7 +68,7 @@ globcursor
         Query the global x-position, set it to `new` before if flagged for change.
     
 
-    **goto_anchor**\ (*key*) -> ChunkLoad       :html:`<a id=#_globcursor-goto_anchor href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-goto_anchor">¶</a>`
+    **goto_anchor**\ (*key*) -> ChunkLoad_       :html:`<a id=#_globcursor-goto_anchor href="./vtf-txb-_buffercomponents-globcursor#user-content-#_globcursor-goto_anchor">¶</a>`
     
         Query the anchor with `key` and move the cursor there.
 
@@ -124,3 +124,4 @@ globcursor
 
 
 .. _\_LocalHistory: ./vtf-txb-_buffercomponents-localhistory
+.. _ChunkLoad: ./vtf-txb-_buffercomponents-items#user-content-#chunkload

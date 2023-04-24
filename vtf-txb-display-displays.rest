@@ -25,7 +25,7 @@ Final Display Types
 -------------------
 
 
-*class* displays.\ **DisplayBrowsable**\ (_DisplayBase)       :html:`<a id=#displaybrowsable href="./vtf-txb-display-displays#user-content-#displaybrowsable">¶</a>`
+*class* displays.\ **DisplayBrowsable**\ (`_DisplayBase`_)       :html:`<a id=#displaybrowsable href="./vtf-txb-display-displays#user-content-#displaybrowsable">¶</a>`
 
     The completed display type for browsable display of TextBuffer_ data.
 
@@ -89,9 +89,20 @@ Final Display Types
             )``
 
             >>> vis_overflow=("<", ">", "<<")
-    
 
-    **make_row_frame**\ (*row*, *vis_cursor*) -> RowFrameItem       :html:`<a id=#displaybrowsable-make_row_frame href="./vtf-txb-display-displays#user-content-#displaybrowsable-make_row_frame">¶</a>`
+        - `width_min_char`
+            This character is displayed multiplied by the remaining width if the minimum width
+            is not reached. The minimum width consists of the prompt lengths, the lapping and
+            the characters for the displayed overflow.
+
+    :html:`<a id=#displaybrowsable-attributes href="./vtf-txb-display-displays#user-content-#displaybrowsable-attributes">_¶</a>`
+
+    **x_minimum_size_undercut**: bool
+
+        The attribute is set to True if the minimum width is not reached.
+
+
+    **make_row_frame**\ (*row*, *vis_cursor*) -> RowFrameItem_       :html:`<a id=#displaybrowsable-make_row_frame href="./vtf-txb-display-displays#user-content-#displaybrowsable-make_row_frame">¶</a>`
 
         The characteristic row-framing method for completing `_DisplayBase`_.
 
@@ -101,7 +112,7 @@ Final Display Types
         Move the cursor in the TextBuffer_ by display part(s) on the x-axis.
             
 
-    *overload* **settings**\ (\*, *width=...*, *height=...*, *y_auto_scroll_distance=...*, *lapping=...*, *prompt_factory=...*, *promptl_len=...*, *promptr_len=...*, *vis_overflow=...*, *vis_marked=...*, *vis_end=...*, *vis_nb_end=...*, *visendpos=...*, *vis_cursor=...*, *vis_anchor=...*, *vis_cursor_row=...*, *highlighter=...*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *stdcurpos=...*, *i_rowitem_generator=...*, *i_display_generator=...*, *i_before_framing=...*) -> None       :html:`<a id=#displaybrowsable-settings href="./vtf-txb-display-displays#user-content-#displaybrowsable-settings">¶</a>`
+    *overload* **settings**\ (\*, *width=...*, *height=...*, *y_auto_scroll_distance=...*, *lapping=...*, *prompt_factory=...*, *promptl_len=...*, *promptr_len=...*, *vis_overflow=...*, *width_min_char=...*, *vis_marked=...*, *vis_end=...*, *vis_nb_end=...*, *visendpos=...*, *vis_cursor=...*, *vis_anchor=...*, *vis_cursor_row=...*, *highlighter=...*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *stdcurpos=...*, *i_rowitem_generator=...*, *i_display_generator=...*, *i_before_framing=...*) -> None       :html:`<a id=#displaybrowsable-settings href="./vtf-txb-display-displays#user-content-#displaybrowsable-settings">¶</a>`
 
     **settings**\ (\**\ *kwargs*) -> None       :html:`<a id=#displaybrowsable-settings href="./vtf-txb-display-displays#user-content-#displaybrowsable-settings">¶</a>`
     
@@ -109,7 +120,7 @@ Final Display Types
             
     
 
-*class* displays.\ **DisplayScrollable**\ (DisplayBrowsable)       :html:`<a id=#displayscrollable href="./vtf-txb-display-displays#user-content-#displayscrollable">¶</a>`
+*class* displays.\ **DisplayScrollable**\ (DisplayBrowsable_)       :html:`<a id=#displayscrollable href="./vtf-txb-display-displays#user-content-#displayscrollable">¶</a>`
 
     A derivative of the DisplayBrowsable_ to represent the display as scrolling text.
 
@@ -131,12 +142,12 @@ Final Display Types
     the visual text scrolling is triggered.
         
 
-    **make_row_frame**\ (*row*, *vis_cursor*) -> RowFrameItem       :html:`<a id=#displayscrollable-make_row_frame href="./vtf-txb-display-displays#user-content-#displayscrollable-make_row_frame">¶</a>`
+    **make_row_frame**\ (*row*, *vis_cursor*) -> RowFrameItem_       :html:`<a id=#displayscrollable-make_row_frame href="./vtf-txb-display-displays#user-content-#displayscrollable-make_row_frame">¶</a>`
     
         The characteristic row-framing method for completing `_DisplayBase`_.
 
 
-    *overload* **settings**\ (\*, *width=...*, *height=...*, *y_auto_scroll_distance=...*, *lapping=...*, *prompt_factory=...*, *promptl_len=...*, *promptr_len=...*, *vis_overflow=...*, *vis_marked=...*, *vis_end=...*, *vis_nb_end=...*, *visendpos=...*, *vis_cursor=...*, *vis_anchor=...*, *vis_cursor_row=...*, *highlighter=...*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *stdcurpos=...*, *i_rowitem_generator=...*, *i_display_generator=...*, *i_before_framing=...*) -> None       :html:`<a id=#displayscrollable-settings href="./vtf-txb-display-displays#user-content-#displayscrollable-settings">¶</a>`
+    *overload* **settings**\ (\*, *width=...*, *height=...*, *y_auto_scroll_distance=...*, *lapping=...*, *prompt_factory=...*, *promptl_len=...*, *promptr_len=...*, *vis_overflow=...*, *width_min_char=...*, *vis_marked=...*, *vis_end=...*, *vis_nb_end=...*, *visendpos=...*, *vis_cursor=...*, *vis_anchor=...*, *vis_cursor_row=...*, *highlighter=...*, *highlighted_rows_cache_max=...*, *highlighted_row_segments_max=...*, *vis_tab=...*, *stdcurpos=...*, *i_rowitem_generator=...*, *i_display_generator=...*, *i_before_framing=...*) -> None       :html:`<a id=#displayscrollable-settings href="./vtf-txb-display-displays#user-content-#displayscrollable-settings">¶</a>`
 
     **settings**\ (\**\ *kwargs*) -> None       :html:`<a id=#displayscrollable-settings href="./vtf-txb-display-displays#user-content-#displayscrollable-settings">¶</a>`
 
@@ -145,7 +156,7 @@ Final Display Types
     
 
 
-*class* displays.\ **DisplayStatic**\ (_DisplayBase)       :html:`<a id=#displaystatic href="./vtf-txb-display-displays#user-content-#displaystatic">¶</a>`
+*class* displays.\ **DisplayStatic**\ (`_DisplayBase`_)       :html:`<a id=#displaystatic href="./vtf-txb-display-displays#user-content-#displaystatic">¶</a>`
 
     The completed display type for the restricted bounding display of TextBuffer_ data.
     This display does not allow to limit the width of the visual representation of the data over this component.
@@ -160,7 +171,7 @@ Final Display Types
             >>> prompt_factory=lambda row: (EscSegment("%-4s║" % row.__row_num__), EscSegment("║%-4s" % (row.cursors.content if row.inrow() else "")))
 
 
-    **make_row_frame**\ (*row*, *vis_cursor*) -> RowFrameItem       :html:`<a id=#displaystatic-make_row_frame href="./vtf-txb-display-displays#user-content-#displaystatic-make_row_frame">¶</a>`
+    **make_row_frame**\ (*row*, *vis_cursor*) -> RowFrameItem_       :html:`<a id=#displaystatic-make_row_frame href="./vtf-txb-display-displays#user-content-#displaystatic-make_row_frame">¶</a>`
     
         The characteristic row-framing method for completing `_DisplayBase`_.
     
@@ -326,7 +337,9 @@ Display Base
 
         The range that can be reached by the cursor without screen scrolling, indicated as row numbers.
 
-    **current_display**: DisplayItem
+    **current_display**: DisplayItem_
+
+    **current_display_row**: DisplayRowItem_
 
     **current_row_num**: int
 
@@ -344,25 +357,109 @@ Display Base
 
     **y_auto_scroll_distance**: int
 
+    **y_minimum_size_undercut**: bool
+
+        The attribute is set to True if the height is set to <= 0.
+
+
+    *overload* **display_coord_target**\ (*vis_coord*, *quarter=""*, *quarter_focus=False*, *quarter_border_focus=False*, *column_rel_to_="display"*, *as_far=True*) -> DisplayCoordTarget_
+
+    *overload* **display_coord_target**\ (*vis_coord*, \*, *column_rel_to_="display"*, *as_far=True*) -> DisplayCoordTarget_
+
+    **display_coord_target**\ (*vis_coord*, *quarter=""*, *quarter_focus=False*, *quarter_border_focus=False*, *column_rel_to_="display"*, *as_far=True*) -> DisplayCoordTarget_       :html:`<a id=#_displaybase-display_coord_target href="./vtf-txb-display-displays#user-content-#_displaybase-display_coord_target">¶</a>`
+
+        Create a DisplayCoordTarget_ that points to the visual coordinate (`vis_coord`) in the display.
+
+        If `quarter` contains a cardinal direction, the coordinate in `vis_coord` of the associated axis is understood
+        as the distance to the shown buffer. `vis_coord` is formulated as ``(<x>, <y>)``.
+
+        Example:
+        If `area` is ``"E"``, the x coordinate is understood as the distance to the left edge of the
+        shown area; the y coordinate then describes an actual row number of the displayed area.
+        If `area` is ``"NO"``, both the x and the y coordinate are understood as a distance specification.
+
+        If a cardinal direction is set (`quarter`), the parameters `quarter_focus` and `quarter_border_focus` are
+        evaluated:
+        If `quarter_focus` is True, only the axis(es) of `vis_coord` that belongs to the cardinal direction is
+        evaluated and the current position of the remaining axis is kept.
+        If `quarter_border_focus` is True, before the evaluation of `quarter_focus` the DisplayCoordTarget is
+        calculated starting from the edge on the side of the cardinal direction of the display.
+
+        Example:
+
+        >>>        ┌─<Widget>──────┐
+        ... <row0> │               │
+        ... <row1> │            █  │   # Cursor (x = 12, y = 1)
+        ... <row2> │               │
+        ... <row3> │               │
+        ...        └───────────────┘
+        >>> display_coord_target(vis_coord=(2, 1), quarter="S", quarter_focus=True, quarter_border_focus=True)
+        ...        ┌─<Widget>──────┐
+        ... <row1> │               │
+        ... <row2> │               │
+        ... <row3> │               │
+        ... <row4> │            █  │   # Cursor (x = 12, y = 4)
+        ...        └───────────────┘
+
+        By default, DisplayCoordTarget is calculated in conjunction with the visual coordinate (`vis_coord`) starting
+        from the visual display (`column_rel_to_`\ ``="display"``). If this parameter is set to ``origin``, the
+        coordinates are calculated from the original position.
+
+        Example:
+
+        >>>        ┌─<Widget>──────┐
+        ... <row0> │0123456789ABCD>│
+        ... <row1> │<CDEFGHIJKL█NO>│   # Cursor (x = 22, y = 1)
+        ... <row2> │0123456789ABCD>│
+        ... <row3> │0123456789ABCD>│
+        ...        └───────────────┘
+        >>> display_coord_target(vis_coord=(2, 2), column_rel_to_="origin")
+        ...        ┌─<Widget>──────┐
+        ... <row0> │0123456789ABCD>│
+        ... <row1> │0123456789ABCD>│
+        ... <row2> │<CDEFGHIJKLMN█>│   # Cursor (x = 24, y = 2)
+        ... <row3> │0123456789ABCD>│
+        ...        └───────────────┘
+        >>> display_coord_target(vis_coord=(2, 1), column_rel_to_="display")
+        ...        ┌─<Widget>──────┐
+        ... <row0> │0123456789ABCD>│
+        ... <row1> │01█3456789ABCD>│   # Cursor (x = 2, y = 1)
+        ... <row2> │0123456789ABCD>│
+        ... <row3> │0123456789ABCD>│
+        ...        └───────────────┘
+
+        If a visual coordinate cannot be reached due to the data in the buffer, the closest possible point in the data
+        is selected by default. If the parameter `as_far` is set to False, an error is raised instead.
+
+
+    **display_coord_target_border**\ (*quarter*) -> DisplayCoordTarget_       :html:`<a id=#_displaybase-display_coord_target_border href="./vtf-txb-display-displays#user-content-#_displaybase-display_coord_target_border">¶</a>`
+
+        Create a DisplayCoordTarget_ that points to the edge of a display.
+
+
+    **display_coord_target_by_vrt**\ (*vrt*, *quarter_focus=False*, *quarter_border_focus=False*, *column_rel_to_="display"*, *as_far=True*) -> DisplayCoordTarget_       :html:`<a id=#_displaybase-display_coord_target_by_vrt href="./vtf-txb-display-displays#user-content-#_displaybase-display_coord_target_by_vrt">¶</a>`
+
+        Shortcut method to method display_coord_target_ for processing VisualRealTarget_.
+
 
     **get_next_y_by_hint**\ (*hint*) -> None       :html:`<a id=#_displaybase-get_next_y_by_hint href="./vtf-txb-display-displays#user-content-#_displaybase-get_next_y_by_hint">¶</a>`
 
         Determine the next rows to be displayed with a `hint`.
         Move the range of displayed rows until the current cursor position is located ``"central"`` in the
         display or is at the nearest ``"border"`` of the display. Remove the `hint` when ``None`` is passed.
-            
 
-    **get_y_rows**\ () -> list[_Row]       :html:`<a id=#_displaybase-get_y_rows href="./vtf-txb-display-displays#user-content-#_displaybase-get_y_rows">¶</a>`
+
+    **get_y_rows**\ () -> list[`_Row`_]       :html:`<a id=#_displaybase-get_y_rows href="./vtf-txb-display-displays#user-content-#_displaybase-get_y_rows">¶</a>`
     
         Determine the `_Row`_'s to be displayed.
             
 
-    **make_display**\ () -> DisplayItem       :html:`<a id=#_displaybase-make_display href="./vtf-txb-display-displays#user-content-#_displaybase-make_display">¶</a>`
+    **make_display**\ () -> DisplayItem_       :html:`<a id=#_displaybase-make_display href="./vtf-txb-display-displays#user-content-#_displaybase-make_display">¶</a>`
     
         Summarize the display rows and set the cursor x/y-position relative to the displayed area.
             
 
-    **make_display_by_cursors**\ (*inrow_cursor*, *other_cursors*) -> DisplayItem       :html:`<a id=#_displaybase-make_display_by_cursors href="./vtf-txb-display-displays#user-content-#_displaybase-make_display_by_cursors">¶</a>`
+    **make_display_by_cursors**\ (*inrow_cursor*, *other_cursors*) -> DisplayItem_       :html:`<a id=#_displaybase-make_display_by_cursors href="./vtf-txb-display-displays#user-content-#_displaybase-make_display_by_cursors">¶</a>`
 
         Summarize, using the cursor position in the current row and an executable object that returns the cursor
         position for the remaining rows, the display rows and set the x/y position of the cursor relative to the
@@ -370,19 +467,19 @@ Display Base
             
 
     | *@abstractmethod*
-    | **make_row_frame**\ (*__row*, *vis_cursor*) -> RowFrameItem       :html:`<a id=#_displaybase-make_row_frame href="./vtf-txb-display-displays#user-content-#_displaybase-make_row_frame">¶</a>`
+    | **make_row_frame**\ (*__row*, *vis_cursor*) -> RowFrameItem_       :html:`<a id=#_displaybase-make_row_frame href="./vtf-txb-display-displays#user-content-#_displaybase-make_row_frame">¶</a>`
     
         The characteristic framing for the display type.
             
 
-    **make_visual_row_frame**\ (*row*, *inrow_cursor*, *other_cursors*, *default_item*, *markings*, *anchors*, *new_markings=True*, *new_anchors=True*, *new_tabs=True*) -> VisRowItem       :html:`<a id=#_displaybase-make_visual_row_frame href="./vtf-txb-display-displays#user-content-#_displaybase-make_visual_row_frame">¶</a>`
+    **make_visual_row_frame**\ (*row*, *inrow_cursor*, *other_cursors*, *default_item*, *markings*, *anchors*, *new_markings=True*, *new_anchors=True*, *new_tabs=True*) -> VisRowItem_       :html:`<a id=#_displaybase-make_visual_row_frame href="./vtf-txb-display-displays#user-content-#_displaybase-make_visual_row_frame">¶</a>`
 
         Calibrate the coordinates of tabs, markers and cursor anchors for a `row`.
         The method can be used to overwrite an existing VisRowItem_, this is passed as `default_item`;
         the arguments `new_markings`, `new_anchors` and `new_tabs` specify which attributes are to be overwritten.
             
 
-    **scroll**\ (\*, *z_y=None*, *z_x=None*, *mark=False*) -> ChunkLoad | bool       :html:`<a id=#_displaybase-scroll href="./vtf-txb-display-displays#user-content-#_displaybase-scroll">¶</a>`
+    **scroll**\ (\*, *z_y=None*, *z_x=None*, *mark=False*) -> ChunkLoad_ | bool       :html:`<a id=#_displaybase-scroll href="./vtf-txb-display-displays#user-content-#_displaybase-scroll">¶</a>`
 
         Scroll the displayed rows along the y-axis or x-axis and move the cursor in the TextBuffer_
         when it is at the border of the automatic scroll area.
@@ -392,7 +489,7 @@ Display Base
     | **scroll_x**\ (*z*, *mark*) -> bool       :html:`<a id=#_displaybase-scroll_x href="./vtf-txb-display-displays#user-content-#_displaybase-scroll_x">¶</a>`
     
 
-    **scroll_y**\ (*z*, *mark*) -> ChunkLoad | bool       :html:`<a id=#_displaybase-scroll_y href="./vtf-txb-display-displays#user-content-#_displaybase-scroll_y">¶</a>`
+    **scroll_y**\ (*z*, *mark*) -> ChunkLoad_ | bool       :html:`<a id=#_displaybase-scroll_y href="./vtf-txb-display-displays#user-content-#_displaybase-scroll_y">¶</a>`
     
         Scroll the displayed rows along the y-axis and move the cursor in the TextBuffer_
         when it is at the border of the automatic scroll area.
@@ -430,3 +527,8 @@ Display Base
 .. _DisplayBrowsable: ./vtf-txb-display-displays#user-content-#displaybrowsable
 .. _DisplayScrollable: ./vtf-txb-display-displays#user-content-#displayscrollable
 .. _DisplayStatic: ./vtf-txb-display-displays#user-content-#displaystatic
+
+.. _ChunkLoad: ./vtf-txb-_buffercomponents-items#user-content-#chunkload
+.. _DisplayCoordTarget: ./vtf-txb-display-items#user-content-#displaycoordtarget
+.. _display_coord_target: ./vtf-txb-display-displays#user-content-#_displaybase-display_coord_target
+.. _VisualRealTarget: ./vtf-video-items#user-content-#visualrealtarget

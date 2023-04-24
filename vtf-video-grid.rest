@@ -1,0 +1,465 @@
+
+.. role:: html(raw)
+   :format: html
+
+`↑ vtf-video`_
+
+.. _↑ vtf-video: ./vtf-video
+
+
+grid
+####
+
+The module contains objects for arranging cells in the window.
+The main object is Grid_, which serves as a container for Cell_'s.
+
+The objects are intended as parent classes or as an independent construct for widget management.
+
+
+Module contents
+***************
+
+
+*class* grid.\ **Cell**\        :html:`<a id=#cell href="./vtf-video-grid#user-content-#cell">¶</a>`
+
+    This cell object is processed by the Grid_ and contains various size and coordinate information.
+
+    Methods ``get_cursor_position``, ``get_display`` and ``resize`` are declared as abstract methods for inheritance
+    to a widget object, but are functional in this form.
+
+    When initializing, the `master_grid` must be passed (, this itself can be subject to a master grid). Optionally the
+    default character can be defined via `null_char` (default is ``<NBSP>``), this will be used as filler if the method
+    ``get_display`` does not return enough lines. A framing can be defined by an FramePadding_ object and
+    passed to `frame`.
+        
+
+    **__id__**: int
+
+    **__x_columns__**: set[int, ...]
+
+    **__y_rows__**: set[int, ...]
+
+    **_cursor_position_in_cell**: Callable[[], tuple[int, int]]
+
+    **_cursor_position_in_grid**: Callable[[], tuple[int, int]]
+
+    **_cursor_position_in_window**: Callable[[], tuple[int, int]]
+
+    **boundary_cells**: dict[Literal["N", "O", "S", "E"], tuple[Cell | NullCell, ...]]
+
+    **cell_anchor**: tuple[int, int]
+
+    **cell_area_in_grid**: tuple[tuple[int, int], tuple[int, int]]
+
+    **cell_area_in_window**: tuple[tuple[int, int], tuple[int, int]]
+
+    **cell_display_lines**: list[str]
+
+    **cell_size**: tuple[int, int]
+
+    **cursor_position_in_widget**: tuple[int, int]
+
+    **frame**: FramePadding
+
+    **master_grid**: Grid
+
+    **null_char**: str
+
+    **widget_anchor**: tuple[int, int]
+
+    **widget_area_in_cell**: tuple[tuple[int, int], tuple[int, int]]
+
+    **widget_area_in_grid**: tuple[tuple[int, int], tuple[int, int]]
+
+    **widget_area_in_window**: tuple[tuple[int, int], tuple[int, int]]
+
+    **widget_size**: tuple[int, int]
+
+
+    | *@property*
+    | **cursor_position_in_cell**\ () -> tuple[int, int]       :html:`<a id=#cell-cursor_position_in_cell href="./vtf-video-grid#user-content-#cell-cursor_position_in_cell">¶</a>`
+
+
+    | *@property*
+    | **cursor_position_in_grid**\ () -> tuple[int, int]       :html:`<a id=#cell-cursor_position_in_grid href="./vtf-video-grid#user-content-#cell-cursor_position_in_grid">¶</a>`
+
+
+    | *@property*
+    | **cursor_position_in_window**\ () -> tuple[int, int]       :html:`<a id=#cell-cursor_position_in_window href="./vtf-video-grid#user-content-#cell-cursor_position_in_window">¶</a>`
+
+
+    | *@property*
+    | **main_grid**\ () -> Grid_       :html:`<a id=#cell-main_grid href="./vtf-video-grid#user-content-#cell-main_grid">¶</a>`
+
+        The topmost grid object.
+
+        :raises:
+            - AttributeError: when this value is accessed from the topmost grid object.
+
+
+    **__init__**\ (*master_grid*, *null_char="\u00a0"*, *frame=None*)       :html:`<a id=#cell-__init__ href="./vtf-video-grid#user-content-#cell-__init__">¶</a>`
+
+
+    **__repr__**\ () -> str       :html:`<a id=#cell-__repr__ href="./vtf-video-grid#user-content-#cell-__repr__">¶</a>`
+
+
+    **cursor_to_position**\ (*stream=stdout*) -> TextIO       :html:`<a id=#cell-cursor_to_position href="./vtf-video-grid#user-content-#cell-cursor_to_position">¶</a>`
+    
+        Create an escape sequence for cursor positioning (CursorNavigate_) based on the cursor coordinate
+        in the window and write it to the `stream`.
+
+
+    | *@abstractmethod*
+    | **get_cursor_position**\ () -> tuple[int, int]       :html:`<a id=#cell-get_cursor_position href="./vtf-video-grid#user-content-#cell-get_cursor_position">¶</a>`
+    
+        Return the cursor position in the widget. (Is queried by method ``new_cursor``)
+
+
+    | *@abstractmethod*
+    | **get_display**\ () -> list[SupportsString]       :html:`<a id=#cell-get_display href="./vtf-video-grid#user-content-#cell-get_display">¶</a>`
+    
+        Return the display of the widget. (Is queried by method ``new_display``)
+
+
+    **grid**\ (*row*, *column*, *row_span=0*, *column_span=0*) -> None       :html:`<a id=#cell-grid href="./vtf-video-grid#user-content-#cell-grid">¶</a>`
+
+        Place the cell at `row`/`column` in the master Grid_. Span n rows down/n columns to the right.
+    
+        (Shortcut method to the master grid)
+            
+
+    **new_cursor**\ () -> None       :html:`<a id=#cell-new_cursor href="./vtf-video-grid#user-content-#cell-new_cursor">¶</a>`
+
+        Query the cursor position in the widget and store the calculated positions relative to different
+        reference points.
+            
+
+    **new_display**\ () -> None       :html:`<a id=#cell-new_display href="./vtf-video-grid#user-content-#cell-new_display">¶</a>`
+    
+        Query the widget's display; build and save the cell's display.
+            
+
+    **new_visual**\ () -> None       :html:`<a id=#cell-new_visual href="./vtf-video-grid#user-content-#cell-new_visual">¶</a>`
+
+        Query the cursor position and display of the widget, build and store the cell display,
+        calculate and store the cursor coordinates.
+            
+
+    **print**\ (*stream=stdout*) -> TextIO       :html:`<a id=#cell-print href="./vtf-video-grid#user-content-#cell-print">¶</a>`
+    
+        Move the cursor to the cell anchor in the window by writing an escape sequence (:class:`CursorNavigate`)
+        to `stream` and write the cell display to the `stream`.
+            
+
+    **print_to_anchor**\ (*x*, *y*, *stream=stdout*) -> TextIO       :html:`<a id=#cell-print_to_anchor href="./vtf-video-grid#user-content-#cell-print_to_anchor">¶</a>`
+    
+        Move the cursor to the `x`/`y`-coordinate in the window by writing an escape sequence (:class:`CursorNavigate`)
+        to `stream` and write the cell display to the `stream`.
+
+
+    | *@abstractmethod*
+    | **resize**\ (*size*) -> None       :html:`<a id=#cell-resize href="./vtf-video-grid#user-content-#cell-resize">¶</a>`
+    
+        This method is executed within the resizing by the master grid with the cell size minus the space for an
+        eventual frame.
+            
+
+    **visualisation**\ (*stream=stdout*) -> TextIO       :html:`<a id=#cell-visualisation href="./vtf-video-grid#user-content-#cell-visualisation">¶</a>`
+    
+        Move the cursor to the cell anchor in the window by writing an escape sequence (:class:`CursorNavigate`)
+        to `stream` and write the cell display to the `stream`. Then place the cursor in the window to the stored
+        position in the widget in the same way.
+            
+
+
+*class* grid.\ **Grid**\        :html:`<a id=#grid href="./vtf-video-grid#user-content-#grid">¶</a>`
+
+    This object is used to create a grid that processes the Cell_ objects. Grid is itself a derivative of the
+    cell object, so it can also be passed to a parent grid object as a cell entry.
+
+    >>> ggggggggggggg<Grid 3 x 2>ggggggggggggggggggggggggggggggggggg
+    ... g                       ggg<Grid 2 x 1>gggg                g
+    ... g   <Cell>              g        │        g    <Cell>      g
+    ... g   row: 0              g        │        g    row: 0      g
+    ... g   column: 0           g        │        g    column: 2   g
+    ... g                       g        │        g                g
+    ... g———————————————————————ggggggggggggggggggg————————————————g
+    ... g   <Cell>                                                 g
+    ... g   row: 1  column: 0  column_span: 3                      g
+    ... g                                                          g
+    ... gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+
+    For initalization, the first cell at the top left of the grid is defined by the GeoCalculator_ objects
+    passed to `column0_geo_calc` and `row0_geo_calc`.
+    If the grid object is subordinate to a parent (as <Grid 2 x 1> above), the `master_grid` must be passed
+    (is ``None`` in the main grid).
+    The stadard character used for free spaces can be changed via `null_cell` (``<NBSP>`` by default).
+    As in the cell object, a FramePadding_ can optionally be passed to parameter `frame`.
+    The parameter `trace_vistarg` specifies whether the translation of visual coordinates in this grid is
+    continued and the VisualTarget_ object is extended or terminated with this cell.
+
+    The grid can be expanded or edited using the ``add_row``, ``add_column``, ``remove_row`` and ``remove_column``
+    methods. The height of a row or width of a column is determined by GeoCalculator_ objects, these are
+    stored in the grid per axis in a priority list. When the size is changed, the ``GeoCalculator`` objects from the
+    priority list are executed one after the other.
+    Cell objects are assigned or removed via the ``place_cell``, ``erase_cell``, ``erase_row`` and
+    ``erase_column`` methods.
+
+    If the grid layout or cell entries are changed, the ``make_grid`` method and then ``resize`` must always be
+    executed. Tip: If subordinate grids are changed, always execute the ``make_grid`` method of this grid and execute
+    the size assignment via the ``resize`` method of the main grid object.
+    If the size of the cell was assigned for the first time via the ``resize`` method, the grid object can be used
+    as an context manager for this.
+
+    >>> with grid as g:
+    ...     # changes in runtime
+    ...     g.add_column(...
+    ...     g.place_cell(...
+    ...     ...
+
+    Methods ``print``, ``new_cursor``/``new_display``/``new_visual`` recursively execute the same
+    in all child cells (and grids). Tip: after finishing the creation or editing or after resizing the main grid
+    execute its method ``new_visual`` and ``print``, within the main loop of the program then execute only the
+    ``print``, ``new_cursor``/``new_display``/``new_visual`` methods of the changed cells.
+        
+
+    **cells**: set[Cell | NullCell | Grid]
+
+    **x_axis_geos**: list[GeoCalculator]
+
+    **x_axis_geos_priolist**: list[GeoCalculator]
+
+    **y_axis_geos**: list[GeoCalculator]
+
+    **y_axis_geos_priolist**: list[GeoCalculator]
+
+
+    **__enter__**\ () -> Grid       :html:`<a id=#grid-__enter__ href="./vtf-video-grid#user-content-#grid-__enter__">¶</a>`
+
+
+    **__exit__**\ (*exc_type*, *exc_val*, *exc_tb*) -> None       :html:`<a id=#grid-__exit__ href="./vtf-video-grid#user-content-#grid-__exit__">¶</a>`
+
+
+    **__getitem__**\ (*item*) -> list[Cell_ | NullCell_ | Grid_]       :html:`<a id=#grid-__getitem__ href="./vtf-video-grid#user-content-#grid-__getitem__">¶</a>`
+
+
+    **__init__**\ (*column0_geo_calc*, *row0_geo_calc*, *master_grid=None*, *null_char="\u00a0"*, *frame=None*, *trace_vistarg=True*)       :html:`<a id=#grid-__init__ href="./vtf-video-grid#user-content-#grid-__init__">¶</a>`
+
+
+    **__iter__**\ () -> Iterator[list[Cell_ | NullCell_ | Grid_]]       :html:`<a id=#grid-__iter__ href="./vtf-video-grid#user-content-#grid-__iter__">¶</a>`
+    
+
+    **__len__**\ () -> int       :html:`<a id=#grid-__len__ href="./vtf-video-grid#user-content-#grid-__len__">¶</a>`
+    
+
+    **__repr__**\ () -> str       :html:`<a id=#grid-__repr__ href="./vtf-video-grid#user-content-#grid-__repr__">¶</a>`
+    
+
+    **__setitem__**\ (*key*, *value*)       :html:`<a id=#grid-__setitem__ href="./vtf-video-grid#user-content-#grid-__setitem__">¶</a>`
+    
+
+    *overload* **add_column**\ (*geo_calc*, \*, *grid_insert_index=None*, *prio_insert_index=None*) -> None       :html:`<a id=#grid-add_column href="./vtf-video-grid#user-content-#grid-add_column">¶</a>`
+    
+    *overload* **add_column**\ (*geo_calc*, \*, *grid_replace_index=None*, *prio_insert_index=None*) -> None       :html:`<a id=#grid-add_column href="./vtf-video-grid#user-content-#grid-add_column">¶</a>`
+    
+    **add_column**\ (*geo_calc*, \*, *grid_insert_index=None*, *grid_replace_index=None*, *prio_insert_index=None*) -> None       :html:`<a id=#grid-add_column href="./vtf-video-grid#user-content-#grid-add_column">¶</a>`
+    
+        Add a column to the grid.
+        By default, the column is appended on the right side of the grid and the GeoCalculator_ to the
+        priority list.
+        To exchange a column definition the column index must be passed over `grid_replace_index`.
+        If the column is to be placed at a specific position in the grid, the column index must be passed to
+        `grid_insert_index`.
+        If `prio_insert_index` is defined, the ``GeoCalculator`` is placed at this position in the priority list.
+        Info: the ``GeoCalculator`` passed at initialization are always at position 0 in the priority list.
+            
+
+    *overload* **add_row**\ (*geo_calc*, \*, *grid_insert_index=None*, *prio_insert_index=None*) -> None       :html:`<a id=#grid-add_row href="./vtf-video-grid#user-content-#grid-add_row">¶</a>`
+
+    *overload* **add_row**\ (*geo_calc*, \*, *grid_replace_index=None*, *prio_insert_index=None*) -> None       :html:`<a id=#grid-add_row href="./vtf-video-grid#user-content-#grid-add_row">¶</a>`
+    
+    **add_row**\ (*geo_calc*, \*, *grid_insert_index=None*, *grid_replace_index=None*, *prio_insert_index=None*) -> None       :html:`<a id=#grid-add_row href="./vtf-video-grid#user-content-#grid-add_row">¶</a>`
+    
+        Add a row to the grid.
+        By default, the row is appended below the grid and the :class:`GeoCalculator` to the priority list.
+        To exchange a row definition the row index must be passed over `grid_replace_index`.
+        If the row is to be placed at a specific position in the grid, the row index must be passed to
+        `grid_insert_index`.
+        If `prio_insert_index` is defined, the ``GeoCalculator`` is placed at this position in the priority list.
+        Info: the ``GeoCalculator`` passed at initialization are always at position 0 in the priority list.
+            
+
+    *overload* **erase_cell**\ (*cell*) -> None       :html:`<a id=#grid-erase_cell href="./vtf-video-grid#user-content-#grid-erase_cell">¶</a>`
+
+    *overload* **erase_cell**\ (*cell*) -> None       :html:`<a id=#grid-erase_cell href="./vtf-video-grid#user-content-#grid-erase_cell">¶</a>`
+
+    *overload* **erase_cell**\ (*cell*, *partial_orient*) -> None       :html:`<a id=#grid-erase_cell href="./vtf-video-grid#user-content-#grid-erase_cell">¶</a>`
+
+    **erase_cell**\ (*cell*, *partial_orient=None*) -> None       :html:`<a id=#grid-erase_cell href="./vtf-video-grid#user-content-#grid-erase_cell">¶</a>`
+    
+        Erase `cell` entry in the grid.
+        The `cell` can be specified as a Cell object or ``(row, column)`` tuple.
+        If `partial_orient` is defined the `cell` must be defined as ``(row, column)`` coordinate, starting from this
+        coordinate all cell entries in direction(s) of `partial_orient`, including the coordinate, will be erased.
+
+        >>> erase_cell((2, 3))
+        ...     |col0     |col1     |col2     |col3     |col4    |
+        ...     ┌─────────┬─────────┬───────────────────┬────────┐
+        ... row0│         │         │                   │        │
+        ... ____├─────────┼─────────┼─────────┬─────────┼────────│
+        ... row1│         │         │         │         │        │
+        ... ____│         │─────────┼─────────┴─────────┴────────│
+        ... row2│         │         │ XXXXXXXXXXXXXXXXXXXXXXXXXX │
+        ... ____│         │─────────┼─────────┬─────────┬────────│
+        ... row3│         │         │         │         │        │
+        ...     └─────────┴─────────┴─────────┴─────────┴────────┘
+        >>> erase_cell((2, 3), partial_orient="O")
+        ...     |col0     |col1     |col2     |col3     |col4    |
+        ...     ┌─────────┬─────────┬───────────────────┬────────┐
+        ... row0│         │         │           XXXXXXX │ XXXXXX │
+        ... ____├─────────┼─────────┼─────────┬─────────┼────────│
+        ... row1│         │         │         │ XXXXXXX │ XXXXXX │
+        ... ____│         │─────────┼─────────┴─────────┴────────│
+        ... row2│         │         │          XXXXXXXXXXXXXXXXX │
+        ... ____│         │─────────┼─────────┬─────────┬────────│
+        ... row3│         │         │         │ XXXXXXX │ XXXXXX │
+        ...     └─────────┴─────────┴─────────┴─────────┴────────┘
+        >>> erase_cell((2, 3), partial_orient="SO")
+        ...     |col0     |col1     |col2     |col3     |col4    |
+        ...     ┌─────────┬─────────┬───────────────────┬────────┐
+        ... row0│         │         │           XXXXXXX │ XXXXXX │
+        ... ____├─────────┼─────────┼─────────┬─────────┼────────│
+        ... row1│         │         │         │ XXXXXXX │ XXXXXX │
+        ... ____│         │─────────┼─────────┴─────────┴────────│
+        ... row2│ XXXXXXX │ XXXXXXX │ XXXXXXXXXXXXXXXXXXXXXXXXXX │
+        ... ____│ XXXXXXX │─────────┼─────────┬─────────┬────────│
+        ... row3│ XXXXXXX │ XXXXXXX │ XXXXXXX │ XXXXXXX │ XXXXXX │
+        ...     └─────────┴─────────┴─────────┴─────────┴────────┘
+            
+
+    **erase_column**\ (*i*) -> None       :html:`<a id=#grid-erase_column href="./vtf-video-grid#user-content-#grid-erase_column">¶</a>`
+
+        Erase all cell entries in column `i`.
+
+        :raises:
+            - GridConfigurationError: Erasing the column would split a cell.
+            
+
+    **erase_row**\ (*i*) -> None       :html:`<a id=#grid-erase_row href="./vtf-video-grid#user-content-#grid-erase_row">¶</a>`
+    
+        Erase all cell entries in row `i`.
+
+        :raises:
+            - GridConfigurationError: Erasing the row would split a cell.
+
+
+    **get_cell**\ (*row*, *column*) -> Cell_ | NullCell_ | Grid_       :html:`<a id=#grid-get_cell href="./vtf-video-grid#user-content-#grid-get_cell">¶</a>`
+
+
+    **get_visualtarget**\ (*x*, *y*) -> VisualTarget_       :html:`<a id=#grid-get_visualtarget href="./vtf-video-grid#user-content-#grid-get_visualtarget">¶</a>`
+    
+        Translates a character coordinate within the main grid to VisualTarget_.
+
+        Attention if the coordinates of a Mouse_ object are passed; this starts at 1 instead of 0.
+
+        :raises:
+            - IndexError: Coordinate of an axis not within the grid axis.
+
+
+    **make_grid**\ () -> None       :html:`<a id=#grid-make_grid href="./vtf-video-grid#user-content-#grid-make_grid">¶</a>`
+
+        Assign the GeoCalculator_ to the Cell_'s in the grid, store all cells in the grid unsorted
+        under attribute ``cells`` and set the ``boundary_cells`` attribute in the cells.
+
+
+    **new_cursor**\ () -> None       :html:`<a id=#grid-new_cursor href="./vtf-video-grid#user-content-#grid-new_cursor">¶</a>`
+
+        Query the cursor position in the widget of the grid and of all child cells and store the calculated positions
+        relative to different reference points.
+            
+
+    **new_display**\ () -> None       :html:`<a id=#grid-new_display href="./vtf-video-grid#user-content-#grid-new_display">¶</a>`
+
+        Query the widget display of the grid and of all child cells; build and save the cells displays.
+
+
+    **new_visual**\ () -> None       :html:`<a id=#grid-new_visual href="./vtf-video-grid#user-content-#grid-new_visual">¶</a>`
+
+        Query the cursor position and display of the widget of the grid and of all child cells, build and store the
+        cells displays, calculate and store the cursor coordinates.
+
+
+    **place_cell**\ (*cell*, *row*, *column*, *row_span=0*, *column_span=0*) -> None       :html:`<a id=#grid-place_cell href="./vtf-video-grid#user-content-#grid-place_cell">¶</a>`
+
+        Sets a cell object in place of `row`/`column` in the grid.
+        A span of multiple rows or columns is specified via `row_span`/`column_span` (1 is equal to 0).
+
+        :raises:
+            - GridConfigurationError: Cell place occupied.
+            
+
+    **print**\ (*stream=stdout*) -> TextIO       :html:`<a id=#grid-print href="./vtf-video-grid#user-content-#grid-print">¶</a>`
+    
+        Move the cursor to the grid anchor in the window by writing an escape sequence (CursorNavigate_)
+        to `stream` and write the grid display and the display of all child cells to the `stream`.
+            
+
+    **remove_column**\ (*i*) -> None       :html:`<a id=#grid-remove_column href="./vtf-video-grid#user-content-#grid-remove_column">¶</a>`
+
+        Remove the column on x-axis index `i`.
+
+        :raises:
+            - GridConfigurationError: The last remaining column cannot be removed.
+            
+
+    **remove_row**\ (*i*) -> None       :html:`<a id=#grid-remove_row href="./vtf-video-grid#user-content-#grid-remove_row">¶</a>`
+    
+        Remove the row on y-axis index `i`.
+
+        :raises:
+            - GridConfigurationError: The last remaining row cannot be removed.
+            
+
+    **resize**\ (*size*) -> None       :html:`<a id=#grid-resize href="./vtf-video-grid#user-content-#grid-resize">¶</a>`
+    
+        Set the size and coordinates of the grid and all child cells (and grids).
+
+        :raises:
+            - GeometrieError: The sum of calculated sizes of an axis exceeds the available space
+              (Incorrect composition of GeoCalculator's of an axis).
+            
+
+
+*class* grid.\ **NullCell**\        :html:`<a id=#nullcell href="./vtf-video-grid#user-content-#nullcell">¶</a>`
+
+    This cell object is created and assigned by the Grid_ as a placeholder.
+    The visual representation of the cell consists entirely of the `null_char` defined in the grid.
+    ``bool(<nullcell>)`` always returns ``False``.
+        
+
+    **__bool__**\ () -> bool       :html:`<a id=#nullcell-__bool__ href="./vtf-video-grid#user-content-#nullcell-__bool__">¶</a>`
+    
+        Returns ``False``
+    
+
+    **__init__**\ (*master_grid*, *null_char*)       :html:`<a id=#nullcell-__init__ href="./vtf-video-grid#user-content-#nullcell-__init__">¶</a>`
+
+    
+
+
+****
+
+:Date:              23 Apr 2023
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _Grid: ./vtf-video-grid#user-content-#grid
+.. _Cell: ./vtf-video-grid#user-content-#cell
+.. _GeoCalculator: ./vtf-video-geocalc#user-content-#geocalculator
+.. _CursorNavigate: ./vtf-iodata-cursor#user-content-#cursornavigate
+.. _FramePadding: ./vtf-video-frame#user-content-#framepadding
+.. _Mouse: ./vtf-iodata-mouse#user-content-#mouse
+.. _NullCell: ./vtf-video-grid#user-content-#nullcell
+.. _VisualTarget: ./vtf-video-items#user-content-#visualtarget

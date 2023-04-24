@@ -1,0 +1,33 @@
+
+.. role:: html(raw)
+   :format: html
+
+`↑ vtf-video`_
+
+.. _↑ vtf-video: ./vtf-video
+
+
+exceptions
+##########
+
+
+*class* exceptions.\ **GeometrieError**\ (Exception)       :html:`<a id=#geometrieerror href="./vtf-video-exceptions#user-content-#geometrieerror">¶</a>`
+
+        Used for size configuration errors.
+        
+
+*class* exceptions.\ **GridConfigurationError**\ (GeometrieError)       :html:`<a id=#gridconfigurationerror href="./vtf-video-exceptions#user-content-#gridconfigurationerror">¶</a>`
+
+        Used for higher-level configuration errors in the Grid_.
+        
+
+
+****
+
+:Date:              23 Apr 2023
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+:Doc-Generator:     "pyiStructure-RSTGenerator" <prototype>
+
+
+.. _Grid: ./vtf-video-grid#user-content-#grid

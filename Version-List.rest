@@ -5,20 +5,90 @@ Version List
 ############
 
 
+[v] 2023.04.24-3 (Video)
+========================
+
+Module package ``video`` added. The package contains:
+
+    - Objects for basic handling of widget arrangements in the window.
+    - Mouse support interfaces.
+    - Output management.
+
+- |_i_vtframework|_
+
+    - |_i_vtframework.video|_
+
+
+
+[v] 2023.04.24-2 (PROPERTY CHANGES)
+===================================
+
+RowFrameItem contains four more fields:
+
+    - textbuffer.display.items.\ RowFrameItem_
+
+        - len_l_prompts
+        - len_r_prompts
+        - content_width
+        - part_id
+
+``(EscSegment | EscContainer).(__iter__ | __reversed__)`` behaves like ``str.(__iter__ | __reversed__)``,
+considering the fields of the escape sequences and creating an EscSegment for each printable character.
+
+EscSegment and EscContainer now supports ``join``.
+
+    - iodata.esccontainer.\ EscSegment_
+    - iodata.esccontainer.\ EscContainer_
+
+
+
+[v] 2023.04.24-1
+================
+
+EscSegment and EscContainer now additionally inherit from the new type EscString.
+
+    - iodata.esccontainer.\ EscSegment_
+    - iodata.esccontainer.\ EscContainer_
+    - iodata.esccontainer.\ EscString_
+
+Display processing when minimum sizes are not reached. Parameter *width_min_char* added.
+
+    - textbuffer.display.displays.DisplayBrowsable.\ |displaybrowsable-settings|_
+    - textbuffer.display.displays.DisplayScrollable.\ |displayscrollable-settings|_
+    - textbuffer.display.displays._DisplayBase.\ `*attributes*`_
+
+Methods for translating the displayed positions of characters to data points in textbuffer.display (one interfaces for mouse support).
+
+    - textbuffer.display.displays._DisplayBase.\ display_coord_target_
+    - textbuffer.display.displays._DisplayBase.\ display_coord_target_border_
+    - textbuffer.display.displays._DisplayBase.\ display_coord_target_by_vrt_
+    - textbuffer.display.items.\ DisplayCoordTarget_
+
+Interpreter objects now use ``__slots__``.
+
+    - iosys.\ |_i_vtframework.iosys.vtiinterpreter|_
+
+Reduction of if-branches in the interpretation of mouse inputs.
+
+    - iosys.vtiinterpreter.\ MouseInterpreter_
+
+Fixes in `_Row`_
+
+
 [v] 2023.03.09-1
 ================
 
 Change of the default value of *thread_smoothness* from ``0.03`` to ``0.003``.
 
-    io.Input.\ |input-__init__|_ ,
-    io.InputSuper.\ |inputsuper-__init__|_ ,
-    modem.InputRouter.\ |inputrouter-__init__|_
+    - io.io.Input.\ |input-__init__|_
+    - io.io.InputSuper.\ |inputsuper-__init__|_
+    - io.modem.InputRouter.\ |inputrouter-__init__|_
 
 Shortcut file textbuffer.items added (uniform structuring).
 textbuffer.items <-> textbuffer._buffercomponents.items
 
 
-|_i_vtframework|_
+- |_i_vtframework|_
 
     - |_i_vtframework.textbuffer|_
 
@@ -32,9 +102,9 @@ textbuffer.items <-> textbuffer._buffercomponents.items
 
 The configuration of the *prompt_factory* can now be changed even after initiation.
 
-    DisplayBrowsable.\ |displaybrowsable-settings|_ ,
-    DisplayScrollable.\ |displayscrollable-settings|_ ,
-    DisplayStatic.\ |displaystatic-settings|_
+    - textbuffer.display.displays.DisplayBrowsable.\ |displaybrowsable-settings|_
+    - textbuffer.display.displays.DisplayScrollable.\ |displayscrollable-settings|_
+    - textbuffer.display.displays.DisplayStatic.\ |displaystatic-settings|_
 
 
 [v] 2023.03.05-1
@@ -42,15 +112,15 @@ The configuration of the *prompt_factory* can now be changed even after initiati
 
 Fixed the bug where a row is not displayed at a certain cursor position. Editing the *lapping*\ -property.
 
-    vtframework.textbuffer.display.\ |_i_vtframework.textbuffer.display.displays|_
+    - textbuffer.display.\ |_i_vtframework.textbuffer.display.displays|_
 
 
 [v] 2023.02.21-1
 ================
 
-Reduction of initiallization of objects during interpreatation of input sequences.
+Reduction of initialization of objects during interpretation of input sequences.
 
-    vtframework.iosys.\ |_i_vtframework.iosys.vtiinterpreter|_
+    - iosys.\ |_i_vtframework.iosys.vtiinterpreter|_
 
 
 [v] 2023.01.04-3 (Initial Commit)
@@ -58,67 +128,67 @@ Reduction of initiallization of objects during interpreatation of input sequence
 
 First mid-level objects for implementing input widgets:
 
-    vtframework.\ |_i_vtframework.textbuffer|_
+    - vtframework.\ |_i_vtframework.textbuffer|_
 
     - Complex data buffer for dynamic editing of text.
 
-        vtframework.textbuffer.buffer.\ |_i_vtframework.textbuffer.TextBuffer|_
+        textbuffer.buffer.\ |_i_vtframework.textbuffer.TextBuffer|_
 
         Standard components
             - Data type for storing and processing the data of a single row.
 
-                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.row|_
+                textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.row|_
 
             - Cursor coordinate memory.
 
-                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.globcursor|_
+                textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.globcursor|_
 
             - Calculation object for the amount of characters under the buffer object.
 
-                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.eofmetas|_
+                textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.eofmetas|_
 
         Extending component objects
             - Object for chronological storage and processing of edits to the buffer (*undo/redo*).
 
-                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.localhistory|_
+                textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.localhistory|_
 
             - Object for storage and processing of defined data areas in the buffer (*markings*).
 
-                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.marker|_
+                textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.marker|_
 
             - Object for swapping data chunks from the buffer object to the working memory or hard disk storage.
 
-                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.swap|_
+                textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.swap|_
 
             - Utility object for data limiting in the buffer object (Also used for swap).
 
-                vtframework.textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.trimmer|_
+                textbuffer._buffercomponents.\ |_i_vtframework.textbuffer._buffercomponents.trimmer|_
 
         Utilities
             - Independent io-object to read from a buffer.
 
-                vtframework.textbuffer.buffer.\ |_i_vtframework.textbuffer.ChunkBuffer|_
+                textbuffer.buffer.\ |_i_vtframework.textbuffer.ChunkBuffer|_
 
             - A restricted editable buffer from a swap chunk in memory.
 
-                vtframework.textbuffer.\ |_i_vtframework.textbuffer.chunkiter|_
+                textbuffer.\ |_i_vtframework.textbuffer.chunkiter|_
 
             - An object to iterate through defined areas of the buffer across the boundaries to the swap.
 
-                vtframework.textbuffer.\ |_i_vtframework.textbuffer.bufferreader|_
+                textbuffer.\ |_i_vtframework.textbuffer.bufferreader|_
 
     - Objects for the visual representation of the buffer on stdout.
 
-        vtframework.textbuffer.\ |_i_vtframework.textbuffer.display|_
+        textbuffer.\ |_i_vtframework.textbuffer.display|_
 
         - Main objects for visual representation.
 
-            vtframework.textbuffer.display.\ |_i_vtframework.textbuffer.display.displays|_
+            textbuffer.display.\ |_i_vtframework.textbuffer.display.displays|_
 
         - Syntax highlighter objects.
 
-            vtframework.textbuffer.display.\ |_i_vtframework.textbuffer.display.highlightertree|_ ,
-            vtframework.textbuffer.display.\ |_i_vtframework.textbuffer.display.syntaxtree|_
+            textbuffer.display.\ |_i_vtframework.textbuffer.display.highlightertree|_ ,
+            textbuffer.display.\ |_i_vtframework.textbuffer.display.syntaxtree|_
 
 
 [v] 2023.01.04-2 (Initial Commit)
@@ -129,36 +199,36 @@ interface in the terminal (emulator):
 
     - Functions for modifying the emulator attributes (communication ports) under Linux and Windows.
 
-        vtframework.iosys.\ |_i_vtframework.iosys.vtermios|_
+        iosys.\ |_i_vtframework.iosys.vtermios|_
 
     - Objects which read, process and interpret the input sequences via the stdin stream.
 
-        vtframework.io.\ |_i_vtframework.io.io|_ ,
-        vtframework.io.\ |_i_vtframework.io.binder|_ ,
-        vtframework.io.\ |_i_vtframework.io.modem|_ ,
-        vtframework.iosys.\ |_i_vtframework.iosys.vtiinterpreter|_
+        io.\ |_i_vtframework.io.io|_ ,
+        io.\ |_i_vtframework.io.binder|_ ,
+        io.\ |_i_vtframework.io.modem|_ ,
+        iosys.\ |_i_vtframework.iosys.vtiinterpreter|_
 
     - Data types for categorization and as containers for the input data.
 
-        vtframework.iodata.\ |_i_vtframework.iodata.chars|_ ,
-        vtframework.iodata.\ |_i_vtframework.iodata.keys|_ ,
-        vtframework.iodata.\ |_i_vtframework.iodata.mouse|_ ,
-        vtframework.iodata.\ |_i_vtframework.iodata.replies|_
+        iodata.\ |_i_vtframework.iodata.chars|_ ,
+        iodata.\ |_i_vtframework.iodata.keys|_ ,
+        iodata.\ |_i_vtframework.iodata.mouse|_ ,
+        iodata.\ |_i_vtframework.iodata.replies|_
 
     - Basics for the processing of escape sequences.
 
-        vtframework.iodata.\ |_i_vtframework.iodata.esccontainer|_ ,
-        vtframework.iodata.\ |_i_vtframework.iodata.c1ctrl|_ ,
-        vtframework.iodata.\ |_i_vtframework.iodata.eval|_
+        iodata.\ |_i_vtframework.iodata.esccontainer|_ ,
+        iodata.\ |_i_vtframework.iodata.c1ctrl|_ ,
+        iodata.\ |_i_vtframework.iodata.eval|_
 
     - Further data types for output sequences for character, cursor and emulator control.
 
-        vtframework.iodata.\ |_i_vtframework.iodata.cursor|_ ,
-        vtframework.iodata.\ |_i_vtframework.iodata.decpm|_ ,
-        vtframework.iodata.\ |_i_vtframework.iodata.os|_ ,
-        vtframework.iodata.\ |_i_vtframework.iodata.requests|_ ,
-        vtframework.iodata.\ |_i_vtframework.iodata.sgr|_ ,
-        vtframework.iodata.\ |_i_vtframework.iodata.textctrl|_
+        iodata.\ |_i_vtframework.iodata.cursor|_ ,
+        iodata.\ |_i_vtframework.iodata.decpm|_ ,
+        iodata.\ |_i_vtframework.iodata.os|_ ,
+        iodata.\ |_i_vtframework.iodata.requests|_ ,
+        iodata.\ |_i_vtframework.iodata.sgr|_ ,
+        iodata.\ |_i_vtframework.iodata.textctrl|_
 
 
 
@@ -225,7 +295,22 @@ interface in the terminal (emulator):
             - |_i_vtframework.textbuffer.display.syntaxtree|_
 
 
+.. |_i_vtframework.video| replace:: video
+.. _\_i_vtframework.video: ./wiki-index#user-content-#vtframework-video
 
+.. _\_Row: ./vtf-txb-_buffercomponents-row
+.. _EscString: ./vtf-iodata-esccontainer#user-content-#escstring
+.. _EscContainer: ./vtf-iodata-esccontainer#user-content-#esccontainer
+.. _EscSegment: ./vtf-iodata-esccontainer#user-content-#escsegment
+
+.. _RowFrameItem: ./vtf-txb-display-items#user-content-#rowframeitem
+.. _MouseInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#mouseinterpreter
+.. _DisplayCoordTarget: ./vtf-txb-display-items#user-content-#displaycoordtarget
+.. _display_coord_target: ./vtf-txb-display-displays#user-content-#_displaybase-display_coord_target
+.. _display_coord_target_border: ./vtf-txb-display-displays#user-content-#_displaybase-display_coord_target_border
+.. _display_coord_target_by_vrt: ./vtf-txb-display-displays#user-content-#_displaybase-display_coord_target_by_vrt
+.. _DisplayBrowsable: ./vtf-txb-display-displays#user-content-#displaybrowsable
+.. _*attributes*: ./vtf-txb-display-displays#user-content-#_displaybase-attributes
 
 .. |input-__init__| replace:: __init__
 .. |inputsuper-__init__| replace:: __init__
@@ -233,7 +318,6 @@ interface in the terminal (emulator):
 .. _input-__init__: ./vtf-io-io#user-content-#input-__init__
 .. _inputsuper-__init__: ./vtf-io-io#user-content-#inputsuper-__init__
 .. _inputrouter-__init__: ./vtf-io-modem#user-content-#inputrouter-__init__
-
 
 .. |displaybrowsable-settings| replace:: settings
 .. |displayscrollable-settings| replace:: settings

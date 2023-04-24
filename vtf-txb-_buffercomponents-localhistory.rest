@@ -144,7 +144,7 @@ localhistory
             - DatabaseTableError: if the database tables already exist in the destination.
 
 
-    **__new_db__**\ (\**\ *kwargs*) -> _LocalHistory       :html:`<a id=#_localhistory-__new_db__ href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-__new_db__">¶</a>`
+    **__new_db__**\ (\**\ *kwargs*) -> `_LocalHistory`_       :html:`<a id=#_localhistory-__new_db__ href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-__new_db__">¶</a>`
 
         Create a new ``_LocalHistory`` with the same parameters, except `from_db` is set to ``None`` by default.
         Parameters can be overwritten via `kwargs`.
@@ -162,8 +162,6 @@ localhistory
             
 
     **backup**\ (*dst*) -> None       :html:`<a id=#_localhistory-backup href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-backup">¶</a>`
-    
-        dst: str | SQLConnection | Literal['file:...<uri>']
 
         Dump the currently held item, then clone all items and metadata into `dst`.
         Close the connection to the backup-db if `dst` is defined as path or URI.
@@ -174,7 +172,7 @@ localhistory
             - DatabaseTableError: if the database tables already exist in the destination.
             
 
-    **branch_fork**\ (*__redo_hint=0*) -> ChunkLoad | None       :html:`<a id=#_localhistory-branch_fork href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-branch_fork">¶</a>`
+    **branch_fork**\ (*__redo_hint=0*) -> ChunkLoad_ | None       :html:`<a id=#_localhistory-branch_fork href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-branch_fork">¶</a>`
 
         Switch the branch fork.
         Execute ``redo`` `n` times or as many times as possible if the parameterization is
@@ -221,7 +219,7 @@ localhistory
         Dumps the current history item if present and `dump_current` is ``True`` (default).
     
 
-    **clone**\ (*to_db*, *unlink_origin=False*, \**\ *kwargs*) -> _LocalHistory       :html:`<a id=#_localhistory-clone href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clone">¶</a>`
+    **clone**\ (*to_db*, *unlink_origin=False*, \**\ *kwargs*) -> `_LocalHistory`_       :html:`<a id=#_localhistory-clone href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-clone">¶</a>`
     
         Clone the database and metadata into a new ``_LocalHistory`` object.
         The standard parameterization is the same as the original and can be overridden via keyword arguments.
@@ -269,7 +267,7 @@ localhistory
         Set the undo lock. Flush the redo memory when releasing the lock.
     
 
-    **redo**\ () -> tuple[list[HistoryItem], ChunkLoad] | None       :html:`<a id=#_localhistory-redo href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-redo">¶</a>`
+    **redo**\ () -> tuple[list[HistoryItem_], ChunkLoad_] | None       :html:`<a id=#_localhistory-redo href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-redo">¶</a>`
 
         Redo the last undone action in the buffer and create counterparts to the redo action for ``undo``.
         Can be executed in sequence.
@@ -281,7 +279,7 @@ localhistory
         or ``None`` when nothing has been processed.
             
 
-    **suit**\ (*mode="unite"*, *leave_active=False*) -> _Suit[_LocalHistory]       :html:`<a id=#_localhistory-suit href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-suit">¶</a>`
+    **suit**\ (*mode="unite"*, *leave_active=False*) -> `_Suit`_\ [`_LocalHistory`_]       :html:`<a id=#_localhistory-suit href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-suit">¶</a>`
     
         Dump a held history item if available. Then return a suit depending on mode.
 
@@ -302,7 +300,7 @@ localhistory
         new one is created, otherwise a dummy is returned.
 
 
-    **undo**\ () -> tuple[list[HistoryItem], ChunkLoad] | None       :html:`<a id=#_localhistory-undo href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-undo">¶</a>`
+    **undo**\ () -> tuple[list[HistoryItem_], ChunkLoad_] | None       :html:`<a id=#_localhistory-undo href="./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory-undo">¶</a>`
 
         Undo the last edit in the buffer and create counterparts to the undo action for ``redo``.
         Can be executed in sequence.
@@ -345,3 +343,5 @@ localhistory
 .. _\_sql.SQLTSCursor: ./vtf-txb-_buffercomponents-_sql#user-content-#sqltscursor
 .. _ChunkLoad: ./vtf-txb-_buffercomponents-items#user-content-#chunkload
 .. _HistoryItem: ./vtf-txb-_buffercomponents-items#user-content-#historyitem
+.. _\_LocalHistory: ./vtf-txb-_buffercomponents-localhistory#user-content-#_localhistory
+.. _\_Suit: ./vtf-txb-_buffercomponents-_suit#user-content-#_suit

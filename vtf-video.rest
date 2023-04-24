@@ -1,0 +1,99 @@
+
+.. role:: html(raw)
+   :format: html
+
+`↑ vtframework`_
+
+.. _↑ vtframework: ./vtframework
+
+video
+#####
+
+This package contains modules for basic handling of widget arrangements in the window.
+
+The main module is |modulegrid|_. It contains the object of a Cell_ in the window and the parent Grid_ object.
+
+Index:
+
+    ================== =========================
+    exceptions_        Error typing.
+    |moduleframe|_     Cell frame object.
+    geocalc_           Objects for size calculation and handling.
+    grid_              Widget cells and parent grid.
+    items_             Data management
+    ================== =========================
+
+
+Glossary
+********
+
+A Grid_ contains Cell_'s that are managed by it. A Grid is also a Cell, so they can be nested.
+
+A Cell_ is a component of the Grid_.
+
+A Widget is carried by a Cell_ and describes the actual part of the Cell that is responsible for
+input and output processing.
+
+A Frame_ (f) can be added to a Cell_, this is processed by the Cell and usually reduces the available space for the
+Widget in the Cell.
+
+A GeoCalculator_ (gc) is used as a calculator of defined sizes for Grid_ partitioning and Frame_ size.
+
+.. code-block::
+
+                    |                grid-frame-gc               |
+                    |                                            |
+                    |    column-gc        ||    column-gc        |
+                ┌───|────────────<Grid>───||─────────────────────|───┐
+                │fff|fffffffffffffffffffff||fffffffffffffffffffff|fff│
+                │fff|fffffffffffffffffffff||fffffffffffffffffffff|fff│
+    ————————————————┌──<Cell>─────────────┐┌──<Cell>─────────────┐fff│
+                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+         row-gc │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+                │fff│ff┌─<Widget>──────┐ff││ff┌─<Widget>──────┐ff│fff│
+    g           │fff│ff│|—    gc      |│ff││ff│|—    gc      |│ff│fff│
+    r           │fff│ff│               │ff││ff│               │ff│fff│
+    i           │fff│ff│gc             │ff││ff│gc             │ff│fff│
+    d           │fff│ff│——             │ff││ff│——             │ff│fff│
+    -           │fff│ff└──────<Widget>─┘ff││ff└──────<Widget>─┘ff│fff│
+    f           │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+    r           │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+    a    ———————————└───────────<Cell>────┘└───────────<Cell>────┘fff│
+    m    ———————————┌──<Cell>─────────────┐┌──<Cell>─────────────┐fff│
+    e           │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+    -    row-gc │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+    g           │fff│ff┌─<Widget>──────┐ff││ff┌─<Widget>──────┐ff│fff│
+    c           │fff│ff│|—    gc      |│ff││ff│|—    gc      |│ff│fff│
+                │fff│ff│               │ff││ff│               │ff│fff│
+                │fff│ff│gc             │ff││ff│gc             │ff│fff│
+                │fff│ff│——             │ff││ff│——             │ff│fff│
+                │fff│ff└──────<Widget>─┘ff││ff└──────<Widget>─┘ff│fff│
+                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+    ————————————————└───────────<Cell>────┘└───────────<Cell>────┘fff│
+                │ffffffffffffffffffffffffffffffffffffffffffffffffffff│
+                │ffffffffffffffffffffffffffffffffffffffffffffffffffff│
+                └────────────────────────────────────────<Grid>──────┘
+
+
+
+****
+
+:Date:              24 Apr 2023
+:Version:           0.1
+:Author:            Adrian Hoefflin [srccircumflex]
+
+
+.. |modulegrid| replace:: grid
+.. _modulegrid: ./vtf-video-grid
+.. _Cell: ./vtf-video-grid#user-content-#cell
+.. _Grid: ./vtf-video-grid#user-content-#grid
+
+.. _exceptions: ./vtf-video-exceptions
+.. |moduleframe| replace:: frame
+.. _moduleframe: ./vtf-video-frame
+.. _geocalc: ./vtf-video-geocalc
+.. _items: ./vtf-video-items
+
+.. _Frame: ./vtf-video-frame#user-content-#framepadding
+.. _GeoCalculator: ./vtf-video-geocalc#user-content-#geocalculator

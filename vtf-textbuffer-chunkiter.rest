@@ -97,12 +97,12 @@ chunkiter
         Return a generator for the forward iteration in the coordinates but from backward coordinates.
 
 
-    **iter**\ (*mode=None*) -> Generator[tuple[_Row, list[int, int] | int | None]]       :html:`<a id=#chunkiter-iter href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-iter">¶</a>`
+    **iter**\ (*mode=None*) -> Generator[tuple[`_Row`_, list[int, int] | int | None]]       :html:`<a id=#chunkiter-iter href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-iter">¶</a>`
 
         Return a generator for a forward iteration.
 
 
-    *staticmethod* **pars_meta_coords**\ (*__buffer__*, *sorted_meta_coords*, *coord_type*) -> ChunkIter.ParsedCoords       :html:`<a id=#chunkiter-pars_meta_coords href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-pars_meta_coords">¶</a>`
+    *staticmethod* **pars_meta_coords**\ (*__buffer__*, *sorted_meta_coords*, *coord_type*) -> ChunkIter.\ ParsedCoords_       :html:`<a id=#chunkiter-pars_meta_coords href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-pars_meta_coords">¶</a>`
 
         Parse sorted meta coordinates to a chunk catalog;
         Or sort out not applicable coordinates if swap is not initialized.
@@ -112,7 +112,7 @@ chunkiter
         [+] __swap__.adjust
 
 
-    **reversed**\ (*mode=None*) -> Generator[tuple[_Row, list[int, int] | int | None]]       :html:`<a id=#chunkiter-reversed href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-reversed">¶</a>`
+    **reversed**\ (*mode=None*) -> Generator[tuple[`_Row`_, list[int, int] | int | None]]       :html:`<a id=#chunkiter-reversed href="./vtf-textbuffer-chunkiter#user-content-#chunkiter-reversed">¶</a>`
 
         Return a generator for a backward iteration.
 
@@ -136,3 +136,5 @@ chunkiter
 .. _ChunkIter.ParsedCoords: ./vtf-textbuffer-chunkiter#user-content-#chunkiter-parsedcoords
 .. _ChunkBuffer: ./vtf-textbuffer-ChunkBuffer
 .. _\_Swap: ./vtf-txb-_buffercomponents-swap#user-content-#_swap
+
+.. _ParsedCoords: ./vtf-textbuffer-chunkiter#user-content-#chunkiter-parsedcoords

@@ -40,7 +40,7 @@ bufferreader
     **progress**: int
 
 
-    **__enter__**\ () -> Reader       :html:`<a id=#reader-__enter__ href="./vtf-textbuffer-bufferreader#user-content-#reader-__enter__">¶</a>`
+    **__enter__**\ () -> Reader_       :html:`<a id=#reader-__enter__ href="./vtf-textbuffer-bufferreader#user-content-#reader-__enter__">¶</a>`
     
         ``Reader``
     
@@ -230,3 +230,5 @@ bufferreader
 
 .. _\_Row: ./vtf-txb-_buffercomponents-row#user-content-#_row
 .. _TextBuffer: ./vtf-textbuffer-TextBuffer
+
+.. _Reader: ./vtf-textbuffer-bufferreader#user-content-#reader

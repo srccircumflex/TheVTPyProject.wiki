@@ -21,7 +21,7 @@ The MainInterpreter
 ===================
 
 
-*class* vtiinterpreter.\ **MainInterpreter**\ (_BaseInterpreter)       :html:`<a id=#maininterpreter href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter">¶</a>`
+*class* vtiinterpreter.\ **MainInterpreter**\ (`_BaseInterpreter`_)       :html:`<a id=#maininterpreter href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter">¶</a>`
 
 
     This is the main interpreter object, all other interpreter types in the module are used by this one.
@@ -90,7 +90,7 @@ The MainInterpreter
     **esc_sequences**: bool
 
 
-    **__call__**\ (*_in*) -> Ctrl | ASCII | DelIns | Space | Utf8Interpreter | MainInterpreter       :html:`<a id=#maininterpreter-__call__ href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-__call__">¶</a>`
+    **__call__**\ (*_in*) -> Ctrl_ | ASCII_ | DelIns_ | Space_ | Utf8Interpreter_ | MainInterpreter_       :html:`<a id=#maininterpreter-__call__ href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-__call__">¶</a>`
 
 
     **__init__**\ (*esc_sequences=True*)       :html:`<a id=#maininterpreter-__init__ href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-__init__">¶</a>`
@@ -98,7 +98,7 @@ The MainInterpreter
         `esc_sequences`: enable the interpretation of escape sequences.
 
 
-    **__lshift__**\ (*_introducer*) -> _BaseInterpreter | EscSegment | Key | Char | Reply       :html:`<a id=#maininterpreter-__lshift__ href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-__lshift__">¶</a>`
+    **__lshift__**\ (*_introducer*) -> `_BaseInterpreter`_ | EscSegment_ | Key_ | Char_ | Reply_       :html:`<a id=#maininterpreter-__lshift__ href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-__lshift__">¶</a>`
 
 
     **bind_esc**\ (*__f=lambda *_: None*) -> None       :html:`<a id=#maininterpreter-bind_esc href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-bind_esc">¶</a>`
@@ -141,7 +141,7 @@ The MainInterpreter
         The function `__f` receives at execution the active interpreter object and the character as parameterization.
 
 
-    **gen**\ (*_in*) -> EscSegment | Key | Mouse | Reply | Char       :html:`<a id=#maininterpreter-gen href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-gen">¶</a>`
+    **gen**\ (*_in*) -> EscSegment_ | Key_ | Mouse_ | Reply_ | Char_       :html:`<a id=#maininterpreter-gen href="./vtf-iosys-vtiinterpreter#user-content-#maininterpreter-gen">¶</a>`
 
         Generate a complete sequence from the return values of `_in`.
 
@@ -275,7 +275,7 @@ The Sub-Interpreters
         - BrPasteMInterpreter_
 
 
-*class* vtiinterpreter.\ **AppInterpreter**\ (BaseInterpreterFinalST)       :html:`<a id=#appinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#appinterpreter">¶</a>`
+*class* vtiinterpreter.\ **AppInterpreter**\ (BaseInterpreterFinalST_)       :html:`<a id=#appinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#appinterpreter">¶</a>`
 
     Interpreter for APP_-lication defined sequences beginning with
         - ``"X"`` (SOS)
@@ -284,7 +284,7 @@ The Sub-Interpreters
     and terminated by ``"ESC \"`` (ST).
 
 
-*class* vtiinterpreter.\ **BaseInterpreterFinalST**\ (_BaseInterpreter)       :html:`<a id=#baseinterpreterfinalst href="./vtf-iosys-vtiinterpreter#user-content-#baseinterpreterfinalst">¶</a>`
+*class* vtiinterpreter.\ **BaseInterpreterFinalST**\ (`_BaseInterpreter`_)       :html:`<a id=#baseinterpreterfinalst href="./vtf-iosys-vtiinterpreter#user-content-#baseinterpreterfinalst">¶</a>`
 
     Base interpreter for escape sequences starting with ``"P"`` (DCS_), ``"X"`` (SOS (APP_)),
     ``"]"`` (OSC_), ``"^"`` (PM (APP_)) or ``"_"`` (APC (APP_)) and terminated by a string
@@ -296,7 +296,7 @@ The Sub-Interpreters
         - AppInterpreter_  (SOS, PM, APC)
         
 
-*class* vtiinterpreter.\ **BrPasteMInterpreter**\ (_BaseInterpreter)       :html:`<a id=#brpasteminterpreter href="./vtf-iosys-vtiinterpreter#user-content-#brpasteminterpreter">¶</a>`
+*class* vtiinterpreter.\ **BrPasteMInterpreter**\ (`_BaseInterpreter`_)       :html:`<a id=#brpasteminterpreter href="./vtf-iosys-vtiinterpreter#user-content-#brpasteminterpreter">¶</a>`
 
     Interpreter for bracketed Pasted_ mode sequences beginning with ``"ESC [ 200 ~"``
     and terminated by ``"ESC [ 201 ~"``.
@@ -307,7 +307,7 @@ The Sub-Interpreters
         - [CSI ? 2004 h]
 
 
-*class* vtiinterpreter.\ **CtrlSeqsInterpreter**\ (_BaseInterpreter)       :html:`<a id=#ctrlseqsinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#ctrlseqsinterpreter">¶</a>`
+*class* vtiinterpreter.\ **CtrlSeqsInterpreter**\ (`_BaseInterpreter`_)       :html:`<a id=#ctrlseqsinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#ctrlseqsinterpreter">¶</a>`
 
     Interpreter for control sequences beginning with ``"["`` (CSI_).
 
@@ -316,18 +316,18 @@ The Sub-Interpreters
     Bracketed paste forwarded to BrPasteMInterpreter_.
 
 
-*class* vtiinterpreter.\ **DevCtrlStrInterpreter**\ (BaseInterpreterFinalST)       :html:`<a id=#devctrlstrinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#devctrlstrinterpreter">¶</a>`
+*class* vtiinterpreter.\ **DevCtrlStrInterpreter**\ (BaseInterpreterFinalST_)       :html:`<a id=#devctrlstrinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#devctrlstrinterpreter">¶</a>`
 
     Interpreter for Device-Control-String sequences beginning with ``"P"`` (DCS_) and terminated by
     ``"ESC \"`` (ST). Are used for some replies.
         
 
-*class* vtiinterpreter.\ **FsFpnFInterpreter**\ (_BaseInterpreter)       :html:`<a id=#fsfpnfinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#fsfpnfinterpreter">¶</a>`
+*class* vtiinterpreter.\ **FsFpnFInterpreter**\ (`_BaseInterpreter`_)       :html:`<a id=#fsfpnfinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#fsfpnfinterpreter">¶</a>`
 
     Interpreter for the less complex Fs-, Fp- and nF- Escape Sequences (FsFpnF_).
 
 
-*class* vtiinterpreter.\ **MouseInterpreter**\ (_BaseInterpreter)       :html:`<a id=#mouseinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#mouseinterpreter">¶</a>`
+*class* vtiinterpreter.\ **MouseInterpreter**\ (`_BaseInterpreter`_)       :html:`<a id=#mouseinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#mouseinterpreter">¶</a>`
 
     Interpreter for Mouse_ actions. Sub-interpreter of CtrlSeqsInterpreter_.
 
@@ -343,13 +343,13 @@ The Sub-Interpreters
         - [CSI ? 1006 h]
 
 
-*class* vtiinterpreter.\ **OSCmdInterpreter**\ (BaseInterpreterFinalST)       :html:`<a id=#oscmdinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#oscmdinterpreter">¶</a>`
+*class* vtiinterpreter.\ **OSCmdInterpreter**\ (BaseInterpreterFinalST_)       :html:`<a id=#oscmdinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#oscmdinterpreter">¶</a>`
 
     Interpreter for Operating-System-Command sequences beginning with ``"]"`` (OSC_) and terminated by
     ``"ESC \"`` (ST). Used for OSC-replies.
 
 
-*class* vtiinterpreter.\ **SingeShift3Interpreter**\ (SingeShiftInterpreter)       :html:`<a id=#singeshift3interpreter href="./vtf-iosys-vtiinterpreter#user-content-#singeshift3interpreter">¶</a>`
+*class* vtiinterpreter.\ **SingeShift3Interpreter**\ (SingeShiftInterpreter_)       :html:`<a id=#singeshift3interpreter href="./vtf-iosys-vtiinterpreter#user-content-#singeshift3interpreter">¶</a>`
 
     Interpreter for single-shift select G3 sequences starting with ``"O"`` (SS3_).
 
@@ -357,7 +357,7 @@ The Sub-Interpreters
     But mostly for the unmodified representation of F1 to F4 or arrow keys.
 
 
-*class* vtiinterpreter.\ **SingeShiftInterpreter**\ (_BaseInterpreter)       :html:`<a id=#singeshiftinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#singeshiftinterpreter">¶</a>`
+*class* vtiinterpreter.\ **SingeShiftInterpreter**\ (`_BaseInterpreter`_)       :html:`<a id=#singeshiftinterpreter href="./vtf-iosys-vtiinterpreter#user-content-#singeshiftinterpreter">¶</a>`
 
     Base class for interpreters of single-shift sequences beginning with
     ``"N"`` (SS2) and ``"O"`` (SS3_). This is only used for SS2 and creates a Fe_ sequence.
@@ -366,7 +366,7 @@ The Sub-Interpreters
         - SingeShift3Interpreter_
         
 
-*class* vtiinterpreter.\ **Utf8Interpreter**\ (_BaseInterpreter)       :html:`<a id=#utf8interpreter href="./vtf-iosys-vtiinterpreter#user-content-#utf8interpreter">¶</a>`
+*class* vtiinterpreter.\ **Utf8Interpreter**\ (`_BaseInterpreter`_)       :html:`<a id=#utf8interpreter href="./vtf-iosys-vtiinterpreter#user-content-#utf8interpreter">¶</a>`
 
     UTF8_-Sequence Interpreter.
 
@@ -393,6 +393,12 @@ The Sub-Interpreters
 .. _APP: ./vtf-iodata-c1ctrl#user-content-#app
 .. _FsFpnF: ./vtf-iodata-c1ctrl#user-content-#fsfpnf
 .. _Fe: ./vtf-iodata-c1ctrl#user-content-#fe
+.. _Reply: ./vtf-iodata-replies#user-content-#reply
+.. _Key: ./vtf-iodata-keys#user-content-#key
+.. _Char: ./vtf-iodata-chars#user-content-#char
+.. _EscSegment: ./vtf-iodata-esccontainer#user-content-#escsegment
+.. _ASCII: ./vtf-iodata-chars#user-content-#ascii
+.. _DelIns: ./vtf-iodata-keys#user-content-#delins
 
 .. _`xterm/CSI`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Functions-using-CSI-%5f-ordered-by-the-final-character%5fs%5f
 .. _`xterm/OSC`: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Operating-System-Commands
@@ -425,3 +431,5 @@ The Sub-Interpreters
 .. _SingeShift3Interpreter: ./vtf-iosys-vtiinterpreter#user-content-#singeshift3interpreter
 .. _SingeShiftInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#singeshiftinterpreter
 .. _Utf8Interpreter: ./vtf-iosys-vtiinterpreter#user-content-#utf8interpreter
+
+.. _\_BaseInterpreter: ./vtf-iosys-vtiinterpreter#user-content-#_baseinterpreter

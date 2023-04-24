@@ -101,7 +101,7 @@ Objects
         Whether written data is available.
     
 
-    **__enter__**\ () -> _Row       :html:`<a id=#_row-__enter__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__enter__">¶</a>`
+    **__enter__**\ () -> `_Row`_       :html:`<a id=#_row-__enter__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__enter__">¶</a>`
     
         Start processing independently of the cache memory. (Called by its own methods)
     
@@ -163,7 +163,7 @@ Objects
         ``self.__row_num__ < other.__row_num__``
     
 
-    *classmethod* **__newrow__**\ (*baserow*, \**\ *kwargs*) -> _Row       :html:`<a id=#_row-__newrow__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__newrow__">¶</a>`
+    *classmethod* **__newrow__**\ (*baserow*, \**\ *kwargs*) -> `_Row`_       :html:`<a id=#_row-__newrow__ href="./vtf-txb-_buffercomponents-row#user-content-#_row-__newrow__">¶</a>`
     
         Create a new row with the parameters from `baserow`.
         For the items of `kwargs` is a simple ``setattr`` loop used.
@@ -174,14 +174,14 @@ Objects
         row ``content`` + row ``end``
     
 
-    **backspace**\ () -> WriteItem | None       :html:`<a id=#_row-backspace href="./vtf-txb-_buffercomponents-row#user-content-#_row-backspace">¶</a>`
+    **backspace**\ () -> WriteItem_ | None       :html:`<a id=#_row-backspace href="./vtf-txb-_buffercomponents-row#user-content-#_row-backspace">¶</a>`
 
         Delete a character to the left of the cursor.
 
         Returns WriteItem_ if applicable in the row, otherwise ``None``.
             
 
-    **delete**\ (*end=False*) -> WriteItem | None       :html:`<a id=#_row-delete href="./vtf-txb-_buffercomponents-row#user-content-#_row-delete">¶</a>`
+    **delete**\ (*end=False*) -> WriteItem_ | None       :html:`<a id=#_row-delete href="./vtf-txb-_buffercomponents-row#user-content-#_row-delete">¶</a>`
     
         Delete a character to the right of the cursor or the row ending.
 
@@ -203,14 +203,14 @@ Objects
         Returns: ( `<read content>`, `<read row end>` | ``False`` )
             
 
-    **replace_tabs**\ (*start*, *stop*, *to_char=' '*) -> WriteItem | None       :html:`<a id=#_row-replace_tabs href="./vtf-txb-_buffercomponents-row#user-content-#_row-replace_tabs">¶</a>`
+    **replace_tabs**\ (*start*, *stop*, *to_char=' '*) -> WriteItem_ | None       :html:`<a id=#_row-replace_tabs href="./vtf-txb-_buffercomponents-row#user-content-#_row-replace_tabs">¶</a>`
     
         Replace tab ranges `to_char` in the range from `start` to `stop` in the row (negative indexing is NOT allowed).
 
         Returns WriteItem_ if applicable in the row, otherwise ``None``.
             
 
-    **shift**\ (*back=False*) -> WriteItem | None       :html:`<a id=#_row-shift href="./vtf-txb-_buffercomponents-row#user-content-#_row-shift">¶</a>`
+    **shift**\ (*back=False*) -> WriteItem_ | None       :html:`<a id=#_row-shift href="./vtf-txb-_buffercomponents-row#user-content-#_row-shift">¶</a>`
 
         Write depending on the configuration of `tab_to_blanks` blanks or tabs when forward shifting,
         remove a tab or at most the equivalent number of blanks at the beginning of the line when `back` shifting.
@@ -218,7 +218,7 @@ Objects
         Returns WriteItem_ if applicable in the row, otherwise ``None``.
             
 
-    **write**\ (*string*, *sub_chars=False*, *force_sub_chars=False*, *sub_line=False*, *nbnl=False*) -> WriteItem       :html:`<a id=#_row-write href="./vtf-txb-_buffercomponents-row#user-content-#_row-write">¶</a>`
+    **write**\ (*string*, *sub_chars=False*, *force_sub_chars=False*, *sub_line=False*, *nbnl=False*) -> WriteItem_       :html:`<a id=#_row-write href="./vtf-txb-_buffercomponents-row#user-content-#_row-write">¶</a>`
     
         Write the first line from `string` and create an overflow object from the rest (WriteItem_)
         **[ ! ] CR ( "\\r" ) is not allowed**.
@@ -237,7 +237,7 @@ Objects
         Returns: WriteItem_
             
 
-    **writelines**\ (*lines*, *sub_chars=False*, *force_sub_chars=False*, *sub_line=False*, *nbnl=False*) -> WriteItem       :html:`<a id=#_row-writelines href="./vtf-txb-_buffercomponents-row#user-content-#_row-writelines">¶</a>`
+    **writelines**\ (*lines*, *sub_chars=False*, *force_sub_chars=False*, *sub_line=False*, *nbnl=False*) -> WriteItem_       :html:`<a id=#_row-writelines href="./vtf-txb-_buffercomponents-row#user-content-#_row-writelines">¶</a>`
     
         Write the first line from list `lines` and create an overflow object from the rest (WriteItem_)
         **[ ! ] CR ( "\\r" ) is not allowed**.

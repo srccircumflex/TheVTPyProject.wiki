@@ -36,7 +36,7 @@ io.\ **flushio**\ () -> None        :html:`<a id=#flushio href="./vtf-io-io#user
     Flush stdin and stdout.
 
 
-io.\ **getch**\ (*block=False*, *interpreter=MainInterpreter()*) -> Char | Key | Mouse | Reply | EscSegment       :html:`<a id=#getch href="./vtf-io-io#user-content-#getch">¶</a>`
+io.\ **getch**\ (*block=False*, *interpreter=MainInterpreter()*) -> Char_ | Key_ | Mouse_ | Reply_ | EscSegment_       :html:`<a id=#getch href="./vtf-io-io#user-content-#getch">¶</a>`
 
     Read an input from stdin and complete sequential inputs (UTF8 sequence / escape sequences).
     Block until an input can be read if `block` is ``True``, otherwise return Char_\ ("") if nothing can
@@ -96,7 +96,7 @@ Stdin readers
     **t_spam**: SpamHandle | Callable
 
 
-    **__enter__**\ () -> Input       :html:`<a id=#input-__enter__ href="./vtf-io-io#user-content-#input-__enter__">¶</a>`
+    **__enter__**\ () -> Input_       :html:`<a id=#input-__enter__ href="./vtf-io-io#user-content-#input-__enter__">¶</a>`
 
 
     **__exit__**\ (*exc_type*, *exc_val*, *exc_tb*) -> None       :html:`<a id=#input-__exit__ href="./vtf-io-io#user-content-#input-__exit__">¶</a>`
@@ -121,7 +121,7 @@ Stdin readers
 
     .. _getch:
 
-    **getch**\ (*block=False*) -> Char | Key | Mouse | Reply | EscSegment       :html:`<a id=#input-getch href="./vtf-io-io#user-content-#input-getch">¶</a>`
+    **getch**\ (*block=False*) -> Char_ | Key_ | Mouse_ | Reply_ | EscSegment_       :html:`<a id=#input-getch href="./vtf-io-io#user-content-#input-getch">¶</a>`
 
         Read an input from stdin and complete sequential inputs (UTF8 sequence / escape sequences).
         Block until an input can be read if `block` is True, otherwise return Char_\ ("") if nothing can be
@@ -133,13 +133,13 @@ Stdin readers
         Returns whether stdin [ adapter ] is waiting to be read.
 
 
-    **pipe_get**\ (*block=False*) -> Char | Key | Mouse | Reply | EscSegment       :html:`<a id=#input-pipe_get href="./vtf-io-io#user-content-#input-pipe_get">¶</a>`
+    **pipe_get**\ (*block=False*) -> Char_ | Key_ | Mouse_ | Reply_ | EscSegment_       :html:`<a id=#input-pipe_get href="./vtf-io-io#user-content-#input-pipe_get">¶</a>`
 
         Read an object from the pipe. Block until an object can be read if `block` is ``True``,
         otherwise return Char_\ ("") if nothing can be read.
 
 
-    **read**\ (*get=True*, *block=True*, *smoothness=.0*, *flush_io=False*) -> Char | Key | Mouse | Reply | EscSegment | None       :html:`<a id=#input-read href="./vtf-io-io#user-content-#input-read">¶</a>`
+    **read**\ (*get=True*, *block=True*, *smoothness=.0*, *flush_io=False*) -> Char_ | Key_ | Mouse_ | Reply_ | EscSegment_ | None       :html:`<a id=#input-read href="./vtf-io-io#user-content-#input-read">¶</a>`
 
         Flush stdin and stdout if `flush_io` is ``True``. Then wait `smoothness` seconds before reading from stdin
         (`block` is forwarded to getch_). Return the read object if `get` is ``True``, otherwise put it in the
@@ -168,7 +168,7 @@ Stdin readers
         Stop the thread loop in ``self.run``.
 
 
-*class* io.\ **InputSuper**\ (Input)       :html:`<a id=#inputsuper href="./vtf-io-io#user-content-#inputsuper">¶</a>`
+*class* io.\ **InputSuper**\ (Input_)       :html:`<a id=#inputsuper href="./vtf-io-io#user-content-#inputsuper">¶</a>`
 
     Derived from Input_, modified in such a way that the manual input of escape sequences is recognized
     and supervised. Creates ManualESC_\ (intro=sequence) from manually entered escape sequences.
@@ -206,7 +206,7 @@ Stdin readers
             `manual_esc_finals`: defines the final characters code numbers with which to end an manual entered escape sequence. A range can be defined via an sub-tuple inside the main-tuple ( ``(start, incl. end)`` ). By default the operating system independent input of Enter or ESC is defined.
 
 
-    **getch**\ (*block=False*) -> Char | Key | Mouse | Reply | EscSegment | ManualESC       :html:`<a id=#inputsuper-getch href="./vtf-io-io#user-content-#inputsuper-getch">¶</a>`
+    **getch**\ (*block=False*) -> Char_ | Key_ | Mouse_ | Reply_ | EscSegment_ | ManualESC_       :html:`<a id=#inputsuper-getch href="./vtf-io-io#user-content-#inputsuper-getch">¶</a>`
 
         Get a character from the stdin adapter, complete sequential input (UTF8 sequence / escape sequences)
         but recognize and supervise manual input of esc. Block until an input can be read if `block` is ``True``,
@@ -287,7 +287,7 @@ Spam handlers
 
 
 
-*class* io.\ **SpamHandleNicer**\ (SpamHandle)       :html:`<a id=#spamhandlenicer href="./vtf-io-io#user-content-#spamhandlenicer">¶</a>`
+*class* io.\ **SpamHandleNicer**\ (SpamHandle_)       :html:`<a id=#spamhandlenicer href="./vtf-io-io#user-content-#spamhandlenicer">¶</a>`
 
     Derived from SpamHandle_, modified in such a way that the repeated input of the defined types with
     the spam cadence is always discarded, except the pipe is empty.
@@ -302,13 +302,13 @@ Spam handlers
         `Char`_, `Key`_, `Mouse`_, `Reply`_, `EscSegment`_ and `ManualESC`_.
 
 
-*class* io.\ **SpamHandleOne**\ (SpamHandle)       :html:`<a id=#spamhandleone href="./vtf-io-io#user-content-#spamhandleone">¶</a>`
+*class* io.\ **SpamHandleOne**\ (SpamHandle_)       :html:`<a id=#spamhandleone href="./vtf-io-io#user-content-#spamhandleone">¶</a>`
 
     Derived from SpamHandle_, modified in such a way that all input is discarded except when
     the pipe is empty.
 
 
-*class* io.\ **SpamHandleRestrictive**\ (SpamHandle)       :html:`<a id=#spamhandlerestrictive href="./vtf-io-io#user-content-#spamhandlerestrictive">¶</a>`
+*class* io.\ **SpamHandleRestrictive**\ (SpamHandle_)       :html:`<a id=#spamhandlerestrictive href="./vtf-io-io#user-content-#spamhandlerestrictive">¶</a>`
 
     Derived from SpamHandle_, modified in such a way that the input of the defined types requires an
     empty pipe.

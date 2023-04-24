@@ -295,11 +295,11 @@ vtermios.\ **__sub_flag**\ (*__rm*, *flags*, *on*) -> list[int, int, int, int, i
             The constant. Should be chosen from this module. (``CMD_`` prefix)
 
 
-vtermios.\ *overload* **add_flag**\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#add_flag href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
+vtermios.\ *overload* **add_flag**\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem_       :html:`<a id=#add_flag href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
 
-vtermios.\ *overload* **add_flag**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#add_flag href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
+vtermios.\ *overload* **add_flag**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem_       :html:`<a id=#add_flag href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
 
-vtermios.\ **add_flag**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#add_flag href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
+vtermios.\ **add_flag**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem_       :html:`<a id=#add_flag href="./vtf-iosys-vtermios#user-content-#add_flag">¶</a>`
 
     Modify the emulator parameterization and return a ModItem_.
 
@@ -358,7 +358,7 @@ vtermios.\ **check_build**\ (*__build*) -> None       :html:`<a id=#check_build 
         ``ENABLE_VIRTUAL_TERMINAL_BUILD_REQUIRED``.
 
 
-vtermios.\ **mod_ansiin**\ () -> ModDummy | ModItem       :html:`<a id=#mod_ansiin href="./vtf-iosys-vtermios#user-content-#mod_ansiin">¶</a>`
+vtermios.\ **mod_ansiin**\ () -> ModDummy_ | ModItem_       :html:`<a id=#mod_ansiin href="./vtf-iosys-vtermios#user-content-#mod_ansiin">¶</a>`
 
 
     - @ **UNIX** :
@@ -372,7 +372,7 @@ vtermios.\ **mod_ansiin**\ () -> ModDummy | ModItem       :html:`<a id=#mod_ansi
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
     
 
-vtermios.\ **mod_ansiout**\ () -> ModDummy | ModItem       :html:`<a id=#mod_ansiout href="./vtf-iosys-vtermios#user-content-#mod_ansiout">¶</a>`
+vtermios.\ **mod_ansiout**\ () -> ModDummy_ | ModItem_       :html:`<a id=#mod_ansiout href="./vtf-iosys-vtermios#user-content-#mod_ansiout">¶</a>`
 
     - @ **UNIX** :
         Do nothing and return ModDummy_.
@@ -385,7 +385,7 @@ vtermios.\ **mod_ansiout**\ () -> ModDummy | ModItem       :html:`<a id=#mod_ans
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
     
 
-vtermios.\ **mod_nonblock**\ () -> ModItemsHandle | ModItem       :html:`<a id=#mod_nonblock href="./vtf-iosys-vtermios#user-content-#mod_nonblock">¶</a>`
+vtermios.\ **mod_nonblock**\ () -> ModItemsHandle_ | ModItem_       :html:`<a id=#mod_nonblock href="./vtf-iosys-vtermios#user-content-#mod_nonblock">¶</a>`
 
     Enable non-blocked reading from stdin.
 
@@ -402,7 +402,7 @@ vtermios.\ **mod_nonblock**\ () -> ModItemsHandle | ModItem       :html:`<a id=#
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
     
 
-vtermios.\ **mod_nonecho**\ () -> ModItem       :html:`<a id=#mod_nonecho href="./vtf-iosys-vtermios#user-content-#mod_nonecho">¶</a>`
+vtermios.\ **mod_nonecho**\ () -> ModItem_       :html:`<a id=#mod_nonecho href="./vtf-iosys-vtermios#user-content-#mod_nonecho">¶</a>`
 
     Disable the echo on user input.
     Return the ModItem_ -- on recursion error from ``__ModItemsCache__``.
@@ -411,7 +411,7 @@ vtermios.\ **mod_nonecho**\ () -> ModItem       :html:`<a id=#mod_nonecho href="
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
     
 
-vtermios.\ **mod_nonimpldef**\ () -> ModItemsHandle       :html:`<a id=#mod_nonimpldef href="./vtf-iosys-vtermios#user-content-#mod_nonimpldef">¶</a>`
+vtermios.\ **mod_nonimpldef**\ () -> ModItemsHandle_       :html:`<a id=#mod_nonimpldef href="./vtf-iosys-vtermios#user-content-#mod_nonimpldef">¶</a>`
 
     - @ **UNIX** :
         Disable implementation-defined input/output processing.
@@ -429,7 +429,7 @@ vtermios.\ **mod_nonimpldef**\ () -> ModItemsHandle       :html:`<a id=#mod_noni
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the modification.
 
 
-vtermios.\ **mod_nonprocess**\ () -> ModItemsHandle | ModItem       :html:`<a id=#mod_nonprocess href="./vtf-iosys-vtermios#user-content-#mod_nonprocess">¶</a>`
+vtermios.\ **mod_nonprocess**\ () -> ModItemsHandle_ | ModItem_       :html:`<a id=#mod_nonprocess href="./vtf-iosys-vtermios#user-content-#mod_nonprocess">¶</a>`
 
     Disable the processing of control characters by the terminal.
 
@@ -493,9 +493,9 @@ vtermios.\ **request**\ (*fileno*, *mod_value*, *mod_targ*) -> bool       :html:
         - raise EnvironmentError(termios error | error of GetLastError): an error occurred during the request.
 
 
-vtermios.\ *overload* **sub_flag**\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#sub_flag href="./vtf-iosys-vtermios#user-content-#sub_flag">¶</a>`
+vtermios.\ *overload* **sub_flag**\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem_       :html:`<a id=#sub_flag href="./vtf-iosys-vtermios#user-content-#sub_flag">¶</a>`
 
-vtermios.\ **sub_flag**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#sub_flag href="./vtf-iosys-vtermios#user-content-#sub_flag">¶</a>`
+vtermios.\ **sub_flag**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem_       :html:`<a id=#sub_flag href="./vtf-iosys-vtermios#user-content-#sub_flag">¶</a>`
 
     Modify the emulator parameterization and return a ModItem_.
 
@@ -592,7 +592,7 @@ Items
     
     *overload* **__init__**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> None       :html:`<a id=#moditem-__init__ href="./vtf-iosys-vtermios#user-content-#moditem-__init__">¶</a>`
     
-    **__init__**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> None       :html:`<a id=#moditem-__init__ href="./vtf-iosys-vtermios#user-content-#moditem-__init__">¶</a>`
+    **__init__**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*)       :html:`<a id=#moditem-__init__ href="./vtf-iosys-vtermios#user-content-#moditem-__init__">¶</a>`
 
         - @ **UNIX** :
             `fileno` :
@@ -645,18 +645,18 @@ Items
         Add the modification value to the emulator flags.
     
 
-    *staticmethod* **from_recursion**\ (*e*) -> ModItem       :html:`<a id=#moditem-from_recursion href="./vtf-iosys-vtermios#user-content-#moditem-from_recursion">¶</a>`
+    *staticmethod* **from_recursion**\ (*e*) -> ModItem_       :html:`<a id=#moditem-from_recursion href="./vtf-iosys-vtermios#user-content-#moditem-from_recursion">¶</a>`
     
         Return the item from the ``__ModItemsCache__`` by the error raised from init.
     
 
     | *@overload*
-    | *classmethod* **instance**\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#moditem-instance href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
+    | *classmethod* **instance**\ (*fileno*, *mod_value*, \*, *reset_atexit=True*, *note=None*) -> ModItem_       :html:`<a id=#moditem-instance href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
 
     | *@overload*
-    | *classmethod* **instance**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#moditem-instance href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
+    | *classmethod* **instance**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem_       :html:`<a id=#moditem-instance href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
 
-    *classmethod* **instance**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem       :html:`<a id=#moditem-instance href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
+    *classmethod* **instance**\ (*fileno*, *mod_value*, *mod_targ*, *mod_when=TCSANOW*, \*, *reset_atexit=True*, *note=None*) -> ModItem_       :html:`<a id=#moditem-instance href="./vtf-iosys-vtermios#user-content-#moditem-instance">¶</a>`
 
         Try to create the item; on recursion error return the item from ``__ModItemsCache__``.
     
@@ -690,7 +690,7 @@ Items
     
 
 
-*class* vtermios.\ **ModItemsHandle**\ (tuple[ModItem])       :html:`<a id=#moditemshandle href="./vtf-iosys-vtermios#user-content-#moditemshandle">¶</a>`
+*class* vtermios.\ **ModItemsHandle**\ (tuple[ModItem_])       :html:`<a id=#moditemshandle href="./vtf-iosys-vtermios#user-content-#moditemshandle">¶</a>`
 
     A handler for modifications with multiple constants. Supports via iterations reset_ (lifo), sub_flag_ (lifo),
     add_flag_ (fifo), origin_ (fifo), request_ (fifo) and purge_ (lifo).

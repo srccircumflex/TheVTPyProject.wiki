@@ -44,7 +44,7 @@ Factory Classes
      ; `xterm/Controls-beginning-with-ESC`_
 
 
-    *staticmethod* **conversion**\ (*_8bit=True*) -> FsFpnF       :html:`<a id=#ctrlbyteconversion-conversion href="./vtf-iodata-os#user-content-#ctrlbyteconversion-conversion">¶</a>`
+    *staticmethod* **conversion**\ (*_8bit=True*) -> FsFpnF_       :html:`<a id=#ctrlbyteconversion-conversion href="./vtf-iodata-os#user-content-#ctrlbyteconversion-conversion">¶</a>`
     
         ESC SP { G | F }
     
@@ -76,7 +76,7 @@ Factory Classes
 
 
     | *@__STYLE_GATE__(OSC.new_nul)*
-    | *staticmethod* **reset_cursor_color**\ (\*, *Tektronix=False*) -> OSC       :html:`<a id=#oscolorcontrol-reset_cursor_color href="./vtf-iodata-os#user-content-#oscolorcontrol-reset_cursor_color">¶</a>`
+    | *staticmethod* **reset_cursor_color**\ (\*, *Tektronix=False*) -> OSC_       :html:`<a id=#oscolorcontrol-reset_cursor_color href="./vtf-iodata-os#user-content-#oscolorcontrol-reset_cursor_color">¶</a>`
     
         OSC { 112 | 118 } ; { color } ST
     
@@ -84,7 +84,7 @@ Factory Classes
             
 
     | *@__STYLE_GATE__(OSC.new_nul)*
-    | *staticmethod* **reset_environment_color**\ (\*, *fore=False*, *back=False*, *Tektronix=False*) -> OSC | EscContainer       :html:`<a id=#oscolorcontrol-reset_environment_color href="./vtf-iodata-os#user-content-#oscolorcontrol-reset_environment_color">¶</a>`
+    | *staticmethod* **reset_environment_color**\ (\*, *fore=False*, *back=False*, *Tektronix=False*) -> OSC_ | EscContainer_       :html:`<a id=#oscolorcontrol-reset_environment_color href="./vtf-iodata-os#user-content-#oscolorcontrol-reset_environment_color">¶</a>`
 
         OSC { 110 | 111 | 115 | 116 } ST  [ OSC { 111 | 116 } ST ]
 
@@ -94,7 +94,7 @@ Factory Classes
             
 
     | *@__STYLE_GATE__(OSC.new_nul)*
-    | *staticmethod* **reset_highlight_color**\ (\*, *fore=False*, *back=False*) -> OSC | EscContainer       :html:`<a id=#oscolorcontrol-reset_highlight_color href="./vtf-iodata-os#user-content-#oscolorcontrol-reset_highlight_color">¶</a>`
+    | *staticmethod* **reset_highlight_color**\ (\*, *fore=False*, *back=False*) -> OSC_ | EscContainer_       :html:`<a id=#oscolorcontrol-reset_highlight_color href="./vtf-iodata-os#user-content-#oscolorcontrol-reset_highlight_color">¶</a>`
     
         OSC { 117 | 118 } ST  [ OSC 117 ST ]
 
@@ -104,7 +104,7 @@ Factory Classes
             
 
     | *@__STYLE_GATE__(OSC.new_nul)*
-    | *staticmethod* **reset_pointer_color**\ (\*, *fore=False*, *back=False*) -> OSC | EscContainer       :html:`<a id=#oscolorcontrol-reset_pointer_color href="./vtf-iodata-os#user-content-#oscolorcontrol-reset_pointer_color">¶</a>`
+    | *staticmethod* **reset_pointer_color**\ (\*, *fore=False*, *back=False*) -> OSC_ | EscContainer_       :html:`<a id=#oscolorcontrol-reset_pointer_color href="./vtf-iodata-os#user-content-#oscolorcontrol-reset_pointer_color">¶</a>`
     
         OSC { 113 | 114 } ST  [OSC 114 ST]
 
@@ -114,7 +114,7 @@ Factory Classes
             
 
     | *@__STYLE_GATE__(OSC.new_nul)*
-    | *staticmethod* **reset_rel_color**\ (*color_slot=None*, \*, *bright_version=False*) -> OSC       :html:`<a id=#oscolorcontrol-reset_rel_color href="./vtf-iodata-os#user-content-#oscolorcontrol-reset_rel_color">¶</a>`
+    | *staticmethod* **reset_rel_color**\ (*color_slot=None*, \*, *bright_version=False*) -> OSC_       :html:`<a id=#oscolorcontrol-reset_rel_color href="./vtf-iodata-os#user-content-#oscolorcontrol-reset_rel_color">¶</a>`
     
         OSC 104 ; { slot } ST  |  OSC 104 ST
 
@@ -126,7 +126,7 @@ Factory Classes
 
 
     | *@__STYLE_GATE__(OSC.new_nul)*
-    | *staticmethod* **set_cursor_color**\ (*new_color*, \*, *Tektronix=False*) -> OSC       :html:`<a id=#oscolorcontrol-set_cursor_color href="./vtf-iodata-os#user-content-#oscolorcontrol-set_cursor_color">¶</a>`
+    | *staticmethod* **set_cursor_color**\ (*new_color*, \*, *Tektronix=False*) -> OSC_       :html:`<a id=#oscolorcontrol-set_cursor_color href="./vtf-iodata-os#user-content-#oscolorcontrol-set_cursor_color">¶</a>`
 
         OSC { 12 | 18 } ; { color } ST
 
@@ -136,7 +136,7 @@ Factory Classes
 
 
     | *@__STYLE_GATE__(OSC.new_nul)*
-    | *staticmethod* **set_environment_color**\ (\*, *fore=None*, *back=None*, *Tektronix=False*) -> OSC | EscContainer       :html:`<a id=#oscolorcontrol-set_environment_color href="./vtf-iodata-os#user-content-#oscolorcontrol-set_environment_color">¶</a>`
+    | *staticmethod* **set_environment_color**\ (\*, *fore=None*, *back=None*, *Tektronix=False*) -> OSC_ | EscContainer_       :html:`<a id=#oscolorcontrol-set_environment_color href="./vtf-iodata-os#user-content-#oscolorcontrol-set_environment_color">¶</a>`
     
         OSC { 10 | 11 | 15 | 16 } ; { rgb } ST  [ OSC { 11 | 16 } ; { rgb } ST ]
 
@@ -148,7 +148,7 @@ Factory Classes
 
 
     | *@__STYLE_GATE__(OSC.new_nul)*
-    | *staticmethod* **set_highlight_color**\ (\*, *fore=None*, *back=None*) -> OSC | EscContainer       :html:`<a id=#oscolorcontrol-set_highlight_color href="./vtf-iodata-os#user-content-#oscolorcontrol-set_highlight_color">¶</a>`
+    | *staticmethod* **set_highlight_color**\ (\*, *fore=None*, *back=None*) -> OSC_ | EscContainer_       :html:`<a id=#oscolorcontrol-set_highlight_color href="./vtf-iodata-os#user-content-#oscolorcontrol-set_highlight_color">¶</a>`
     
         OSC { 17 | 18 } ; { color } ST  [ OSC 17 ; { color } ST ]
 
@@ -160,7 +160,7 @@ Factory Classes
 
 
     | *@__STYLE_GATE__(OSC.new_nul)*
-    | *staticmethod* **set_pointer_color**\ (\*, *fore=None*, *back=None*) -> OSC | EscContainer       :html:`<a id=#oscolorcontrol-set_pointer_color href="./vtf-iodata-os#user-content-#oscolorcontrol-set_pointer_color">¶</a>`
+    | *staticmethod* **set_pointer_color**\ (\*, *fore=None*, *back=None*) -> OSC_ | EscContainer_       :html:`<a id=#oscolorcontrol-set_pointer_color href="./vtf-iodata-os#user-content-#oscolorcontrol-set_pointer_color">¶</a>`
     
         OSC { 13 | 14 } ; { color } ST  [ OSC 14 ; { color } ST ]
 
@@ -172,7 +172,7 @@ Factory Classes
 
 
     | *@__STYLE_GATE__(OSC.new_nul)*
-    | *staticmethod* **set_rel_color**\ (*color_slot*, *new_color*, \*, *bright_version=False*) -> OSC       :html:`<a id=#oscolorcontrol-set_rel_color href="./vtf-iodata-os#user-content-#oscolorcontrol-set_rel_color">¶</a>`
+    | *staticmethod* **set_rel_color**\ (*color_slot*, *new_color*, \*, *bright_version=False*) -> OSC_       :html:`<a id=#oscolorcontrol-set_rel_color href="./vtf-iodata-os#user-content-#oscolorcontrol-set_rel_color">¶</a>`
 
         OSC 4 ; { slot } ; { rgb } ST
 
@@ -205,28 +205,28 @@ Factory Classes
      ; `microsoft/console-virtual-terminal-sequences/window-title`_
 
 
-    *staticmethod* **change_ico_n_title**\ (*string*) -> OSC       :html:`<a id=#windowmanipulation-change_ico_n_title href="./vtf-iodata-os#user-content-#windowmanipulation-change_ico_n_title">¶</a>`
+    *staticmethod* **change_ico_n_title**\ (*string*) -> OSC_       :html:`<a id=#windowmanipulation-change_ico_n_title href="./vtf-iodata-os#user-content-#windowmanipulation-change_ico_n_title">¶</a>`
 
         OSC 0 ; { string } ST
 
         Change icon name and window title to string.
 
 
-    *staticmethod* **change_title**\ (*string*) -> OSC       :html:`<a id=#windowmanipulation-change_title href="./vtf-iodata-os#user-content-#windowmanipulation-change_title">¶</a>`
+    *staticmethod* **change_title**\ (*string*) -> OSC_       :html:`<a id=#windowmanipulation-change_title href="./vtf-iodata-os#user-content-#windowmanipulation-change_title">¶</a>`
 
         OSC 2 ; { string } ST
 
         Change window title to string.
 
 
-    *staticmethod* **resize**\ (*x=80*, *y=24*) -> CSI       :html:`<a id=#windowmanipulation-resize href="./vtf-iodata-os#user-content-#windowmanipulation-resize">¶</a>`
+    *staticmethod* **resize**\ (*x=80*, *y=24*) -> CSI_       :html:`<a id=#windowmanipulation-resize href="./vtf-iodata-os#user-content-#windowmanipulation-resize">¶</a>`
     
         CSI 8 ; { y } ; { x } t
     
         Resize the textarea in cells.
             
 
-    *staticmethod* **resizeln**\ (*n=24*) -> CSI       :html:`<a id=#windowmanipulation-resizeln href="./vtf-iodata-os#user-content-#windowmanipulation-resizeln">¶</a>`
+    *staticmethod* **resizeln**\ (*n=24*) -> CSI_       :html:`<a id=#windowmanipulation-resizeln href="./vtf-iodata-os#user-content-#windowmanipulation-resizeln">¶</a>`
     
         CSI { n } t
 
@@ -260,3 +260,8 @@ Factory Classes
 .. _CtrlByteConversion: ./vtf-iodata-os#user-content-#ctrlbyteconversion
 .. _OSColorControl: ./vtf-iodata-os#user-content-#oscolorcontrol
 .. _WindowManipulation: ./vtf-iodata-os#user-content-#windowmanipulation
+
+.. _CSI: ./vtf-iodata-c1ctrl#user-content-#csi
+.. _FsFpnF: ./vtf-iodata-c1ctrl#user-content-#fsfpnf
+.. _EscContainer: ./vtf-iodata-esccontainer#user-content-#esccontainer
+.. _OSC: ./vtf-iodata-c1ctrl#user-content-#osc

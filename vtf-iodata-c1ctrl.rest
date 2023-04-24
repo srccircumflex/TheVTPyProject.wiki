@@ -118,7 +118,7 @@ Datatypes
 ---------
 
 
-*class* c1ctrl.\ **Fe**\ (EscSegment)       :html:`<a id=#fe href="./vtf-iodata-c1ctrl#user-content-#fe">¶</a>`
+*class* c1ctrl.\ **Fe**\ (EscSegment_)       :html:`<a id=#fe href="./vtf-iodata-c1ctrl#user-content-#fe">¶</a>`
 
     Fs (7-Bit) Escape Sequence
 
@@ -154,19 +154,19 @@ Datatypes
      ; `microsoft/console-virtual-terminal-sequences/simple-cursor-positioning`_
      ; `microsoft/console-virtual-terminal-sequences/tabs`_
 
-    **__new__**\ (*__c*) -> Fe       :html:`<a id=#fe-__new__ href="./vtf-iodata-c1ctrl#user-content-#fe-__new__">¶</a>`
+    **__new__**\ (*__c*) -> Fe_       :html:`<a id=#fe-__new__ href="./vtf-iodata-c1ctrl#user-content-#fe-__new__">¶</a>`
 
         Create a new Fe type from the sequence `__c` (must be the escape-sequence **without ESC prefix**).
 
 
-    *classmethod* **new_Fe**\ (*__c*) -> Fe | NoneSeqs       :html:`<a id=#fe-new_fe href="./vtf-iodata-c1ctrl#user-content-#fe-new_fe">¶</a>`
+    *classmethod* **new_Fe**\ (*__c*) -> Fe_ | NoneSeqs_       :html:`<a id=#fe-new_fe href="./vtf-iodata-c1ctrl#user-content-#fe-new_fe">¶</a>`
 
         Create a new Fe type from the sequence `__c` (must be the escape-sequence **without ESC prefix**).
         Check the sequence before if the sequence structure fits and return NoneSeqs_ in case of no match.
 
 
 
-*class* c1ctrl.\ **FsFpnF**\ (EscSegment)       :html:`<a id=#fsfpnf href="./vtf-iodata-c1ctrl#user-content-#fsfpnf">¶</a>`
+*class* c1ctrl.\ **FsFpnF**\ (EscSegment_)       :html:`<a id=#fsfpnf href="./vtf-iodata-c1ctrl#user-content-#fsfpnf">¶</a>`
 
     Fs-, Fp-, nF- Escape Sequence
 
@@ -220,18 +220,18 @@ Datatypes
          ; `microsoft/console-virtual-terminal-sequences/simple-cursor-positioning`_
          ; `microsoft/console-virtual-terminal-sequences/mode-changes`_
 
-    **__new__**\ (*__c*) -> FsFpnF       :html:`<a id=#fsfpnf-__new__ href="./vtf-iodata-c1ctrl#user-content-#fsfpnf-__new__">¶</a>`
+    **__new__**\ (*__c*) -> FsFpnF_       :html:`<a id=#fsfpnf-__new__ href="./vtf-iodata-c1ctrl#user-content-#fsfpnf-__new__">¶</a>`
 
         Create a new FsFpnF type from the sequence `__c` (must be the escape-sequence **without ESC prefix**).
 
 
-    *classmethod* **new_FsFpnF**\ (*__c*) -> FsFpnF | NoneSeqs       :html:`<a id=#fsfpnf-new_fsfpnf href="./vtf-iodata-c1ctrl#user-content-#fsfpnf-new_fsfpnf">¶</a>`
+    *classmethod* **new_FsFpnF**\ (*__c*) -> FsFpnF_ | NoneSeqs_       :html:`<a id=#fsfpnf-new_fsfpnf href="./vtf-iodata-c1ctrl#user-content-#fsfpnf-new_fsfpnf">¶</a>`
 
         Create a new FsFpnF type from the sequence `__c` (must be the escape-sequence **without ESC prefix**).
         Check the sequence before if the sequence structure fits and return NoneSeqs_ in case of no match.
 
 
-*class* c1ctrl.\ **APP**\ (Fe)       :html:`<a id=#app href="./vtf-iodata-c1ctrl#user-content-#app">¶</a>`
+*class* c1ctrl.\ **APP**\ (Fe_)       :html:`<a id=#app href="./vtf-iodata-c1ctrl#user-content-#app">¶</a>`
 
     Application defined Sequences  (terminated by ``ESC \`` String Terminator (0x9c))
 
@@ -240,13 +240,13 @@ Datatypes
         - [APC] ESC ``_`` Application Program Command (0x9f)
         
 
-    **__new__**\ (*__i*, \*\ *params*, *esc_string=''*) -> APP       :html:`<a id=#app-__new__ href="./vtf-iodata-c1ctrl#user-content-#app-__new__">¶</a>`
+    **__new__**\ (*__i*, \*\ *params*, *esc_string=''*) -> APP_       :html:`<a id=#app-__new__ href="./vtf-iodata-c1ctrl#user-content-#app-__new__">¶</a>`
 
         Create a new APP type from the intro character `__i` (can be 'X', '^' or '_'),
         the sequence parameters `params` and the escape-string `esc_string`.
     
 
-    *classmethod* **new_app**\ (*__i*, \*\ *params*, *esc_string=''*) -> APP | NoneSeqs       :html:`<a id=#app-new_app href="./vtf-iodata-c1ctrl#user-content-#app-new_app">¶</a>`
+    *classmethod* **new_app**\ (*__i*, \*\ *params*, *esc_string=''*) -> APP_ | NoneSeqs_       :html:`<a id=#app-new_app href="./vtf-iodata-c1ctrl#user-content-#app-new_app">¶</a>`
 
         Create a new APP type from the intro character `__i`,
         the sequence parameters `params` and the escape-string `esc_string`.
@@ -254,67 +254,67 @@ Datatypes
 
 
 
-*class* c1ctrl.\ **CSI**\ (Fe)       :html:`<a id=#csi href="./vtf-iodata-c1ctrl#user-content-#csi">¶</a>`
+*class* c1ctrl.\ **CSI**\ (Fe_)       :html:`<a id=#csi href="./vtf-iodata-c1ctrl#user-content-#csi">¶</a>`
 
     Control Sequence Introducer (0x9b) ``ESC [ ...``
 
-    **__new__**\ (\*\ *params*, *string=''*, *outro=''*) -> CSI       :html:`<a id=#csi-__new__ href="./vtf-iodata-c1ctrl#user-content-#csi-__new__">¶</a>`
+    **__new__**\ (\*\ *params*, *string=''*, *outro=''*) -> CSI_       :html:`<a id=#csi-__new__ href="./vtf-iodata-c1ctrl#user-content-#csi-__new__">¶</a>`
     
         Create a new CSI type from the sequence parameters `params`.
         The fields `string` and `outro` are optional and will be processed according to EscSegment_.
     
 
-    *classmethod* **new_csi**\ (\*\ *params*, *string=''*, *outro=''*) -> CSI       :html:`<a id=#csi-new_csi href="./vtf-iodata-c1ctrl#user-content-#csi-new_csi">¶</a>`
+    *classmethod* **new_csi**\ (\*\ *params*, *string=''*, *outro=''*) -> CSI_       :html:`<a id=#csi-new_csi href="./vtf-iodata-c1ctrl#user-content-#csi-new_csi">¶</a>`
     
         Identical to ``__new__()``.
 
 
-*class* c1ctrl.\ **DCS**\ (Fe)       :html:`<a id=#dcs href="./vtf-iodata-c1ctrl#user-content-#dcs">¶</a>`
+*class* c1ctrl.\ **DCS**\ (Fe_)       :html:`<a id=#dcs href="./vtf-iodata-c1ctrl#user-content-#dcs">¶</a>`
 
     Device Control String (0x90) ``ESC P ...`` (terminated by ``ESC \`` String Terminator (0x9c))
 
 
-    **__new__**\ (\*\ *params*, *esc_string=''*) -> DCS       :html:`<a id=#dcs-__new__ href="./vtf-iodata-c1ctrl#user-content-#dcs-__new__">¶</a>`
+    **__new__**\ (\*\ *params*, *esc_string=''*) -> DCS_       :html:`<a id=#dcs-__new__ href="./vtf-iodata-c1ctrl#user-content-#dcs-__new__">¶</a>`
     
         Create a new DCS type from the sequence parameters `params` and the escape-string `esc_string`.
     
 
-    *classmethod* **new_dcs**\ (\*\ *params*, *esc_string=''*) -> DCS       :html:`<a id=#dcs-new_dcs href="./vtf-iodata-c1ctrl#user-content-#dcs-new_dcs">¶</a>`
+    *classmethod* **new_dcs**\ (\*\ *params*, *esc_string=''*) -> DCS_       :html:`<a id=#dcs-new_dcs href="./vtf-iodata-c1ctrl#user-content-#dcs-new_dcs">¶</a>`
     
         Identical to ``__new__()``.
 
 
-*class* c1ctrl.\ **OSC**\ (Fe)       :html:`<a id=#osc href="./vtf-iodata-c1ctrl#user-content-#osc">¶</a>`
+*class* c1ctrl.\ **OSC**\ (Fe_)       :html:`<a id=#osc href="./vtf-iodata-c1ctrl#user-content-#osc">¶</a>`
 
     Operating System Command (0x9d) ``ESC ] ...`` (terminated by ``ESC \`` String Terminator (0x9c))
 
 
-    **__new__**\ (\*\ *params*, *esc_string=''*) -> OSC       :html:`<a id=#osc-__new__ href="./vtf-iodata-c1ctrl#user-content-#osc-__new__">¶</a>`
+    **__new__**\ (\*\ *params*, *esc_string=''*) -> OSC_       :html:`<a id=#osc-__new__ href="./vtf-iodata-c1ctrl#user-content-#osc-__new__">¶</a>`
     
         Create a new OSC type from the sequence parameters `params` and the escape-string `esc_string`.
     
 
-    *classmethod* **new_osc**\ (\*\ *params*, *esc_string=''*) -> OSC       :html:`<a id=#osc-new_osc href="./vtf-iodata-c1ctrl#user-content-#osc-new_osc">¶</a>`
+    *classmethod* **new_osc**\ (\*\ *params*, *esc_string=''*) -> OSC_       :html:`<a id=#osc-new_osc href="./vtf-iodata-c1ctrl#user-content-#osc-new_osc">¶</a>`
     
         Identical to ``__new__()``.
 
 
-*class* c1ctrl.\ **SS3**\ (Fe)       :html:`<a id=#ss3 href="./vtf-iodata-c1ctrl#user-content-#ss3">¶</a>`
+*class* c1ctrl.\ **SS3**\ (Fe_)       :html:`<a id=#ss3 href="./vtf-iodata-c1ctrl#user-content-#ss3">¶</a>`
 
     Single Shift Select of G3 Character Set (VT220) (0x8f) ``ESC O ...``
 
-    **__new__**\ (\*\ *params*, *string=''*, *outro=''*) -> SS3       :html:`<a id=#ss3-__new__ href="./vtf-iodata-c1ctrl#user-content-#ss3-__new__">¶</a>`
+    **__new__**\ (\*\ *params*, *string=''*, *outro=''*) -> SS3_       :html:`<a id=#ss3-__new__ href="./vtf-iodata-c1ctrl#user-content-#ss3-__new__">¶</a>`
     
         Create a new SS3 type from the sequence parameters `params`.
         The fields `string` and `outro` are optional and will be processed according to EscSegment_.
     
 
-    *classmethod* **new_ss3**\ (\*\ *params*, *string=''*, *outro=''*) -> SS3       :html:`<a id=#ss3-new_ss3 href="./vtf-iodata-c1ctrl#user-content-#ss3-new_ss3">¶</a>`
+    *classmethod* **new_ss3**\ (\*\ *params*, *string=''*, *outro=''*) -> SS3_       :html:`<a id=#ss3-new_ss3 href="./vtf-iodata-c1ctrl#user-content-#ss3-new_ss3">¶</a>`
     
         Identical to ``__new__()``.
 
 
-*class* c1ctrl.\ **ManualESC**\ (EscSegment)       :html:`<a id=#manualesc href="./vtf-iodata-c1ctrl#user-content-#manualesc">¶</a>`
+*class* c1ctrl.\ **ManualESC**\ (EscSegment_)       :html:`<a id=#manualesc href="./vtf-iodata-c1ctrl#user-content-#manualesc">¶</a>`
 
     Type for manually entered escape sequence.
 
@@ -328,7 +328,7 @@ Datatypes
         Returns always False.
 
 
-*class* c1ctrl.\ **UnknownESC**\ (EscSegment)       :html:`<a id=#unknownesc href="./vtf-iodata-c1ctrl#user-content-#unknownesc">¶</a>`
+*class* c1ctrl.\ **UnknownESC**\ (EscSegment_)       :html:`<a id=#unknownesc href="./vtf-iodata-c1ctrl#user-content-#unknownesc">¶</a>`
 
     Type for unknown escape sequence.
 

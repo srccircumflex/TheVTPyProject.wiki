@@ -242,7 +242,7 @@ Objects
         Set the function to convert the relative tab range or convert to blanks when ``None`` is passed.
 
 
-    **suit**\ (*mode*, *leave_active=False*) -> _Suit[HighlighterBase] | _Suit[HighlightRegex] | _Suit[HighlightAdvanced]       :html:`<a id=#highlighterbase-suit href="./vtf-txb-display-highlighters#user-content-#highlighterbase-suit">¶</a>`
+    **suit**\ (*mode*, *leave_active=False*) -> `_Suit`_\ [HighlighterBase_] | `_Suit`_\ [HighlightRegex_] | `_Suit`_\ [HighlightAdvanced_]       :html:`<a id=#highlighterbase-suit href="./vtf-txb-display-highlighters#user-content-#highlighterbase-suit">¶</a>`
 
         Return a context manager, for a resource-saving preparation of the highlighter inside the `_Suit`_.
         Leave an active suit when `leave_active` is ``True``.
@@ -277,3 +277,5 @@ Objects
 .. _SGRWrap: ./vtf-iodata-sgr#user-content-#sgrwrap
 
 .. _HighlighterBase: ./vtf-txb-display-highlighters#user-content-#highlighterbase
+.. _HighlightAdvanced: ./vtf-txb-display-highlighters#user-content-#highlightadvanced
+.. _HighlightRegex: ./vtf-txb-display-highlighters#user-content-#highlightregex
