@@ -91,7 +91,7 @@ Module contents
             - AttributeError: when this value is accessed from the topmost grid object.
 
 
-    **__init__**\ (*master_grid*, *null_char="\u00a0"*, *frame=None*)       :html:`<a id=#cell-__init__ href="./vtf-video-grid#user-content-#cell-__init__">¶</a>`
+    **__init__**\ (*master_grid*, *null_char="\\u00a0"*, *frame=None*)       :html:`<a id=#cell-__init__ href="./vtf-video-grid#user-content-#cell-__init__">¶</a>`
 
 
     **__repr__**\ () -> str       :html:`<a id=#cell-__repr__ href="./vtf-video-grid#user-content-#cell-__repr__">¶</a>`
@@ -237,7 +237,7 @@ Module contents
     **__getitem__**\ (*item*) -> list[Cell_ | NullCell_ | Grid_]       :html:`<a id=#grid-__getitem__ href="./vtf-video-grid#user-content-#grid-__getitem__">¶</a>`
 
 
-    **__init__**\ (*column0_geo_calc*, *row0_geo_calc*, *master_grid=None*, *null_char="\u00a0"*, *frame=None*, *trace_vistarg=True*)       :html:`<a id=#grid-__init__ href="./vtf-video-grid#user-content-#grid-__init__">¶</a>`
+    **__init__**\ (*column0_geo_calc*, *row0_geo_calc*, *master_grid=None*, *null_char="\\u00a0"*, *frame=None*, *trace_vistarg=True*)       :html:`<a id=#grid-__init__ href="./vtf-video-grid#user-content-#grid-__init__">¶</a>`
 
 
     **__iter__**\ () -> Iterator[list[Cell_ | NullCell_ | Grid_]]       :html:`<a id=#grid-__iter__ href="./vtf-video-grid#user-content-#grid-__iter__">¶</a>`
