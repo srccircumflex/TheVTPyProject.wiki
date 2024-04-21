@@ -41,17 +41,17 @@ A GeoCalculator_ (gc) is used as a calculator of defined sizes for Grid_ partiti
 
 .. code-block::
 
-                    |                grid-frame-gc               |
-                    |                                            |
-                    |    column-gc        ||    column-gc        |
-                ┌───|────────────<Grid>───||─────────────────────|───┐
-                │fff|fffffffffffffffffffff||fffffffffffffffffffff|fff│
-                │fff|fffffffffffffffffffff||fffffffffffffffffffff|fff│
+                    │                grid-frame-gc               │
+                    │                                            │
+                    │    column-gc        ││    column-gc        │
+                ┌───│────────────<Grid>───││─────────────────────│───┐
+                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
     ————————————————┌──<Cell>─────────────┐┌──<Cell>─────────────┐fff│
                 │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
          row-gc │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
                 │fff│ff┌─<Widget>──────┐ff││ff┌─<Widget>──────┐ff│fff│
-    g           │fff│ff│|—    gc      |│ff││ff│|—    gc      |│ff│fff│
+    g           │fff│ff││—    gc      ││ff││ff││—    gc      ││ff│fff│
     r           │fff│ff│               │ff││ff│               │ff│fff│
     i           │fff│ff│gc             │ff││ff│gc             │ff│fff│
     d           │fff│ff│——             │ff││ff│——             │ff│fff│
@@ -63,7 +63,7 @@ A GeoCalculator_ (gc) is used as a calculator of defined sizes for Grid_ partiti
     e           │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
     -    row-gc │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
     g           │fff│ff┌─<Widget>──────┐ff││ff┌─<Widget>──────┐ff│fff│
-    c           │fff│ff│|—    gc      |│ff││ff│|—    gc      |│ff│fff│
+    c           │fff│ff││—    gc      ││ff││ff││—    gc      ││ff│fff│
                 │fff│ff│               │ff││ff│               │ff│fff│
                 │fff│ff│gc             │ff││ff│gc             │ff│fff│
                 │fff│ff│——             │ff││ff│——             │ff│fff│
