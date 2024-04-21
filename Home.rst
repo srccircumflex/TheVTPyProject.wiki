@@ -16,7 +16,7 @@ Getting started with the VT-Python
 Work with SGR-styled strings
 ============================
 
-Import needed things:
+Import needed things:-
 
 >>> from vtframework.iodata.sgr import SGRWrap, Fore, Ground, BOLD
 >>> from vtframework.iodata.esccontainer import EscSegment
