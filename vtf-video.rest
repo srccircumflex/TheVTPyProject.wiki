@@ -97,3 +97,4 @@ A GeoCalculator_ (gc) is used as a calculator of defined sizes for Grid_ partiti
 
 .. _Frame: ./vtf-video-frame#user-content-#framepadding
 .. _GeoCalculator: ./vtf-video-geocalc#user-content-#geocalculator
+
