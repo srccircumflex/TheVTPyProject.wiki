@@ -39,41 +39,40 @@ Widget in the Cell.
 
 A GeoCalculator_ (gc) is used as a calculator of defined sizes for Grid_ partitioning and Frame_ size.
 
-.. code-block::
-
-                    |                grid-frame-gc               |
-                    |                                            |
-                    |    column-gc        ||    column-gc        |
-                ┌───|────────────<Grid>───||─────────────────────|───┐
-                │fff|fffffffffffffffffffff||fffffffffffffffffffff|fff│
-                │fff|fffffffffffffffffffff||fffffffffffffffffffff|fff│
-    ————————————————┌──<Cell>─────────────┐┌──<Cell>─────────────┐fff│
-                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
-         row-gc │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
-                │fff│ff┌─<Widget>──────┐ff││ff┌─<Widget>──────┐ff│fff│
-    g           │fff│ff│|—    gc      |│ff││ff│|—    gc      |│ff│fff│
-    r           │fff│ff│               │ff││ff│               │ff│fff│
-    i           │fff│ff│gc             │ff││ff│gc             │ff│fff│
-    d           │fff│ff│——             │ff││ff│——             │ff│fff│
-    -           │fff│ff└──────<Widget>─┘ff││ff└──────<Widget>─┘ff│fff│
-    f           │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
-    r           │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
-    a    ———————————└───────────<Cell>────┘└───────────<Cell>────┘fff│
-    m    ———————————┌──<Cell>─────────────┐┌──<Cell>─────────────┐fff│
-    e           │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
-    -    row-gc │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
-    g           │fff│ff┌─<Widget>──────┐ff││ff┌─<Widget>──────┐ff│fff│
-    c           │fff│ff│|—    gc      |│ff││ff│|—    gc      |│ff│fff│
-                │fff│ff│               │ff││ff│               │ff│fff│
-                │fff│ff│gc             │ff││ff│gc             │ff│fff│
-                │fff│ff│——             │ff││ff│——             │ff│fff│
-                │fff│ff└──────<Widget>─┘ff││ff└──────<Widget>─┘ff│fff│
-                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
-                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
-    ————————————————└───────────<Cell>────┘└───────────<Cell>────┘fff│
-                │ffffffffffffffffffffffffffffffffffffffffffffffffffff│
-                │ffffffffffffffffffffffffffffffffffffffffffffffffffff│
-                └────────────────────────────────────────<Grid>──────┘
+>>>
+...                    |                grid-frame-gc               |
+...                    |                                            |
+...                    |    column-gc        ||    column-gc        |
+...                ┌───|────────────<Grid>───||─────────────────────|───┐
+...                │fff|fffffffffffffffffffff||fffffffffffffffffffff|fff│
+...                │fff|fffffffffffffffffffff||fffffffffffffffffffff|fff│
+...    ————————————————┌──<Cell>─────────────┐┌──<Cell>─────────────┐fff│
+...                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+...         row-gc │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+...                │fff│ff┌─<Widget>──────┐ff││ff┌─<Widget>──────┐ff│fff│
+...    g           │fff│ff│|—    gc      |│ff││ff│|—    gc      |│ff│fff│
+...    r           │fff│ff│               │ff││ff│               │ff│fff│
+...    i           │fff│ff│gc             │ff││ff│gc             │ff│fff│
+...    d           │fff│ff│——             │ff││ff│——             │ff│fff│
+...    -           │fff│ff└──────<Widget>─┘ff││ff└──────<Widget>─┘ff│fff│
+...    f           │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+...    r           │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+...    a    ———————————└───────────<Cell>────┘└───────────<Cell>────┘fff│
+...    m    ———————————┌──<Cell>─────────────┐┌──<Cell>─────────────┐fff│
+...    e           │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+...    -    row-gc │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+...    g           │fff│ff┌─<Widget>──────┐ff││ff┌─<Widget>──────┐ff│fff│
+...    c           │fff│ff│|—    gc      |│ff││ff│|—    gc      |│ff│fff│
+...                │fff│ff│               │ff││ff│               │ff│fff│
+...                │fff│ff│gc             │ff││ff│gc             │ff│fff│
+...                │fff│ff│——             │ff││ff│——             │ff│fff│
+...                │fff│ff└──────<Widget>─┘ff││ff└──────<Widget>─┘ff│fff│
+...                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+...                │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
+...    ————————————————└───────────<Cell>────┘└───────────<Cell>────┘fff│
+...                │ffffffffffffffffffffffffffffffffffffffffffffffffffff│
+...                │ffffffffffffffffffffffffffffffffffffffffffffffffffff│
+...                └────────────────────────────────────────<Grid>──────┘
 
 
 
