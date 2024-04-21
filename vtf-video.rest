@@ -44,7 +44,7 @@ A GeoCalculator_ (gc) is used as a calculator of defined sizes for Grid_ partiti
                     │                grid-frame-gc               │
                     │                                            │
                     │    column-gc        ││    column-gc        │
-                ┌───│──────────── Grid ───││─────────────────────│───┐
+                ┌───│────────────<Grid>───││─────────────────────│───┐
                 │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
                 │fff│fffffffffffffffffffff││fffffffffffffffffffff│fff│
     ————————————————┌──<Cell>─────────────┐┌──<Cell>─────────────┐fff│
